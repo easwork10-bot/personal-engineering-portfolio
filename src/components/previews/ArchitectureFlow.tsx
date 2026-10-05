@@ -10,7 +10,7 @@ export function ArchitectureFlow({
   accent = "primary",
 }: {
   nodes: FlowNode[];
-  inverse?: boolean;
+  inverse?: boolean | undefined;
   accent?: "primary" | "lab";
 }) {
   const hl = accent === "lab" ? "bg-lab text-primary-foreground border-lab" : "bg-primary text-primary-foreground border-primary";

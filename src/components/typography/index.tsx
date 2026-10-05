@@ -41,7 +41,7 @@ export function ProjectNumber({ n, className }: { n: string; className?: string 
   );
 }
 
-export function Tag({ children, inverse }: { children: ReactNode; inverse?: boolean }) {
+export function Tag({ children, inverse }: { children: ReactNode; inverse?: boolean | undefined }) {
   return (
     <span
       className={cn(
@@ -54,7 +54,7 @@ export function Tag({ children, inverse }: { children: ReactNode; inverse?: bool
   );
 }
 
-export function Meta({ k, v, inverse }: { k: string; v: string; inverse?: boolean }) {
+export function Meta({ k, v, inverse }: { k: string; v: string; inverse?: boolean | undefined }) {
   return (
     <div>
       <div className={cn("label-mono", inverse ? "text-graphite-foreground/50" : "text-muted-foreground")}>
