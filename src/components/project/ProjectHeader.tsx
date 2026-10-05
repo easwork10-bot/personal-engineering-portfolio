@@ -17,7 +17,7 @@ export function ProjectHeader({
   title: string[];
   description: string;
   tags: string[];
-  inverse?: boolean;
+  inverse?: boolean | undefined;
   cta?: { to?: "/work/taxi-theory"; label: string };
 }) {
   return (
