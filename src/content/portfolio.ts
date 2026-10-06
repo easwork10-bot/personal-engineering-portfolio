@@ -12,7 +12,17 @@ export const SNABBPROV = {
   category: "Full-stack · Automation · Data",
   description:
     "A full-stack platform for monitoring available Swedish driving-test appointment slots, with background watchers, Redis-coordinated polling and snapshot-based availability processing.",
-  stack: ["React", "Next.js", "TypeScript", "Node.js", "Express", "REST APIs", "PostgreSQL", "Redis", "Docker"],
+  stack: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "Express",
+    "REST APIs",
+    "PostgreSQL",
+    "Redis",
+    "Docker",
+  ],
   areas: [
     ["Frontend ↔ backend", "REST communication between the Next.js client and the Express API."],
     ["External integration", "Service integration related to Trafikverket, plus an email service."],
@@ -30,7 +40,17 @@ export const AI_LAB = {
   category: "Lab · AI Infrastructure · Developer Tooling",
   description:
     "A private environment for running coding agents against local and cloud language models through one OpenAI-compatible routing layer, with MCP integrations and controlled permissions.",
-  stack: ["Ubuntu", "Docker", "Docker Compose", "Claude Code", "OpenCode", "Ollama", "OmniRoute", "MCP", "Tailscale"],
+  stack: [
+    "Ubuntu",
+    "Docker",
+    "Docker Compose",
+    "Claude Code",
+    "OpenCode",
+    "Ollama",
+    "OmniRoute",
+    "MCP",
+    "Tailscale",
+  ],
   areas: [
     "Local / cloud LLM routing",
     "Coding agents",
@@ -49,7 +69,15 @@ export const INFRA_LAB = {
   category: "Lab · Infrastructure",
   description:
     "A self-hosted engineering lab on Ubuntu and Docker: private networking, tunnelled public entry, a reverse proxy, a central identity layer and a set of containerised services.",
-  stack: ["Ubuntu", "Docker", "Docker Compose", "Tailscale", "Cloudflare Tunnel", "Nginx Proxy Manager", "Authentik"],
+  stack: [
+    "Ubuntu",
+    "Docker",
+    "Docker Compose",
+    "Tailscale",
+    "Cloudflare Tunnel",
+    "Nginx Proxy Manager",
+    "Authentik",
+  ],
   layers: [
     { k: "Edge", v: "Cloudflare Tunnel · Tailscale" },
     { k: "Proxy", v: "Nginx Proxy Manager" },
@@ -79,38 +107,94 @@ export const THESIS = {
   tools: ["MATLAB", "2D / 3D visualization", "Mixed methods", "User testing"],
 };
 
-export type AcademicProject = { name: string; group: string; stack: string[]; points: string[]; purpose?: string };
+export type AcademicProject = {
+  name: string;
+  group: string;
+  stack: string[];
+  points: string[];
+  purpose?: string;
+};
 
 export const ACADEMIC_STANDARD: AcademicProject[] = [
   {
     name: "Wind Power Site Selection",
     group: "Geospatial · Desktop GIS",
     stack: ["C#", "WPF", "ArcGIS Pro SDK"],
-    points: ["Desktop GIS application", "Terrain analysis", "Land-use criteria", "Infrastructure constraints", "Environmental constraints", "DEM-derived criteria", "Buffer operations", "Geoprocessing workflow"],
+    points: [
+      "Desktop GIS application",
+      "Terrain analysis",
+      "Land-use criteria",
+      "Infrastructure constraints",
+      "Environmental constraints",
+      "DEM-derived criteria",
+      "Buffer operations",
+      "Geoprocessing workflow",
+    ],
   },
   {
     name: "Wind Turbines & Bird Observations Web GIS",
     group: "Geospatial · Web GIS",
     stack: ["JavaScript", "Leaflet", "Turf.js", "GeoServer", "PostGIS"],
-    points: ["WFS layers", "Year filtering", "Buffer analysis", "Nearest observation", "Contextual popups", "Dynamic controls"],
+    points: [
+      "WFS layers",
+      "Year filtering",
+      "Buffer analysis",
+      "Nearest observation",
+      "Contextual popups",
+      "Dynamic controls",
+    ],
   },
   {
     name: "LinguaLink",
     group: "Software · Android",
     stack: ["Kotlin", "Android", "Firebase ML Kit"],
-    points: ["Translation", "Speech-to-text", "Selectable languages", "Model downloads", "Validation", "Error handling", "Functional testing"],
+    points: [
+      "Translation",
+      "Speech-to-text",
+      "Selectable languages",
+      "Model downloads",
+      "Validation",
+      "Error handling",
+      "Functional testing",
+    ],
   },
 ];
 
 export const ACADEMIC_COMPACT: AcademicProject[] = [
-  { name: "Fitness Tracking Application", group: "Software", stack: ["Java", "MVC", "Swing"], points: ["CSV import", "Persistence", "Statistics", "Charts", "Route visualization"] },
-  { name: "Shortest Path Finder", group: "Algorithms", stack: ["Java", "Dijkstra", "Graphs", "Priority queue", "Min-heap"], points: [], purpose: "Calculates and visualizes shortest routes between Swedish cities." },
-  { name: "Leaderleder", group: "Geospatial · Scrum", stack: ["ArcGIS API for JavaScript", "JSON", "GPX", "Scrum"], points: ["Web mapping", "Route presentation", "POIs", "Temporary markers", "Filters", "Icons"] },
+  {
+    name: "Fitness Tracking Application",
+    group: "Software",
+    stack: ["Java", "MVC", "Swing"],
+    points: ["CSV import", "Persistence", "Statistics", "Charts", "Route visualization"],
+  },
+  {
+    name: "Shortest Path Finder",
+    group: "Algorithms",
+    stack: ["Java", "Dijkstra", "Graphs", "Priority queue", "Min-heap"],
+    points: [],
+    purpose: "Calculates and visualizes shortest routes between Swedish cities.",
+  },
+  {
+    name: "Leaderleder",
+    group: "Geospatial · Scrum",
+    stack: ["ArcGIS API for JavaScript", "JSON", "GPX", "Scrum"],
+    points: ["Web mapping", "Route presentation", "POIs", "Temporary markers", "Filters", "Icons"],
+  },
 ];
 
 export const ACADEMIC_DATA: AcademicProject[] = [
-  { name: "Agricultural Site Selection", group: "Data · Remote sensing", stack: ["Landsat", "DEM", "MCA", "AHP", "Hydrological analysis"], points: [] },
-  { name: "Wildfire Restoration Assessment", group: "Data · Image processing", stack: ["MATLAB", "RGB / IR", "NDVI", "NDWI", "Image processing"], points: [] },
+  {
+    name: "Agricultural Site Selection",
+    group: "Data · Remote sensing",
+    stack: ["Landsat", "DEM", "MCA", "AHP", "Hydrological analysis"],
+    points: [],
+  },
+  {
+    name: "Wildfire Restoration Assessment",
+    group: "Data · Image processing",
+    stack: ["MATLAB", "RGB / IR", "NDVI", "NDWI", "Image processing"],
+    points: [],
+  },
 ];
 
 export const EXPERIENCE = [

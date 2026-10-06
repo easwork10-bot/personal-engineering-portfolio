@@ -18,11 +18,17 @@ export function AiLabMap() {
       <div className="flex flex-col gap-3">
         <div className="label-mono text-graphite-foreground/50">Control</div>
         <div className={cn(box, "border-primary bg-primary text-primary-foreground")}>
-          <div className="label-mono flex justify-between"><span>OmniRoute</span><span className="opacity-60">Router</span></div>
+          <div className="label-mono flex justify-between">
+            <span>OmniRoute</span>
+            <span className="opacity-60">Router</span>
+          </div>
           <div className="mt-6 text-sm">OpenAI-compatible API · local / cloud routing</div>
         </div>
         <div className={box}>
-          <div className="label-mono flex justify-between"><span>MCP</span><span className="opacity-50">Tools</span></div>
+          <div className="label-mono flex justify-between">
+            <span>MCP</span>
+            <span className="opacity-50">Tools</span>
+          </div>
           <div className="mt-2 text-sm opacity-60">Integrations · permissions · instructions</div>
         </div>
       </div>

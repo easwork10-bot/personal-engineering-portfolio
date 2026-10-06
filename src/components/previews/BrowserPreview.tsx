@@ -10,7 +10,9 @@ export function BrowserFrame({ url, children }: { url: string; children: ReactNo
           <span className="h-2.5 w-2.5 rounded-full bg-border" />
           <span className="h-2.5 w-2.5 rounded-full bg-border" />
         </div>
-        <div className="label-mono flex-1 truncate rounded-xs bg-surface px-3 py-1 text-[10px] text-muted-foreground">{url}</div>
+        <div className="label-mono flex-1 truncate rounded-xs bg-surface px-3 py-1 text-[10px] text-muted-foreground">
+          {url}
+        </div>
       </div>
       {children}
     </div>
@@ -31,7 +33,10 @@ export function SnabbprovPreview() {
           </div>
           <ul className="mt-6 space-y-1">
             {["Bevakningar", "Tider", "Notiser", "Konto"].map((x, i) => (
-              <li key={x} className={`label-mono rounded-xs px-1 py-1.5 text-[9px] md:px-2 md:text-[10px] ${i === 0 ? "bg-primary text-primary-foreground" : "opacity-60"}`}>
+              <li
+                key={x}
+                className={`label-mono rounded-xs px-1 py-1.5 text-[9px] md:px-2 md:text-[10px] ${i === 0 ? "bg-primary text-primary-foreground" : "opacity-60"}`}
+              >
                 {x}
               </li>
             ))}
@@ -39,7 +44,9 @@ export function SnabbprovPreview() {
         </aside>
         <div className="p-4 md:p-6">
           <div className="label-mono text-[10px] text-muted-foreground">Watcher</div>
-          <div className="mt-1 font-display text-lg font-medium tracking-tight md:text-xl">Körprov B · Ditt provområde</div>
+          <div className="mt-1 font-display text-lg font-medium tracking-tight md:text-xl">
+            Körprov B · Ditt provområde
+          </div>
 
           <div className="mt-4 grid grid-cols-3 border-y">
             {[
@@ -68,9 +75,18 @@ export function SnabbprovPreview() {
               ))}
             </div>
             <div className="label-mono mt-3 flex gap-4 text-[9px] text-muted-foreground">
-              <span className="flex items-center gap-1.5"><span className="h-2 w-2 bg-primary" />New</span>
-              <span className="flex items-center gap-1.5"><span className="h-2 w-2 bg-foreground/70" />Open</span>
-              <span className="flex items-center gap-1.5"><span className="h-2 w-2 bg-border" />None</span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 bg-primary" />
+                New
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 bg-foreground/70" />
+                Open
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 bg-border" />
+                None
+              </span>
             </div>
           </div>
         </div>

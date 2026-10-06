@@ -23,7 +23,10 @@ export function ProjectHeader({
   return (
     <div>
       <div className="flex items-end gap-5">
-        <ProjectNumber n={n} className={inverse ? "text-graphite-foreground/20" : "text-foreground/10"} />
+        <ProjectNumber
+          n={n}
+          className={inverse ? "text-graphite-foreground/20" : "text-foreground/10"}
+        />
         <span className="label-mono mb-3 text-primary md:mb-5">
           {n} / {category}
         </span>
@@ -35,7 +38,14 @@ export function ProjectHeader({
           </span>
         ))}
       </h3>
-      <p className={cn("mt-6 max-w-md text-lg leading-relaxed", inverse ? "text-graphite-foreground/70" : "text-muted-foreground")}>{description}</p>
+      <p
+        className={cn(
+          "mt-6 max-w-md text-lg leading-relaxed",
+          inverse ? "text-graphite-foreground/70" : "text-muted-foreground",
+        )}
+      >
+        {description}
+      </p>
       <div className="mt-6 flex flex-wrap gap-2">
         {tags.map((t) => (
           <Tag key={t} inverse={inverse}>
@@ -45,7 +55,10 @@ export function ProjectHeader({
       </div>
       {cta && (
         <div className="mt-10">
-          <Link to={cta.to} className="label-mono group inline-flex items-center gap-3 border-b-2 border-primary pb-1 text-[12px]">
+          <Link
+            to={cta.to}
+            className="label-mono group inline-flex items-center gap-3 border-b-2 border-primary pb-1 text-[12px]"
+          >
             {cta.label}
             <span className="transition-transform group-hover:translate-x-1">→</span>
           </Link>

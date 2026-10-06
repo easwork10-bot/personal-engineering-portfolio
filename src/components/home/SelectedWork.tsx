@@ -15,7 +15,9 @@ export function SelectedWork() {
         <div className="container-edit flex flex-col justify-between gap-6 pt-20 pb-12 md:flex-row md:items-end md:pt-28">
           <div>
             <SectionLabel index="01">Selected work</SectionLabel>
-            <h2 className="display-md mt-6 max-w-2xl">Products, agents & the systems behind them.</h2>
+            <h2 className="display-md mt-6 max-w-2xl">
+              Products, agents & the systems behind them.
+            </h2>
           </div>
           <span className="label-mono text-muted-foreground">03 featured</span>
         </div>
@@ -38,7 +40,9 @@ export function SelectedWork() {
             </Reveal>
             <Reveal delay={0.1} className="md:col-span-7">
               <SnabbprovPreview />
-              <p className="label-mono mt-4 text-center text-muted-foreground">Snabbprov / Concept preview · not live data</p>
+              <p className="label-mono mt-4 text-center text-muted-foreground">
+                Snabbprov / Concept preview · not live data
+              </p>
             </Reveal>
           </motion.div>
         </div>
@@ -80,7 +84,10 @@ export function SelectedWork() {
                 cta={{ to: "/lab", label: "See the service map" }}
               />
             </Reveal>
-            <Reveal delay={0.1} className="label-mono self-end text-muted-foreground md:col-span-4 md:col-start-9 md:text-right">
+            <Reveal
+              delay={0.1}
+              className="label-mono self-end text-muted-foreground md:col-span-4 md:col-start-9 md:text-right"
+            >
               Service map / request path
             </Reveal>
           </div>

@@ -13,8 +13,9 @@ export function About() {
             <span className="text-primary">software, data and infrastructure</span> meet.
           </p>
           <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            Builds web products with background processing and external integrations, runs coding agents against self-routed models, writes GIS
-            tooling from desktop SDKs to web maps, and operates a Linux lab of containerised services.
+            Builds web products with background processing and external integrations, runs coding
+            agents against self-routed models, writes GIS tooling from desktop SDKs to web maps, and
+            operates a Linux lab of containerised services.
           </p>
         </Reveal>
         <Reveal delay={0.1} className="md:col-span-4 md:col-start-9 md:pt-12">

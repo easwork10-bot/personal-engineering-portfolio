@@ -5,7 +5,10 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PERSON } from "@/content/portfolio";
 
-type NavItem = { label: string; to: "/" | "/work" | "/academic" | "/lab" | "/experience" | "/about" };
+type NavItem = {
+  label: string;
+  to: "/" | "/work" | "/academic" | "/lab" | "/experience" | "/about";
+};
 
 export const NAV: NavItem[] = [
   { label: "Work", to: "/work" },
@@ -40,12 +43,21 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur-sm">
       <div className="container-edit flex h-14 items-center justify-between">
-        <Link to="/" aria-label="Eas Alghiad — Home" className="font-display text-lg font-semibold tracking-tight" onClick={() => setOpen(false)}>
+        <Link
+          to="/"
+          aria-label="Eas Alghiad — Home"
+          className="font-display text-lg font-semibold tracking-tight"
+          onClick={() => setOpen(false)}
+        >
           {PERSON.short}
           <span className="text-primary">/</span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex" onMouseLeave={() => setHovered(null)}>
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-1 md:flex"
+          onMouseLeave={() => setHovered(null)}
+        >
           {NAV.map((item) => (
             <Link
               key={item.label}
@@ -69,7 +81,15 @@ export function Header() {
 
         <span className="label-mono hidden text-muted-foreground md:block">{PERSON.name}</span>
 
-        <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close menu" : "Open menu"}>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="md:hidden"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          aria-label={open ? "Close menu" : "Open menu"}
+        >
           {open ? <X /> : <Menu />}
         </Button>
       </div>
@@ -88,10 +108,12 @@ export function Header() {
                 <Link
                   key={item.label}
                   to={item.to}
-                      onClick={() => setOpen(false)}
+                  onClick={() => setOpen(false)}
                   className="flex items-baseline justify-between border-b py-5"
                 >
-                  <span className="font-display text-4xl font-medium tracking-tight">{item.label}</span>
+                  <span className="font-display text-4xl font-medium tracking-tight">
+                    {item.label}
+                  </span>
                   <span className="label-mono text-primary">0{i + 1}</span>
                 </Link>
               ))}

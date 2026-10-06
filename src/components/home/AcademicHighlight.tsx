@@ -15,7 +15,9 @@ export function AcademicHighlight() {
           <h2 className="display-md mt-6">
             Making coordinate <span className="text-academic">uncertainty visible.</span>
           </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">{THESIS.summary}</p>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+            {THESIS.summary}
+          </p>
           <dl className="mt-10 grid grid-cols-2 border-t md:grid-cols-4">
             {THESIS.meta.map(([k, v]) => (
               <div key={k} className="border-b py-4 pr-3">
@@ -24,8 +26,12 @@ export function AcademicHighlight() {
               </div>
             ))}
           </dl>
-          <Link to="/academic" className="label-mono group mt-10 inline-flex items-center gap-3 border-b-2 border-academic pb-1 text-[12px]">
-            Academic archive <span className="transition-transform group-hover:translate-x-1">→</span>
+          <Link
+            to="/academic"
+            className="label-mono group mt-10 inline-flex items-center gap-3 border-b-2 border-academic pb-1 text-[12px]"
+          >
+            Academic archive{" "}
+            <span className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </Reveal>
         <Reveal delay={0.1} className="md:col-span-5 md:col-start-8 md:pt-10">

@@ -57,7 +57,12 @@ export function Tag({ children, inverse }: { children: ReactNode; inverse?: bool
 export function Meta({ k, v, inverse }: { k: string; v: string; inverse?: boolean | undefined }) {
   return (
     <div>
-      <div className={cn("label-mono", inverse ? "text-graphite-foreground/50" : "text-muted-foreground")}>
+      <div
+        className={cn(
+          "label-mono",
+          inverse ? "text-graphite-foreground/50" : "text-muted-foreground",
+        )}
+      >
         {k}
       </div>
       <div className="label-mono mt-1 text-[12px]">{v}</div>
