@@ -3,12 +3,12 @@ import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
 import { SelectedWork } from "@/components/home/SelectedWork";
-import { Academic } from "@/components/home/Academic";
-import { Lab } from "@/components/home/Lab";
+import { AcademicHighlight } from "@/components/home/AcademicHighlight";
 import { Experience } from "@/components/home/Experience";
+import { About } from "@/components/home/About";
 
-const TITLE = "BM/ — Software Engineer & Computer Science Portfolio";
-const DESC = "Engineering portfolio: software products, AI learning systems and technical infrastructure. Based in Sweden.";
+const TITLE = "Eas Alghiad — Software Engineer Portfolio";
+const DESC = "Eas Alghiad: full-stack software, AI agent tooling, geospatial systems and self-hosted infrastructure. Computer Science, University of Gävle.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,9 +31,9 @@ function Index() {
       <main>
         <Hero />
         <SelectedWork />
-        <Academic />
-        <Lab />
+        <AcademicHighlight />
         <Experience />
+        <About />
       </main>
       <Footer />
     </>

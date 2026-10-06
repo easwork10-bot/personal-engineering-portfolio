@@ -1,40 +1,34 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/typography";
-
-type Row = { when: string; org: string; role: string; stack: string };
-
-const ROWS: Row[] = [
-  { when: "2025—26", org: "Logiplan", role: "Mobile + backend", stack: "Flutter / ASP.NET Core / Azure" },
-  { when: "2026", org: "Lantmäteriet", role: "Bachelor thesis", stack: "3D visualization / coordinate uncertainty" },
-  { when: "Project", org: "NorthPath", role: "System integration", stack: "Azure Service Bus / SQL Server / CI" },
-];
-
-function ExperienceRow({ r }: { r: Row }) {
-  return (
-    <li className="group grid gap-2 border-b border-line-dark py-8 md:grid-cols-12 md:items-baseline md:gap-6">
-      <span className="label-mono text-primary md:col-span-2">{r.when}</span>
-      <span className="font-display text-3xl font-medium tracking-tight transition-transform group-hover:translate-x-1 md:col-span-4 md:text-5xl">
-        {r.org}
-      </span>
-      <span className="label-mono md:col-span-2">{r.role}</span>
-      <span className="label-mono text-graphite-foreground/60 md:col-span-4 md:text-right">{r.stack}</span>
-    </li>
-  );
-}
+import { EXPERIENCE } from "@/content/portfolio";
 
 export function Experience() {
   return (
     <section id="experience" className="scroll-mt-14 bg-graphite text-graphite-foreground">
       <div className="container-edit py-24 md:py-32">
         <Reveal>
-          <SectionLabel index="04" tone="inverse">
+          <SectionLabel index="03" tone="inverse">
             Experience
           </SectionLabel>
         </Reveal>
         <Reveal delay={0.1}>
           <ul className="mt-12 border-t border-line-dark">
-            {ROWS.map((r) => (
-              <ExperienceRow key={r.org} r={r} />
+            {EXPERIENCE.map((r) => (
+              <li key={r.org} className="group grid gap-6 border-b border-line-dark py-10 md:grid-cols-12">
+                <span className="label-mono text-primary md:col-span-3">{r.when}</span>
+                <div className="md:col-span-4">
+                  <div className="font-display text-4xl font-medium tracking-tight transition-transform group-hover:translate-x-1 md:text-6xl">{r.org}</div>
+                  <div className="label-mono mt-3 text-graphite-foreground/60">{r.role}</div>
+                </div>
+                <ol className="md:col-span-5">
+                  {r.points.map((p, i) => (
+                    <li key={p} className="grid grid-cols-[36px_1fr] border-t border-line-dark py-3 first:border-t-0 first:pt-0">
+                      <span className="label-mono text-graphite-foreground/40">0{i + 1}</span>
+                      <span className="text-lg leading-snug">{p}</span>
+                    </li>
+                  ))}
+                </ol>
+              </li>
             ))}
           </ul>
         </Reveal>

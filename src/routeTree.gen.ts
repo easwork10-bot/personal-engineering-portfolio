@@ -10,43 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WorkTaxiTheoryRouteImport } from './routes/work.taxi-theory'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkTaxiTheoryRoute = WorkTaxiTheoryRouteImport.update({
-  id: '/work/taxi-theory',
-  path: '/work/taxi-theory',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/work/taxi-theory': typeof WorkTaxiTheoryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/work/taxi-theory': typeof WorkTaxiTheoryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/work/taxi-theory': typeof WorkTaxiTheoryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/work/taxi-theory'
+  fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/work/taxi-theory'
-  id: '__root__' | '/' | '/work/taxi-theory'
+  to: '/'
+  id: '__root__' | '/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  WorkTaxiTheoryRoute: typeof WorkTaxiTheoryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,19 +48,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/work/taxi-theory': {
-      id: '/work/taxi-theory'
-      path: '/work/taxi-theory'
-      fullPath: '/work/taxi-theory'
-      preLoaderRoute: typeof WorkTaxiTheoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  WorkTaxiTheoryRoute: WorkTaxiTheoryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
