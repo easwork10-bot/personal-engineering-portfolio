@@ -1,17 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { PERSON } from "@/content/portfolio";
 
-export const NAV = [
-  { label: "Work", hash: "work" },
-  { label: "Academic", hash: "academic" },
-  { label: "Lab", hash: "lab" },
-  { label: "Experience", hash: "experience" },
-  { label: "About", hash: "about" },
-] as const;
+type NavItem = { label: string; to: "/" | "/work" | "/academic" | "/lab"; hash?: string };
 
-// Placeholder — replace with real profile URL.
-export const GITHUB_URL = "https://github.com/";
+export const NAV: NavItem[] = [
+  { label: "Work", to: "/work" },
+  { label: "Academic", to: "/academic" },
+  { label: "Lab", to: "/lab" },
+  { label: "Experience", to: "/", hash: "experience" },
+  { label: "About", to: "/", hash: "about" },
+];
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -25,20 +25,23 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur-sm">
       <div className="container-edit flex h-14 items-center justify-between">
         <Link to="/" className="font-display text-lg font-semibold tracking-tight" onClick={() => setOpen(false)}>
-          BM<span className="text-primary">/</span>
+          {PERSON.short}
+          <span className="text-primary">/</span>
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" onMouseLeave={() => setHovered(null)}>
           {NAV.map((item) => (
             <Link
-              key={item.hash}
-              to="/"
+              key={item.label}
+              to={item.to}
               hash={item.hash}
-              onMouseEnter={() => setHovered(item.hash)}
+              onMouseEnter={() => setHovered(item.label)}
+              activeOptions={{ exact: true, includeHash: true }}
+              activeProps={{ className: "text-foreground" }}
               className="label-mono relative px-4 py-2 text-muted-foreground transition-colors hover:text-foreground"
             >
               {item.label}
-              {hovered === item.hash && (
+              {hovered === item.label && (
                 <motion.span
                   layoutId="nav-indicator"
                   className="absolute inset-x-4 -bottom-[9px] h-[2px] bg-primary"
@@ -49,21 +52,9 @@ export function Header() {
           ))}
         </nav>
 
-        <a
-          href={GITHUB_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="label-mono hidden hover:text-primary md:block"
-        >
-          GitHub ↗
-        </a>
+        <span className="label-mono hidden text-muted-foreground md:block">{PERSON.name}</span>
 
-        <button
-          className="label-mono md:hidden"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-label="Toggle menu"
-        >
+        <button className="label-mono md:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Toggle menu">
           {open ? "Close / ×" : `Menu / 0${NAV.length}`}
         </button>
       </div>
@@ -79,8 +70,8 @@ export function Header() {
             <nav className="container-edit flex flex-col pt-6">
               {NAV.map((item, i) => (
                 <Link
-                  key={item.hash}
-                  to="/"
+                  key={item.label}
+                  to={item.to}
                   hash={item.hash}
                   onClick={() => setOpen(false)}
                   className="flex items-baseline justify-between border-b py-5"
@@ -89,9 +80,6 @@ export function Header() {
                   <span className="label-mono text-primary">0{i + 1}</span>
                 </Link>
               ))}
-              <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="label-mono mt-8">
-                GitHub ↗
-              </a>
             </nav>
           </motion.div>
         )}
