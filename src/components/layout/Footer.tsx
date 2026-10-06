@@ -20,7 +20,6 @@ export function Footer() {
             <Link
               key={l.label}
               to={l.to}
-              hash={l.hash}
               className="group flex items-center justify-between border-b py-6 pr-6 md:border-b-0 md:border-r md:pl-6 md:first:pl-0 md:last:border-r-0"
             >
               <span className="label-mono text-[13px] transition-colors group-hover:text-primary">

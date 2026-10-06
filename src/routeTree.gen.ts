@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AcademicRouteImport } from './routes/academic'
+import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as WorkRouteImport } from './routes/work'
 
@@ -19,9 +21,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AcademicRoute = AcademicRouteImport.update({
   id: '/academic',
   path: '/academic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienceRoute = ExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LabRoute = LabRouteImport.update({
@@ -37,34 +49,43 @@ const WorkRoute = WorkRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/academic': typeof AcademicRoute
+  '/experience': typeof ExperienceRoute
   '/lab': typeof LabRoute
   '/work': typeof WorkRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/academic': typeof AcademicRoute
+  '/experience': typeof ExperienceRoute
   '/lab': typeof LabRoute
   '/work': typeof WorkRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/academic': typeof AcademicRoute
+  '/experience': typeof ExperienceRoute
   '/lab': typeof LabRoute
   '/work': typeof WorkRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/academic' | '/lab' | '/work'
+  fullPaths: '/' | '/about' | '/academic' | '/experience' | '/lab' | '/work'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/academic' | '/lab' | '/work'
-  id: '__root__' | '/' | '/academic' | '/lab' | '/work'
+  to: '/' | '/about' | '/academic' | '/experience' | '/lab' | '/work'
+  id:
+    '__root__' | '/' | '/about' | '/academic' | '/experience' | '/lab' | '/work'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AcademicRoute: typeof AcademicRoute
+  ExperienceRoute: typeof ExperienceRoute
   LabRoute: typeof LabRoute
   WorkRoute: typeof WorkRoute
 }
@@ -78,11 +99,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/academic': {
       id: '/academic'
       path: '/academic'
       fullPath: '/academic'
       preLoaderRoute: typeof AcademicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experience': {
+      id: '/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof ExperienceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lab': {
@@ -104,7 +139,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AcademicRoute: AcademicRoute,
+  ExperienceRoute: ExperienceRoute,
   LabRoute: LabRoute,
   WorkRoute: WorkRoute,
 }

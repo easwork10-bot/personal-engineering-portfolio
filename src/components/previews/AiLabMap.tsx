@@ -41,7 +41,7 @@ export function AiLabMap() {
       <div className="label-mono mt-2 flex flex-wrap gap-x-6 gap-y-2 border-t border-line-dark pt-4 text-graphite-foreground/60 md:col-span-5">
         <span>Host / Ubuntu + Docker Compose</span>
         <span>Access / Tailscale (private)</span>
-        <span>Secrets / kept out of agent context</span>
+        <span>Security / permissions & secret handling</span>
       </div>
     </div>
   );

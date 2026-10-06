@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /** Generic browser frame — a "website inside a website" shell. No iframes. */
 export function BrowserFrame({ url, children }: { url: string; children: ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-lg border bg-surface">
+    <div className="overflow-hidden rounded-md border bg-surface">
       <div className="flex items-center gap-3 border-b bg-background px-4 py-2.5">
         <div className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-border" />
@@ -31,7 +31,7 @@ export function SnabbprovPreview() {
           </div>
           <ul className="mt-6 space-y-1">
             {["Bevakningar", "Tider", "Notiser", "Konto"].map((x, i) => (
-              <li key={x} className={`label-mono rounded-xs px-2 py-1.5 text-[9px] md:text-[10px] ${i === 0 ? "bg-primary text-primary-foreground" : "opacity-60"}`}>
+              <li key={x} className={`label-mono rounded-xs px-1 py-1.5 text-[9px] md:px-2 md:text-[10px] ${i === 0 ? "bg-primary text-primary-foreground" : "opacity-60"}`}>
                 {x}
               </li>
             ))}
@@ -55,7 +55,7 @@ export function SnabbprovPreview() {
           </div>
 
           <div className="mt-5 rounded-md border p-3 md:p-4">
-            <div className="label-mono flex justify-between text-[9px] md:text-[10px]">
+            <div className="label-mono flex flex-wrap justify-between gap-2 text-[9px] md:text-[10px]">
               <span>Snapshot / 4 weeks</span>
               <span className="text-primary">● Diff vs previous</span>
             </div>

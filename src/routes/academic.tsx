@@ -67,7 +67,7 @@ function AcademicPage() {
           <div className="container-edit py-16 md:py-24">
             <SectionLabel index="02" tone="academic">Software & geospatial</SectionLabel>
             <Rows items={ACADEMIC_STANDARD} large />
-            <div className="mt-16"><SectionLabel index="03" tone="academic">Compact</SectionLabel></div>
+            <div className="mt-16"><SectionLabel index="03" tone="academic">Applications & algorithms</SectionLabel></div>
             <Rows items={ACADEMIC_COMPACT} />
             <div className="mt-16"><SectionLabel index="04" tone="academic">Data & analysis</SectionLabel></div>
             <Rows items={ACADEMIC_DATA} />

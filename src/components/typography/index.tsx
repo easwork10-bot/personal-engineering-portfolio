@@ -32,7 +32,7 @@ export function ProjectNumber({ n, className }: { n: string; className?: string 
   return (
     <span
       className={cn(
-        "font-display text-[5rem] font-medium leading-none tracking-[-0.06em] md:text-[9rem]",
+        "font-display text-[5rem] font-medium leading-none tracking-normal md:text-[9rem]",
         className,
       )}
     >

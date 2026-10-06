@@ -41,7 +41,7 @@ function WorkPage() {
         <section className="bg-pale">
           <div className="container-edit py-16 md:py-24">
             <SnabbprovPreview />
-            <p className="label-mono mt-4 text-center text-muted-foreground">Concept UI — illustrative layout</p>
+            <p className="label-mono mt-4 text-center text-muted-foreground">Snabbprov / Concept preview · not live data</p>
           </div>
         </section>
         <section className="bg-graphite text-graphite-foreground">

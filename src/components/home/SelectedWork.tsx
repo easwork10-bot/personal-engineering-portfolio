@@ -15,7 +15,7 @@ export function SelectedWork() {
         <div className="container-edit flex flex-col justify-between gap-6 pt-20 pb-12 md:flex-row md:items-end md:pt-28">
           <div>
             <SectionLabel index="01">Selected work</SectionLabel>
-            <h2 className="display-md mt-6 max-w-2xl">One product, two labs — three visual worlds.</h2>
+            <h2 className="display-md mt-6 max-w-2xl">Products, agents & the systems behind them.</h2>
           </div>
           <span className="label-mono text-muted-foreground">03 featured</span>
         </div>
@@ -24,7 +24,7 @@ export function SelectedWork() {
           <motion.div
             whileHover={{ y: -4 }}
             transition={{ duration: 0.3 }}
-            className="grid items-center gap-12 rounded-tl-xl rounded-br-xl bg-pale p-6 md:grid-cols-12 md:p-14"
+            className="grid items-center gap-12 bg-pale p-6 md:grid-cols-12 md:p-14"
           >
             <Reveal className="md:col-span-5">
               <ProjectHeader
@@ -32,13 +32,13 @@ export function SelectedWork() {
                 category={SNABBPROV.category}
                 title={[SNABBPROV.name]}
                 description={SNABBPROV.description}
-                tags={["Next.js", "Express", "PostgreSQL", "Redis", "Docker"]}
+                tags={["TypeScript", "Next.js", "Express", "PostgreSQL", "Redis", "Docker"]}
                 cta={{ to: "/work", label: "Read the build" }}
               />
             </Reveal>
             <Reveal delay={0.1} className="md:col-span-7">
               <SnabbprovPreview />
-              <p className="label-mono mt-4 text-center text-muted-foreground">Concept UI — illustrative layout</p>
+              <p className="label-mono mt-4 text-center text-muted-foreground">Snabbprov / Concept preview · not live data</p>
             </Reveal>
           </motion.div>
         </div>
