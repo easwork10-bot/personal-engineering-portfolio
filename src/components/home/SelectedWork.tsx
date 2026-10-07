@@ -1,3 +1,4 @@
+import { KineticEdge } from "@/components/motion/KineticEdge";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/typography";

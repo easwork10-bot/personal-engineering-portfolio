@@ -129,7 +129,7 @@ export function KineticEdge({ variant }: { variant: Variant }) {
       ref={ref}
       aria-hidden
       style={reduce ? undefined : { y }}
-      className={`kinetic-edge pointer-events-none absolute z-0 hidden select-none md:block ${POS[variant]} origin-${isLeft ? "left" : "right"} scale-[0.62] xl:scale-100`}
+      className={`kinetic-edge pointer-events-none absolute z-0 hidden select-none md:block ${POS[variant]} ${isLeft ? "origin-left" : "origin-right"} scale-[0.62] xl:scale-100`}
     >
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ overflow: "visible" }}>
         <defs>

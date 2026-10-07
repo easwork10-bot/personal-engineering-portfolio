@@ -1,3 +1,4 @@
+import { KineticEdge } from "@/components/motion/KineticEdge";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { PERSON } from "@/content/portfolio";
