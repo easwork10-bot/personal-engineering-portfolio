@@ -11,7 +11,9 @@ export function SelectedWork() {
   return (
     <div id="work" className="scroll-mt-14">
       {/* Intro + 01 Snabbprov — product world */}
-      <section className="bg-surface">
+      <section className="relative overflow-hidden bg-surface [&>div]:relative [&>div]:z-[1]">
+        <KineticEdge variant="work-left" />
+        <KineticEdge variant="work-right" />
         <div className="container-edit flex flex-col justify-between gap-6 pt-20 pb-12 md:flex-row md:items-end md:pt-28">
           <div>
             <SectionLabel index="01">Selected work</SectionLabel>
