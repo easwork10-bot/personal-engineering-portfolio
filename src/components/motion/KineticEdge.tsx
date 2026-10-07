@@ -53,7 +53,7 @@ const TONE: Record<string, string> = {
 };
 
 const POS: Record<Variant, string> = {
-  "hero-left": "left-[-150px] top-[190px] xl:left-[-235px]",
+  "hero-left": "left-[-150px] top-[190px] xl:left-[-185px]",
   "hero-right": "right-[-120px] top-[200px]",
   "work-left": "left-[-40px] top-[38%]",
   "work-right": "right-[-50px] top-[55%]",
