@@ -1,3 +1,4 @@
+import { KineticEdge } from "@/components/motion/KineticEdge";
 import { Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/typography";
@@ -6,8 +7,10 @@ import { THESIS } from "@/content/portfolio";
 
 export function AcademicHighlight() {
   return (
-    <section id="academic" className="scroll-mt-14 bg-surface">
-      <div className="container-edit grid gap-12 py-24 md:grid-cols-12 md:py-32">
+    <section id="academic" className="relative scroll-mt-14 overflow-hidden bg-surface">
+      <KineticEdge variant="academic-left" />
+      <KineticEdge variant="academic-right" />
+      <div className="container-edit relative z-[1] grid gap-12 py-24 md:grid-cols-12 md:py-32">
         <Reveal className="md:col-span-6">
           <SectionLabel index="02" tone="academic">
             Academic / Featured research
