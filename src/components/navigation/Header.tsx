@@ -34,7 +34,7 @@ export function Header() {
             <Link
               key={item.label}
               to={item.to}
-              {...(item.hash ? { hash: item.hash } : {})}
+              hash={item.hash}
               onMouseEnter={() => setHovered(item.label)}
               activeOptions={{ exact: true, includeHash: true }}
               activeProps={{ className: "text-foreground" }}
@@ -72,7 +72,7 @@ export function Header() {
                 <Link
                   key={item.label}
                   to={item.to}
-                  {...(item.hash ? { hash: item.hash } : {})}
+                  hash={item.hash}
                   onClick={() => setOpen(false)}
                   className="flex items-baseline justify-between border-b py-5"
                 >

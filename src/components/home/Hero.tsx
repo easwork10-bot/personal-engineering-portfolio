@@ -1,4 +1,3 @@
-import { KineticEdge } from "@/components/motion/KineticEdge";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { PERSON } from "@/content/portfolio";
@@ -7,10 +6,8 @@ export function Hero() {
   const reduce = useReducedMotion();
   const [first, last] = PERSON.name.split(" ");
   return (
-    <section className="relative overflow-hidden bg-background">
-      <KineticEdge variant="hero-left" />
-      <KineticEdge variant="hero-right" />
-      <div className="container-edit relative z-[1] pt-14 pb-20 md:pt-24 md:pb-32">
+    <section className="bg-background">
+      <div className="container-edit pt-14 pb-20 md:pt-24 md:pb-32">
         <div className="label-mono flex justify-between text-muted-foreground">
           <span>
             <span className="text-primary">00</span> / Portfolio / 2026
