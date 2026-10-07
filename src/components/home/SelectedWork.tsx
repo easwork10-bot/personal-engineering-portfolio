@@ -12,10 +12,10 @@ export function SelectedWork() {
   return (
     <div id="work" className="scroll-mt-14">
       {/* Intro + 01 Snabbprov — product world */}
-      <section className="relative overflow-hidden bg-surface [&>div]:relative [&>div]:z-[1]">
+      <section className="relative overflow-hidden bg-surface">
         <KineticEdge variant="work-left" />
         <KineticEdge variant="work-right" />
-        <div className="container-edit flex flex-col justify-between gap-6 pt-20 pb-12 md:flex-row md:items-end md:pt-28">
+        <div className="container-edit relative z-[1] flex flex-col justify-between gap-6 pt-20 pb-12 md:flex-row md:items-end md:pt-28">
           <div>
             <SectionLabel index="01">Selected work</SectionLabel>
             <h2 className="display-md mt-6 max-w-2xl">One product, two labs — three visual worlds.</h2>
@@ -23,7 +23,7 @@ export function SelectedWork() {
           <span className="label-mono text-muted-foreground">03 featured</span>
         </div>
 
-        <div className="container-edit pb-20 md:pb-28">
+        <div className="container-edit relative z-[1] pb-20 md:pb-28">
           <motion.div
             whileHover={{ y: -4 }}
             transition={{ duration: 0.3 }}

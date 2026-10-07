@@ -53,8 +53,8 @@ const TONE: Record<string, string> = {
 };
 
 const POS: Record<Variant, string> = {
-  "hero-left": "left-[-70px] top-6 lg:left-[-50px]",
-  "hero-right": "right-[-80px] top-0 lg:right-[-60px]",
+  "hero-left": "left-[-110px] top-[190px]",
+  "hero-right": "right-[-120px] top-[200px]",
   "work-left": "left-[-40px] top-[38%]",
   "work-right": "right-[-50px] top-[55%]",
   "academic-left": "left-[-30px] top-[30%]",
@@ -129,7 +129,7 @@ export function KineticEdge({ variant }: { variant: Variant }) {
       ref={ref}
       aria-hidden
       style={reduce ? {} : { y }}
-      className={`kinetic-edge pointer-events-none absolute z-0 hidden select-none md:block ${POS[variant]} ${isLeft ? "origin-left" : "origin-right"} scale-[0.62] xl:scale-100`}
+      className={`kinetic-edge pointer-events-none absolute z-0 hidden select-none md:block ${POS[variant]} ${isLeft ? "origin-left" : "origin-right"} scale-[0.62] xl:scale-[0.85]`}
     >
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ overflow: "visible" }}>
         <defs>
