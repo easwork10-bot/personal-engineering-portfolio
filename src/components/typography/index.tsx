@@ -31,8 +31,9 @@ export function SectionLabel({
 export function ProjectNumber({ n, className }: { n: string; className?: string }) {
   return (
     <span
+      aria-hidden="true"
       className={cn(
-        "font-display text-[5rem] font-medium leading-none tracking-normal md:text-[9rem]",
+        "invisible font-display text-[5rem] font-medium leading-none tracking-normal md:text-[9rem]",
         className,
       )}
     >

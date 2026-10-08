@@ -74,6 +74,21 @@
   --destructive-foreground: oklch(1 0 0);
   --input: var(--border);
   --ring: var(--primary);
+  --tile-0: var(--primary);
+  --tile-1: #e5484d;
+  --tile-2: #ec7478;
+  --tile-3: #f1a0a3;
+  --tile-4: #f7c7c9;
+  --tile-5: var(--background);
+  --tile-6: #e4e4e1;
+  --tile-7: #c8c8c4;
+  --tile-8: #a5a5a0;
+  --tile-9: #696965;
+  --tile-10: #3b3b39;
+  --tile-11: #1f1f1f;
+  --tile-highlight: oklch(1 0 0 / 36%);
+  --tile-shadow: oklch(0 0 0 / 9%);
+  --tile-edge: oklch(0 0 0 / 24%);
 }
 
 @layer base {
@@ -179,4 +194,262 @@
     linear-gradient(to right, var(--border) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Hero kinetic matrix — final placement */
+.kinetic-edge-left,
+.kinetic-edge-right {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.kinetic-edge-left svg,
+.kinetic-edge-right svg {
+  display: block;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+  vector-effect: non-scaling-stroke;
+  filter: none;
+  backface-visibility: hidden;
+  isolation: isolate;
+  -webkit-font-smoothing: antialiased;
+}
+
+.kinetic-tile {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Keep geometry decorative while the static composition is being approved.
+   Interaction can be added in a separate pass without changing placement. */
+.kinetic-edge-left,
+.kinetic-edge-right,
+.kinetic-edge-left svg,
+.kinetic-edge-right svg {
+  pointer-events: none;
+}
+
+/* The artwork belongs to the section, not the viewport. */
+section:has(> .kinetic-edge-hero) {
+  position: relative;
+  overflow: clip;
+}
+
+/* Keep real content above the artwork. */
+section:has(> .kinetic-edge-hero) > :not(.kinetic-edge-left):not(.kinetic-edge-right) {
+  position: relative;
+  z-index: 1;
+}
+
+/* SECTION 00 / HERO: anchor the artwork to the actual section edges.
+   The centered 1440px content container must not pull the edge geometry inward. */
+.kinetic-edge-left.kinetic-edge-hero {
+  left: -34px;
+  top: 0;
+  transform-origin: left top;
+}
+
+.kinetic-edge-right.kinetic-edge-hero {
+  right: -26px;
+  top: 0;
+  transform-origin: right top;
+}
+
+@media (min-width: 1440px) {
+  .kinetic-edge-left.kinetic-edge-hero,
+  .kinetic-edge-right.kinetic-edge-hero {
+    transform: scale(1);
+  }
+}
+
+@media (min-width: 1180px) and (max-width: 1439px) {
+  .kinetic-edge-left.kinetic-edge-hero,
+  .kinetic-edge-right.kinetic-edge-hero {
+    transform: scale(0.88);
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1179px) {
+  .kinetic-edge-left.kinetic-edge-hero,
+  .kinetic-edge-right.kinetic-edge-hero {
+    transform: scale(0.72);
+  }
+}
+
+@media (max-width: 899px) {
+  .kinetic-edge-right.kinetic-edge-hero {
+    display: none;
+  }
+
+  .kinetic-edge-left.kinetic-edge-hero {
+    left: -24px;
+    top: 12px;
+    transform: scale(0.58);
+    opacity: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-edge-left,
+  .kinetic-edge-right {
+    transform: none;
+  }
+}
+
+/* Work / academic variants kept for later sections */
+.kinetic-edge-left.kinetic-edge-work {
+  left: 12px;
+  top: 110px;
+  transform-origin: left top;
+}
+.kinetic-edge-right.kinetic-edge-work {
+  right: 8px;
+  top: 115px;
+  transform-origin: right top;
+}
+.kinetic-edge-left.kinetic-edge-academic {
+  left: 14px;
+  top: 420px;
+  transform-origin: left top;
+}
+.kinetic-edge-right.kinetic-edge-academic {
+  right: 12px;
+  top: 440px;
+  transform-origin: right top;
+}
+
+@media (min-width: 1280px) {
+  .kinetic-edge-left.kinetic-edge-work,
+  .kinetic-edge-right.kinetic-edge-work {
+    transform: scale(0.85);
+  }
+
+  .kinetic-edge-left.kinetic-edge-academic,
+  .kinetic-edge-right.kinetic-edge-academic {
+    transform: scale(0.8);
+  }
+}
+
+@media (max-width: 767px) {
+  .kinetic-edge-left.kinetic-edge-work,
+  .kinetic-edge-right.kinetic-edge-work,
+  .kinetic-edge-left.kinetic-edge-academic,
+  .kinetic-edge-right.kinetic-edge-academic {
+    display: none;
+  }
+}
+
+/* Section 01: sparse left accents and a denser lower-right diagonal bank. */
+section:has(> .kinetic-edge-work) {
+  overflow: clip;
+}
+section:has(> .kinetic-edge-work) > :not(.kinetic-edge-left):not(.kinetic-edge-right) {
+  position: relative;
+  z-index: 1;
+}
+.kinetic-edge-left.kinetic-edge-work {
+  left: -18px;
+  top: 32%;
+  transform-origin: left top;
+}
+.kinetic-edge-right.kinetic-edge-work {
+  right: -46px;
+  top: auto;
+  bottom: -12px;
+  transform-origin: right bottom;
+}
+@media (min-width: 1440px) {
+  .kinetic-edge-left.kinetic-edge-work,
+  .kinetic-edge-right.kinetic-edge-work {
+    transform: scale(1);
+  }
+}
+
+/* Academic: restrained gray edge fragments with detached pink accents. */
+section:has(> .kinetic-edge-academic) {
+  overflow: clip;
+}
+section:has(> .kinetic-edge-academic) > :not(.kinetic-edge-left):not(.kinetic-edge-right) {
+  position: relative;
+  z-index: 1;
+}
+.kinetic-edge-left.kinetic-edge-academic {
+  left: -20px;
+  top: 30%;
+  transform-origin: left top;
+}
+.kinetic-edge-right.kinetic-edge-academic {
+  right: -25px;
+  top: 18%;
+  transform-origin: right top;
+}
+@media (min-width: 1440px) {
+  .kinetic-edge-left.kinetic-edge-academic,
+  .kinetic-edge-right.kinetic-edge-academic {
+    transform: scale(1);
+  }
+}
+
+/* Section 04: open stepped formations, distinct from the other sections. */
+section:has(> .kinetic-edge-about) {
+  overflow: clip;
+}
+section:has(> .kinetic-edge-about) > :not(.kinetic-edge-left):not(.kinetic-edge-right) {
+  position: relative;
+  z-index: 1;
+}
+.kinetic-edge-left.kinetic-edge-about {
+  left: -40px;
+  top: 24%;
+  transform-origin: left top;
+}
+.kinetic-edge-right.kinetic-edge-about {
+  right: -38px;
+  bottom: 32px;
+  transform-origin: right bottom;
+}
+@media (min-width: 768px) and (max-width: 1439px) {
+  .kinetic-edge-left.kinetic-edge-about,
+  .kinetic-edge-right.kinetic-edge-about {
+    transform: scale(0.7);
+  }
+}
+@media (max-width: 767px) {
+  .kinetic-edge-left.kinetic-edge-about,
+  .kinetic-edge-right.kinetic-edge-about {
+    display: none;
+  }
+}
+
+/* Infrastructure: separated graphite stacks linked by red/pink accents. */
+section:has(> .kinetic-edge-infrastructure) {
+  overflow: clip;
+}
+section:has(> .kinetic-edge-infrastructure) > :not(.kinetic-edge-left):not(.kinetic-edge-right) {
+  position: relative;
+  z-index: 1;
+}
+.kinetic-edge-left.kinetic-edge-infrastructure {
+  left: -34px;
+  top: 22%;
+  transform-origin: left top;
+}
+.kinetic-edge-right.kinetic-edge-infrastructure {
+  right: -42px;
+  bottom: 22px;
+  transform-origin: right bottom;
+}
+@media (min-width: 768px) and (max-width: 1439px) {
+  .kinetic-edge-left.kinetic-edge-infrastructure,
+  .kinetic-edge-right.kinetic-edge-infrastructure {
+    transform: scale(0.7);
+  }
+}
+@media (max-width: 767px) {
+  .kinetic-edge-left.kinetic-edge-infrastructure,
+  .kinetic-edge-right.kinetic-edge-infrastructure {
+    display: none;
+  }
 }

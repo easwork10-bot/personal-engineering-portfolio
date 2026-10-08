@@ -1,16 +1,18 @@
+import { AmbientGeometry } from "@/components/geometry/AmbientGeometry";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { PERSON } from "@/content/portfolio";
+import { PERSON, SECTIONS } from "@/content/portfolio";
 
 export function Hero() {
   const reduce = useReducedMotion();
   const [first, last] = PERSON.name.split(" ");
   return (
-    <section className="bg-background">
-      <div className="container-edit pt-14 pb-20 md:pt-24 md:pb-32">
+    <section className="relative bg-background">
+      <AmbientGeometry variant="hero" />
+      <div className="relative container-edit pt-14 pb-20 md:pt-24 md:pb-32">
         <div className="label-mono flex justify-between text-muted-foreground">
           <span>
-            <span className="text-primary">00</span> / Portfolio / 2026
+            <span className="text-primary">{SECTIONS.root.sectionId}</span> / Portfolio / 2026
           </span>
           <span className="hidden md:inline">
             Index — Work · Academic · Lab · Experience · About

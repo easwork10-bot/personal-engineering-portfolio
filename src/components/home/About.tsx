@@ -1,13 +1,15 @@
+import { AmbientGeometry } from "@/components/geometry/AmbientGeometry";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/typography";
-import { ABOUT_AREAS, PERSON } from "@/content/portfolio";
+import { ABOUT_AREAS, PERSON, SECTIONS } from "@/content/portfolio";
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-14 bg-pale">
-      <div className="container-edit grid gap-12 py-24 md:grid-cols-12 md:py-32">
+    <section id="about" className="relative scroll-mt-14 bg-pale">
+      <AmbientGeometry variant="about" />
+      <div className="relative container-edit grid gap-12 py-24 md:grid-cols-12 md:py-32">
         <Reveal className="md:col-span-7">
-          <SectionLabel index="04">About</SectionLabel>
+          <SectionLabel index={SECTIONS.about.sectionId}>About</SectionLabel>
           <p className="display-md mt-6">
             {PERSON.name} — Computer Science graduate from the University of Gävle, working where{" "}
             <span className="text-primary">software, data and infrastructure</span> meet.

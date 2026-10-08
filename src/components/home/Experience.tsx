@@ -1,13 +1,13 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/typography";
-import { EXPERIENCE } from "@/content/portfolio";
+import { EXPERIENCE, SECTIONS } from "@/content/portfolio";
 
 export function Experience() {
   return (
     <section id="experience" className="scroll-mt-14 bg-graphite text-graphite-foreground">
       <div className="container-edit py-24 md:py-32">
         <Reveal>
-          <SectionLabel index="03" tone="inverse">
+          <SectionLabel index={SECTIONS.experience.sectionId} tone="inverse">
             Experience
           </SectionLabel>
         </Reveal>
@@ -18,7 +18,9 @@ export function Experience() {
                 key={r.org}
                 className="group grid gap-6 border-b border-line-dark py-10 md:grid-cols-12"
               >
-                <span className="label-mono text-primary md:col-span-3">{r.when}</span>
+                <span className="label-mono text-primary md:col-span-3">
+                  {r.itemId} / {r.when}
+                </span>
                 <div className="md:col-span-4">
                   <div className="font-display text-4xl font-medium tracking-tight transition-transform group-hover:translate-x-1 md:text-6xl">
                     {r.org}

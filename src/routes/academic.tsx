@@ -1,3 +1,4 @@
+import { AmbientGeometry } from "@/components/geometry/AmbientGeometry";
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -8,6 +9,7 @@ import {
   ACADEMIC_DATA,
   ACADEMIC_STANDARD,
   THESIS,
+  SECTIONS,
   type AcademicProject,
 } from "@/content/portfolio";
 
@@ -34,7 +36,9 @@ function Rows({ items, large }: { items: AcademicProject[]; large?: boolean }) {
     <ul className="mt-8 border-t">
       {items.map((p) => (
         <li key={p.name} className="grid gap-3 border-b py-6 md:grid-cols-12">
-          <span className="label-mono text-academic md:col-span-3">{p.group}</span>
+          <span className="label-mono text-academic md:col-span-3">
+            {p.itemId} / {p.group}
+          </span>
           <div className="md:col-span-5">
             <div
               className={
@@ -63,11 +67,12 @@ function AcademicPage() {
     <>
       <Header />
       <main>
-        <section className="bg-surface">
-          <div className="container-edit grid gap-12 py-16 md:grid-cols-12 md:py-24">
+        <section className="relative bg-surface">
+          <AmbientGeometry variant="academic" />
+          <div className="relative container-edit grid gap-12 py-16 md:grid-cols-12 md:py-24">
             <div className="md:col-span-6">
-              <SectionLabel index="01" tone="academic">
-                Featured research
+              <SectionLabel index={SECTIONS.academic.sectionId} tone="academic">
+                Academic / {THESIS.itemId} / Featured research
               </SectionLabel>
               <h1 className="display-lg mt-8">{THESIS.title}</h1>
               <p className="mt-6 text-lg text-muted-foreground">{THESIS.summary}</p>
@@ -87,18 +92,18 @@ function AcademicPage() {
         </section>
         <section className="bg-background">
           <div className="container-edit py-16 md:py-24">
-            <SectionLabel index="02" tone="academic">
+            <SectionLabel index="ACADEMIC.SOFTWARE" tone="academic">
               Software & geospatial
             </SectionLabel>
             <Rows items={ACADEMIC_STANDARD} large />
             <div className="mt-16">
-              <SectionLabel index="03" tone="academic">
+              <SectionLabel index="ACADEMIC.APPLICATIONS" tone="academic">
                 Applications & algorithms
               </SectionLabel>
             </div>
             <Rows items={ACADEMIC_COMPACT} />
             <div className="mt-16">
-              <SectionLabel index="04" tone="academic">
+              <SectionLabel index="ACADEMIC.DATA" tone="academic">
                 Data & analysis
               </SectionLabel>
             </div>

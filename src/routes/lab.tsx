@@ -4,7 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SectionLabel, Tag } from "@/components/typography";
 import { AiLabMap } from "@/components/previews/AiLabMap";
 import { ArchitectureFlow } from "@/components/previews/ArchitectureFlow";
-import { AI_LAB, INFRA_LAB } from "@/content/portfolio";
+import { AI_LAB, INFRA_LAB, SECTIONS } from "@/content/portfolio";
 
 const TITLE = "Lab — AI tooling & infrastructure / Eas Alghiad";
 const DESC =
@@ -29,10 +29,10 @@ function LabPage() {
     <>
       <Header />
       <main>
-        <section className="bg-graphite text-graphite-foreground">
-          <div className="container-edit py-16 md:py-24">
-            <SectionLabel index="01" tone="inverse">
-              Lab / {AI_LAB.category}
+        <section className="relative bg-graphite text-graphite-foreground">
+          <div className="relative container-edit py-16 md:py-24">
+            <SectionLabel index={SECTIONS.lab.sectionId} tone="inverse">
+              Lab / {AI_LAB.itemId} / AI Infrastructure · Developer Tooling
             </SectionLabel>
             <h1 className="display-lg mt-8">{AI_LAB.name}</h1>
             <p className="mt-6 max-w-xl text-lg opacity-70">{AI_LAB.description}</p>
@@ -57,8 +57,8 @@ function LabPage() {
         </section>
         <section className="bg-pale">
           <div className="container-edit py-16 md:py-24">
-            <SectionLabel index="02" tone="lab">
-              Lab / {INFRA_LAB.category}
+            <SectionLabel index={INFRA_LAB.itemId} tone="lab">
+              Infrastructure
             </SectionLabel>
             <h2 className="display-lg mt-8">{INFRA_LAB.name}</h2>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">{INFRA_LAB.description}</p>

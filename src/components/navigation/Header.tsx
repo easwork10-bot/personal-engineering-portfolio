@@ -3,19 +3,20 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PERSON } from "@/content/portfolio";
+import { PERSON, SECTIONS } from "@/content/portfolio";
 
 type NavItem = {
   label: string;
+  sectionId: string;
   to: "/" | "/work" | "/academic" | "/lab" | "/experience" | "/about";
 };
 
 export const NAV: NavItem[] = [
-  { label: "Work", to: "/work" },
-  { label: "Academic", to: "/academic" },
-  { label: "Lab", to: "/lab" },
-  { label: "Experience", to: "/experience" },
-  { label: "About", to: "/about" },
+  { label: "Work", to: "/work", sectionId: SECTIONS.work.sectionId },
+  { label: "Academic", to: "/academic", sectionId: SECTIONS.academic.sectionId },
+  { label: "Lab", to: "/lab", sectionId: SECTIONS.lab.sectionId },
+  { label: "Experience", to: "/experience", sectionId: SECTIONS.experience.sectionId },
+  { label: "About", to: "/about", sectionId: SECTIONS.about.sectionId },
 ];
 
 export function Header() {
@@ -104,7 +105,7 @@ export function Header() {
             className="fixed inset-x-0 top-14 z-50 h-[calc(100dvh-3.5rem)] overflow-y-auto bg-background md:hidden"
           >
             <nav aria-label="Mobile navigation" className="container-edit flex flex-col pt-6">
-              {NAV.map((item, i) => (
+              {NAV.map((item) => (
                 <Link
                   key={item.label}
                   to={item.to}
@@ -114,7 +115,9 @@ export function Header() {
                   <span className="font-display text-4xl font-medium tracking-tight">
                     {item.label}
                   </span>
-                  <span className="label-mono text-primary">0{i + 1}</span>
+                  <span aria-hidden="true" className="invisible label-mono text-primary">
+                    {item.sectionId}
+                  </span>
                 </Link>
               ))}
             </nav>

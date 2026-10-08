@@ -1,5 +1,21 @@
 /** All portfolio content in one place — add future projects here. Only verified facts. */
 
+export const SECTIONS = {
+  root: { sectionId: "00", label: "Root" },
+  work: { sectionId: "01", label: "Work" },
+  academic: { sectionId: "02", label: "Academic" },
+  lab: { sectionId: "03", label: "Lab" },
+  experience: { sectionId: "04", label: "Experience" },
+  about: { sectionId: "05", label: "About" },
+} as const;
+
+type ItemNamespace = "WORK" | "ACADEMIC" | "LAB" | "EXP";
+export type ItemId<N extends ItemNamespace = ItemNamespace> = `${N}.${number}`;
+
+function identify<N extends ItemNamespace>(sectionId: string, itemId: ItemId<N>) {
+  return { sectionId, itemId };
+}
+
 export const PERSON = {
   name: "Eas Alghiad",
   short: "EA",
@@ -7,6 +23,7 @@ export const PERSON = {
 };
 
 export const SNABBPROV = {
+  ...identify(SECTIONS.work.sectionId, "WORK.01"),
   name: "Snabbprov",
   subtitle: "Driving Test Availability Platform",
   category: "Full-stack · Automation · Data",
@@ -36,6 +53,7 @@ export const SNABBPROV = {
 };
 
 export const AI_LAB = {
+  ...identify(SECTIONS.lab.sectionId, "LAB.01"),
   name: "Self-Hosted AI Development Lab",
   category: "Lab · AI Infrastructure · Developer Tooling",
   description:
@@ -65,6 +83,7 @@ export const AI_LAB = {
 };
 
 export const INFRA_LAB = {
+  ...identify(SECTIONS.lab.sectionId, "LAB.02"),
   name: "Personal Infrastructure Lab",
   category: "Lab · Infrastructure",
   description:
@@ -88,6 +107,7 @@ export const INFRA_LAB = {
 };
 
 export const THESIS = {
+  ...identify(SECTIONS.academic.sectionId, "ACADEMIC.01"),
   title: "Bachelor Thesis with Lantmäteriet",
   category: "Academic · Research · Visualization",
   summary:
@@ -108,6 +128,8 @@ export const THESIS = {
 };
 
 export type AcademicProject = {
+  sectionId: typeof SECTIONS.academic.sectionId;
+  itemId: ItemId<"ACADEMIC">;
   name: string;
   group: string;
   stack: string[];
@@ -117,6 +139,8 @@ export type AcademicProject = {
 
 export const ACADEMIC_STANDARD: AcademicProject[] = [
   {
+    sectionId: SECTIONS.academic.sectionId,
+    itemId: "ACADEMIC.02",
     name: "Wind Power Site Selection",
     group: "Geospatial · Desktop GIS",
     stack: ["C#", "WPF", "ArcGIS Pro SDK"],
@@ -132,6 +156,8 @@ export const ACADEMIC_STANDARD: AcademicProject[] = [
     ],
   },
   {
+    sectionId: SECTIONS.academic.sectionId,
+    itemId: "ACADEMIC.03",
     name: "Wind Turbines & Bird Observations Web GIS",
     group: "Geospatial · Web GIS",
     stack: ["JavaScript", "Leaflet", "Turf.js", "GeoServer", "PostGIS"],
@@ -145,6 +171,8 @@ export const ACADEMIC_STANDARD: AcademicProject[] = [
     ],
   },
   {
+    sectionId: SECTIONS.academic.sectionId,
+    itemId: "ACADEMIC.04",
     name: "LinguaLink",
     group: "Software · Android",
     stack: ["Kotlin", "Android", "Firebase ML Kit"],
@@ -162,12 +190,16 @@ export const ACADEMIC_STANDARD: AcademicProject[] = [
 
 export const ACADEMIC_COMPACT: AcademicProject[] = [
   {
+    sectionId: SECTIONS.academic.sectionId,
+    itemId: "ACADEMIC.05",
     name: "Fitness Tracking Application",
     group: "Software",
     stack: ["Java", "MVC", "Swing"],
     points: ["CSV import", "Persistence", "Statistics", "Charts", "Route visualization"],
   },
   {
+    sectionId: SECTIONS.academic.sectionId,
+    itemId: "ACADEMIC.06",
     name: "Shortest Path Finder",
     group: "Algorithms",
     stack: ["Java", "Dijkstra", "Graphs", "Priority queue", "Min-heap"],
@@ -175,6 +207,8 @@ export const ACADEMIC_COMPACT: AcademicProject[] = [
     purpose: "Calculates and visualizes shortest routes between Swedish cities.",
   },
   {
+    sectionId: SECTIONS.academic.sectionId,
+    itemId: "ACADEMIC.07",
     name: "Leaderleder",
     group: "Geospatial · Scrum",
     stack: ["ArcGIS API for JavaScript", "JSON", "GPX", "Scrum"],
@@ -184,12 +218,16 @@ export const ACADEMIC_COMPACT: AcademicProject[] = [
 
 export const ACADEMIC_DATA: AcademicProject[] = [
   {
+    sectionId: SECTIONS.academic.sectionId,
+    itemId: "ACADEMIC.08",
     name: "Agricultural Site Selection",
     group: "Data · Remote sensing",
     stack: ["Landsat", "DEM", "MCA", "AHP", "Hydrological analysis"],
     points: [],
   },
   {
+    sectionId: SECTIONS.academic.sectionId,
+    itemId: "ACADEMIC.09",
     name: "Wildfire Restoration Assessment",
     group: "Data · Image processing",
     stack: ["MATLAB", "RGB / IR", "NDVI", "NDWI", "Image processing"],
@@ -199,6 +237,7 @@ export const ACADEMIC_DATA: AcademicProject[] = [
 
 export const EXPERIENCE = [
   {
+    ...identify(SECTIONS.experience.sectionId, "EXP.01"),
     when: "Sep 2022 — Mar 2024",
     org: "Learnist",
     role: "Coding Teacher · Part-time",

@@ -1,9 +1,10 @@
+import { AmbientGeometry } from "@/components/geometry/AmbientGeometry";
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SectionLabel, Tag } from "@/components/typography";
 import { SnabbprovPreview } from "@/components/previews/BrowserPreview";
-import { SNABBPROV } from "@/content/portfolio";
+import { SNABBPROV, SECTIONS } from "@/content/portfolio";
 
 const TITLE = "Work — Snabbprov / Eas Alghiad";
 const DESC =
@@ -28,11 +29,14 @@ function WorkPage() {
     <>
       <Header />
       <main>
-        <section className="bg-background">
-          <div className="container-edit pt-12 pb-16 md:pt-20">
-            <SectionLabel index="01">Work / {SNABBPROV.category}</SectionLabel>
+        <section className="relative bg-background">
+          <AmbientGeometry variant="work" />
+          <div className="relative container-edit pt-12 pb-16 md:pt-20">
+            <SectionLabel index={SECTIONS.work.sectionId}>Work / {SNABBPROV.category}</SectionLabel>
             <h1 className="display-xl mt-8">{SNABBPROV.name}</h1>
-            <p className="label-mono mt-4 text-primary">{SNABBPROV.subtitle}</p>
+            <p className="label-mono mt-4 text-primary">
+              {SNABBPROV.itemId} / {SNABBPROV.subtitle}
+            </p>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
               {SNABBPROV.description}
             </p>
@@ -53,7 +57,7 @@ function WorkPage() {
         </section>
         <section className="bg-graphite text-graphite-foreground">
           <div className="container-edit py-20 md:py-28">
-            <SectionLabel index="02" tone="inverse">
+            <SectionLabel index={SNABBPROV.itemId} tone="inverse">
               Implementation
             </SectionLabel>
             <ul className="mt-12 border-t border-line-dark">
