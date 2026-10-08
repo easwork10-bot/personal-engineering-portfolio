@@ -31,8 +31,9 @@ export function SectionLabel({
 export function ProjectNumber({ n, className }: { n: string; className?: string }) {
   return (
     <span
+      aria-hidden="true"
       className={cn(
-        "font-display text-[5rem] font-medium leading-none tracking-[-0.06em] md:text-[9rem]",
+        "invisible font-display text-[5rem] font-medium leading-none tracking-normal md:text-[9rem]",
         className,
       )}
     >
@@ -57,7 +58,12 @@ export function Tag({ children, inverse }: { children: ReactNode; inverse?: bool
 export function Meta({ k, v, inverse }: { k: string; v: string; inverse?: boolean | undefined }) {
   return (
     <div>
-      <div className={cn("label-mono", inverse ? "text-graphite-foreground/50" : "text-muted-foreground")}>
+      <div
+        className={cn(
+          "label-mono",
+          inverse ? "text-graphite-foreground/50" : "text-muted-foreground",
+        )}
+      >
         {k}
       </div>
       <div className="label-mono mt-1 text-[12px]">{v}</div>

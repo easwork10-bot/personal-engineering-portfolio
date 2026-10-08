@@ -13,7 +13,10 @@ export function ArchitectureFlow({
   inverse?: boolean | undefined;
   accent?: "primary" | "lab";
 }) {
-  const hl = accent === "lab" ? "bg-lab text-primary-foreground border-lab" : "bg-primary text-primary-foreground border-primary";
+  const hl =
+    accent === "lab"
+      ? "bg-lab text-primary-foreground border-lab"
+      : "bg-primary text-primary-foreground border-primary";
   return (
     <div className="flex flex-col items-stretch gap-2 md:flex-row md:items-center">
       {nodes.map((n, i) => (
@@ -32,7 +35,12 @@ export function ArchitectureFlow({
             {n.v && <div className="mt-3 text-sm opacity-80 md:mt-6">{n.v}</div>}
           </div>
           {i < nodes.length - 1 && (
-            <span className={cn("label-mono self-center", inverse ? "opacity-50" : "text-muted-foreground")}>
+            <span
+              className={cn(
+                "label-mono self-center",
+                inverse ? "opacity-50" : "text-muted-foreground",
+              )}
+            >
               <span className="hidden md:inline">→</span>
               <span className="md:hidden">↓</span>
             </span>

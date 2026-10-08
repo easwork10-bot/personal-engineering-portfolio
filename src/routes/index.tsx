@@ -8,7 +8,8 @@ import { Experience } from "@/components/home/Experience";
 import { About } from "@/components/home/About";
 
 const TITLE = "Eas Alghiad — Software Engineer Portfolio";
-const DESC = "Eas Alghiad: full-stack software, AI agent tooling, geospatial systems and self-hosted infrastructure. Computer Science, University of Gävle.";
+const DESC =
+  "Eas Alghiad: full-stack software, AI agent tooling, geospatial systems and self-hosted infrastructure. Computer Science, University of Gävle.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

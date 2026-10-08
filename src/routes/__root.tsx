@@ -79,7 +79,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Eas Alghiad — Engineering Portfolio" },
-      { name: "description", content: "Eas Alghiad: software, AI tooling, geospatial systems and self-hosted infrastructure." },
+      {
+        name: "description",
+        content:
+          "Eas Alghiad: software, AI tooling, geospatial systems and self-hosted infrastructure.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

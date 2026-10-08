@@ -1,18 +1,22 @@
+import { AmbientGeometry } from "@/components/geometry/AmbientGeometry";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { PERSON } from "@/content/portfolio";
+import { PERSON, SECTIONS } from "@/content/portfolio";
 
 export function Hero() {
   const reduce = useReducedMotion();
   const [first, last] = PERSON.name.split(" ");
   return (
-    <section className="bg-background">
-      <div className="container-edit pt-14 pb-20 md:pt-24 md:pb-32">
+    <section className="relative bg-background">
+      <AmbientGeometry variant="hero" />
+      <div className="relative container-edit pt-14 pb-20 md:pt-24 md:pb-32">
         <div className="label-mono flex justify-between text-muted-foreground">
           <span>
-            <span className="text-primary">00</span> / Portfolio / 2026
+            <span className="text-primary">{SECTIONS.root.sectionId}</span> / Portfolio / 2026
           </span>
-          <span className="hidden md:inline">Index — Work · Academic · Lab · Experience · About</span>
+          <span className="hidden md:inline">
+            Index — Work · Academic · Lab · Experience · About
+          </span>
         </div>
 
         <motion.h1
@@ -29,7 +33,8 @@ export function Hero() {
 
         <div className="mt-14 grid gap-12 border-t pt-8 md:mt-24 md:grid-cols-12">
           <p className="font-display text-2xl leading-snug tracking-tight md:col-span-6 md:text-3xl">
-            Software engineer building full-stack products, AI agent tooling, geospatial systems and self-hosted infrastructure.
+            Software engineer building full-stack products, AI agent tooling, geospatial systems and
+            self-hosted infrastructure.
           </p>
           <div className="flex flex-col gap-3 md:col-span-3 md:col-start-8">
             <Link
@@ -38,7 +43,10 @@ export function Hero() {
             >
               Explore work <span className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
-            <Link to="/lab" className="label-mono flex items-center justify-between rounded-xs border px-5 py-4 text-[12px] hover:border-foreground">
+            <Link
+              to="/lab"
+              className="label-mono flex items-center justify-between rounded-xs border px-5 py-4 text-[12px] hover:border-foreground"
+            >
               Enter the lab <span>→</span>
             </Link>
           </div>

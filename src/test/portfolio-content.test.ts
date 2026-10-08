@@ -1,0 +1,65 @@
+import { describe, expect, it } from "vitest";
+import {
+  EXPERIENCE,
+  THESIS,
+  SECTIONS,
+  SNABBPROV,
+  AI_LAB,
+  INFRA_LAB,
+  ACADEMIC_STANDARD,
+  ACADEMIC_COMPACT,
+  ACADEMIC_DATA,
+} from "@/content/portfolio";
+
+describe("Verified portfolio facts", () => {
+  it("only includes the verified Learnist teaching role", () => {
+    expect(EXPERIENCE.map(({ org, role, when }) => ({ org, role, when }))).toEqual([
+      { org: "Learnist", role: "Coding Teacher · Part-time", when: "Sep 2022 — Mar 2024" },
+    ]);
+  });
+  it("records exactly three thesis prototypes", () => {
+    expect(THESIS.meta.find(([key]) => key === "Prototypes")?.[1]).toBe("3");
+  });
+  it("records exactly seven research participants", () => {
+    expect(THESIS.meta.find(([key]) => key === "Participants")?.[1]).toBe("7");
+  });
+});
+
+describe("Portfolio identifiers", () => {
+  it("keeps the approved section mapping", () => {
+    expect(Object.values(SECTIONS).map(({ sectionId, label }) => [sectionId, label])).toEqual([
+      ["00", "Root"],
+      ["01", "Work"],
+      ["02", "Academic"],
+      ["03", "Lab"],
+      ["04", "Experience"],
+      ["05", "About"],
+    ]);
+  });
+  it("uses unique namespaced IDs with the correct parent section", () => {
+    const items = [
+      SNABBPROV,
+      THESIS,
+      AI_LAB,
+      INFRA_LAB,
+      ...EXPERIENCE,
+      ...ACADEMIC_STANDARD,
+      ...ACADEMIC_COMPACT,
+      ...ACADEMIC_DATA,
+    ];
+    const parents = { WORK: "01", ACADEMIC: "02", LAB: "03", EXP: "04" };
+    expect(new Set(items.map((item) => item.itemId)).size).toBe(items.length);
+    for (const item of items) {
+      expect(item.itemId).toMatch(/^(WORK|ACADEMIC|LAB|EXP)\.\d{2}$/);
+      const namespace = item.itemId.split(".")[0] as keyof typeof parents;
+      expect(item.sectionId).toBe(parents[namespace]);
+    }
+    expect([
+      SNABBPROV.itemId,
+      THESIS.itemId,
+      AI_LAB.itemId,
+      INFRA_LAB.itemId,
+      EXPERIENCE[0]?.itemId,
+    ]).toEqual(["WORK.01", "ACADEMIC.01", "LAB.01", "LAB.02", "EXP.01"]);
+  });
+});

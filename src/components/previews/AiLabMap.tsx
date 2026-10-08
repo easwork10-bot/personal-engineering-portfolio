@@ -18,11 +18,17 @@ export function AiLabMap() {
       <div className="flex flex-col gap-3">
         <div className="label-mono text-graphite-foreground/50">Control</div>
         <div className={cn(box, "border-primary bg-primary text-primary-foreground")}>
-          <div className="label-mono flex justify-between"><span>OmniRoute</span><span className="opacity-60">Router</span></div>
+          <div className="label-mono flex justify-between">
+            <span>OmniRoute</span>
+            <span className="opacity-60">Router</span>
+          </div>
           <div className="mt-6 text-sm">OpenAI-compatible API · local / cloud routing</div>
         </div>
         <div className={box}>
-          <div className="label-mono flex justify-between"><span>MCP</span><span className="opacity-50">Tools</span></div>
+          <div className="label-mono flex justify-between">
+            <span>MCP</span>
+            <span className="opacity-50">Tools</span>
+          </div>
           <div className="mt-2 text-sm opacity-60">Integrations · permissions · instructions</div>
         </div>
       </div>
@@ -41,7 +47,7 @@ export function AiLabMap() {
       <div className="label-mono mt-2 flex flex-wrap gap-x-6 gap-y-2 border-t border-line-dark pt-4 text-graphite-foreground/60 md:col-span-5">
         <span>Host / Ubuntu + Docker Compose</span>
         <span>Access / Tailscale (private)</span>
-        <span>Secrets / kept out of agent context</span>
+        <span>Security / permissions & secret handling</span>
       </div>
     </div>
   );

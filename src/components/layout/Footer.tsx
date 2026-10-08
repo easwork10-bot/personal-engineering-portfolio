@@ -16,15 +16,14 @@ export function Footer() {
           <span className="text-primary">.</span>
         </h2>
         <nav className="mt-16 grid grid-cols-2 border-t md:grid-cols-5">
-          {NAV.map((l, i) => (
+          {NAV.map((l) => (
             <Link
               key={l.label}
               to={l.to}
-              {...(l.hash ? { hash: l.hash } : {})}
               className="group flex items-center justify-between border-b py-6 pr-6 md:border-b-0 md:border-r md:pl-6 md:first:pl-0 md:last:border-r-0"
             >
               <span className="label-mono text-[13px] transition-colors group-hover:text-primary">
-                <span className="text-muted-foreground">0{i + 1} </span>
+                <span className="text-muted-foreground">{l.sectionId} </span>
                 {l.label}
               </span>
               <span className="transition-transform group-hover:translate-x-0.5">→</span>
