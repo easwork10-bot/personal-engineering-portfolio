@@ -7,6 +7,7 @@ import { AiLabMap } from "@/components/previews/AiLabMap";
 import { ArchitectureFlow } from "@/components/previews/ArchitectureFlow";
 import { AI_LAB, INFRA_LAB, SNABBPROV, SECTIONS } from "@/content/portfolio";
 import { AmbientGeometry } from "@/components/geometry/AmbientGeometry";
+import { EngineeringMarginalia } from "@/components/decor/EngineeringMarginalia";
 
 export function SelectedWork() {
   return (
@@ -14,6 +15,7 @@ export function SelectedWork() {
       {/* Intro + 01 Snabbprov — product world */}
       <section className="relative bg-surface">
         <AmbientGeometry variant="work" />
+        <EngineeringMarginalia variant="snabbprov" />
         <div className="relative container-edit flex flex-col justify-between gap-6 pt-16 pb-10 md:flex-row md:items-end md:pt-24">
           <div>
             <SectionLabel index={SECTIONS.work.sectionId}>Selected work</SectionLabel>

@@ -1,4 +1,5 @@
 import { AmbientGeometry } from "@/components/geometry/AmbientGeometry";
+import { EngineeringMarginalia } from "@/components/decor/EngineeringMarginalia";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { PERSON, SECTIONS } from "@/content/portfolio";
@@ -9,6 +10,7 @@ export function Hero() {
   return (
     <section className="relative bg-background">
       <AmbientGeometry variant="hero" />
+      <EngineeringMarginalia variant="home" />
       <div className="relative container-edit pt-14 pb-20 md:pt-24 md:pb-32">
         <div className="label-mono flex justify-between text-muted-foreground">
           <span>
