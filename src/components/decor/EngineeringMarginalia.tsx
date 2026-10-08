@@ -101,13 +101,13 @@ export function EngineeringMarginalia({ variant }: { variant: keyof typeof VARIA
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 hidden select-none overflow-hidden xl:block"
+      className="pointer-events-none absolute inset-0 z-[1] hidden select-none overflow-hidden lg:block"
     >
       {VARIANTS[variant].map((f, i) => (
         <div
           key={i}
-          className="absolute font-mono text-[10px] leading-[1.5] text-foreground"
-          style={{ ...f.pos, opacity: f.strong ? 0.1 : 0.06, textAlign: f.align ?? "left" }}
+          className="absolute font-mono text-[11px] leading-[1.5] text-foreground"
+          style={{ ...f.pos, opacity: f.strong ? 0.5 : 0.35, textAlign: f.align ?? "left" }}
         >
           {f.lines.map((l, j) => (
             <div key={j}>
