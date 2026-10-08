@@ -115,7 +115,7 @@ export function EngineeringMarginalia({ variant }: { variant: keyof typeof VARIA
                 className={`flex items-center gap-1.5 ${f.align === "right" ? "justify-end" : ""}`}
               >
                 {f.anchor === j && (
-                  <span className="inline-block size-1 rounded-full bg-primary" style={{ opacity: 6 }} />
+                  <span className="inline-block size-1 rounded-full bg-primary" />
                 )}
                 <span className="whitespace-pre">{l}</span>
               </div>
