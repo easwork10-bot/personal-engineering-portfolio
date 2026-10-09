@@ -6,6 +6,7 @@ import { SectionLabel, Tag } from "@/components/typography";
 import { SnabbprovPreview } from "@/components/previews/BrowserPreview";
 import { FlyttRadarPreview } from "@/components/previews/FlyttRadarPreview";
 import { SNABBPROV, FLYTTRADAR, SECTIONS } from "@/content/portfolio";
+import { SnabbprovTechnicalMural } from "@/components/geometry/SnabbprovTechnicalMural";
 
 const TITLE = "Work — Snabbprov & FlyttRadar / Eas Alghiad";
 const DESC =
@@ -48,8 +49,9 @@ function WorkPage() {
             </div>
           </div>
         </section>
-        <section className="bg-pale">
-          <div className="container-edit py-10 md:py-12">
+        <section className="relative bg-pale">
+          <SnabbprovTechnicalMural />
+          <div className="relative z-[1] container-edit py-10 md:py-12">
             <div className="work-preview">
             <SnabbprovPreview />
             <p className="label-mono mt-4 text-center text-muted-foreground">
