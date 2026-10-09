@@ -465,10 +465,10 @@ section:has(> .kinetic-edge-infrastructure) > :not(.kinetic-edge-left):not(.kine
   max-width: 1056px;
   margin-inline: auto;
 }
-.work-page .work-preview > div > div:nth-child(2) > div > div.rounded-md .aspect-square {
+.work-page .work-preview .aspect-square {
   aspect-ratio: 1.45;
 }
-.work-page .flytt-map { min-height: 300px; }
+.work-page .flytt-map { height: 100%; min-height: 300px; max-height: 408px; }
 .work-page > footer > .container-edit { padding-top: 72px; }
 @media (min-width: 768px) {
   .work-page .work-title { font-size: 72px; }
