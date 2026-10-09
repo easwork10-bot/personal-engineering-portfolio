@@ -13,6 +13,16 @@ import {
 } from "@/content/portfolio";
 
 describe("Verified portfolio facts", () => {
+  it("keeps both Work chapters complete without unsupported FlyttRadar technologies", () => {
+    expect([SNABBPROV.itemId, FLYTTRADAR.itemId]).toEqual(["WORK.01", "WORK.02"]);
+    expect(SNABBPROV.areas).toHaveLength(8);
+    expect(FLYTTRADAR.areas).toHaveLength(8);
+    expect(FLYTTRADAR.pipeline).toEqual([
+      "Sources", "Adapters", "Raw observations", "Normalized listings",
+      "Lifecycle / revisions", "Events", "Signals", "FlyttScore",
+    ]);
+    expect(FLYTTRADAR.stack).toEqual(["MapLibre"]);
+  });
   it("only includes the verified Learnist teaching role", () => {
     expect(EXPERIENCE.map(({ org, role, when }) => ({ org, role, when }))).toEqual([
       { org: "Learnist", role: "Coding Teacher · Part-time", when: "Sep 2022 — Mar 2024" },
