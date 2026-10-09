@@ -1,5 +1,9 @@
 # Portfolio continuation
 
+- [ ] Put both complete project chapters directly on Work with one final footer.
+- [ ] Compact Work-only titles, previews, section padding and technical rows.
+- [ ] Verify page order, factual content, responsive rendering and homepage preservation.
+
 - [x] Restore uploaded approved frontend without replacing framework settings.
 - [x] Correct navigation and unsupported claims while preserving curated compositions.
 - [x] Complete distinct About and Experience pages.
