@@ -52,6 +52,28 @@ export const SNABBPROV = {
   ] as [string, string][],
 };
 
+export const FLYTTRADAR = {
+  ...identify(SECTIONS.work.sectionId, "WORK.02"),
+  name: "FlyttRadar",
+  category: "Data Engineering · Geo · Decision Support",
+  description: "A data-driven system for detecting and prioritising early public signals of potential residential moves.",
+  detail: "Public housing information is collected from multiple sources, normalised into a shared domain model and evaluated using evidence, timing and data quality.",
+  engine: "FlyttSignal",
+  relationship: "FlyttSignal is the backend/data engine. FlyttRadar is the operational interface.",
+  stack: ["MapLibre"],
+  pipeline: ["Sources", "Adapters", "Raw observations", "Normalized listings", "Lifecycle / revisions", "Events", "Signals", "FlyttScore"],
+  areas: [
+    ["Data ingestion", "Source-specific adapters collect information from multiple housing sources."],
+    ["Normalization", "Source-specific data is transformed into a shared canonical rental listing model."],
+    ["Lifecycle", "Observations, revisions and meaningful listing changes are tracked without treating every scrape as a new signal."],
+    ["Signal model", "Observed facts are separated from inference before a signal is created."],
+    ["Directional timing", "INBOUND and OUTBOUND opportunities use different timing semantics."],
+    ["FlyttScore", "Evidence, Timing and Data Quality are combined into an explainable prioritisation score."],
+    ["Geospatial interface", "MapLibre-based mapping, clustering and synchronized map/list exploration."],
+    ["Data quality", "Source traceability, identity, field completeness, consistency and freshness influence the quality of the underlying signal."],
+  ] as [string, string][],
+};
+
 export const AI_LAB = {
   ...identify(SECTIONS.lab.sectionId, "LAB.01"),
   name: "Self-Hosted AI Development Lab",

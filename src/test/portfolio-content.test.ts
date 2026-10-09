@@ -4,6 +4,7 @@ import {
   THESIS,
   SECTIONS,
   SNABBPROV,
+  FLYTTRADAR,
   AI_LAB,
   INFRA_LAB,
   ACADEMIC_STANDARD,
@@ -39,6 +40,7 @@ describe("Portfolio identifiers", () => {
   it("uses unique namespaced IDs with the correct parent section", () => {
     const items = [
       SNABBPROV,
+      FLYTTRADAR,
       THESIS,
       AI_LAB,
       INFRA_LAB,
