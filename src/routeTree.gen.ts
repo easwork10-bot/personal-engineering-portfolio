@@ -15,6 +15,7 @@ import { Route as AcademicRouteImport } from './routes/academic'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as WorkRouteImport } from './routes/work'
+import { Route as WorkSnabbprovDemoRouteImport } from './routes/work_.snabbprov.demo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const WorkRoute = WorkRouteImport.update({
   path: '/work',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkSnabbprovDemoRoute = WorkSnabbprovDemoRouteImport.update({
+  id: '/work_/snabbprov/demo',
+  path: '/work/snabbprov/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/experience': typeof ExperienceRoute
   '/lab': typeof LabRoute
   '/work': typeof WorkRoute
+  '/work/snabbprov/demo': typeof WorkSnabbprovDemoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/experience': typeof ExperienceRoute
   '/lab': typeof LabRoute
   '/work': typeof WorkRoute
+  '/work/snabbprov/demo': typeof WorkSnabbprovDemoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,14 +79,36 @@ export interface FileRoutesById {
   '/experience': typeof ExperienceRoute
   '/lab': typeof LabRoute
   '/work': typeof WorkRoute
+  '/work_/snabbprov/demo': typeof WorkSnabbprovDemoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/academic' | '/experience' | '/lab' | '/work'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/academic'
+    | '/experience'
+    | '/lab'
+    | '/work'
+    | '/work/snabbprov/demo'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/academic' | '/experience' | '/lab' | '/work'
+  to:
+    | '/'
+    | '/about'
+    | '/academic'
+    | '/experience'
+    | '/lab'
+    | '/work'
+    | '/work/snabbprov/demo'
   id:
-    '__root__' | '/' | '/about' | '/academic' | '/experience' | '/lab' | '/work'
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/academic'
+    | '/experience'
+    | '/lab'
+    | '/work'
+    | '/work_/snabbprov/demo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -88,6 +118,7 @@ export interface RootRouteChildren {
   ExperienceRoute: typeof ExperienceRoute
   LabRoute: typeof LabRoute
   WorkRoute: typeof WorkRoute
+  WorkSnabbprovDemoRoute: typeof WorkSnabbprovDemoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -134,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work_/snabbprov/demo': {
+      id: '/work_/snabbprov/demo'
+      path: '/work/snabbprov/demo'
+      fullPath: '/work/snabbprov/demo'
+      preLoaderRoute: typeof WorkSnabbprovDemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -144,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExperienceRoute: ExperienceRoute,
   LabRoute: LabRoute,
   WorkRoute: WorkRoute,
+  WorkSnabbprovDemoRoute: WorkSnabbprovDemoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

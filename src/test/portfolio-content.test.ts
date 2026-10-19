@@ -5,6 +5,7 @@ import {
   SECTIONS,
   SNABBPROV,
   FLYTTRADAR,
+  FLYTTRADAR_MURAL,
   AI_LAB,
   INFRA_LAB,
   ACADEMIC_STANDARD,
@@ -18,10 +19,17 @@ describe("Verified portfolio facts", () => {
     expect(SNABBPROV.areas).toHaveLength(8);
     expect(FLYTTRADAR.areas).toHaveLength(8);
     expect(FLYTTRADAR.pipeline).toEqual([
-      "Sources", "Adapters", "Raw observations", "Normalized listings",
-      "Lifecycle / revisions", "Events", "Signals", "FlyttScore",
+      "Sources",
+      "Adapters",
+      "Raw observations",
+      "Normalized listings",
+      "Lifecycle / revisions",
+      "Events",
+      "Signals",
+      "FlyttScore",
     ]);
     expect(FLYTTRADAR.stack).toEqual(["MapLibre"]);
+    expect(FLYTTRADAR_MURAL.stack).toContain("Python · backend");
   });
   it("only includes the verified Learnist teaching role", () => {
     expect(EXPERIENCE.map(({ org, role, when }) => ({ org, role, when }))).toEqual([

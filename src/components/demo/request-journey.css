@@ -1,0 +1,305 @@
+.rj {
+  min-width: 0;
+}
+.rj-heading,
+.rj-focus-label,
+.rj-packet > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 10px var(--font-mono);
+}
+.rj-heading {
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.rj-rail {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  margin: 0;
+  padding: 20px 12px;
+  position: relative;
+}
+.rj-rail:before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: var(--border);
+}
+.rj-rail button {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  padding: 0 3px;
+  font: 9px var(--font-mono);
+  text-align: center;
+  position: relative;
+  color: var(--muted-foreground);
+}
+.rj-rail button span {
+  display: block;
+  margin: 0 auto 8px;
+  width: 25px;
+  line-height: 25px;
+  background: var(--background);
+  border: 1px solid var(--border);
+}
+.rj-rail [data-state="current"] button {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.rj-rail [data-state="current"] span {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.rj-rail [data-state="complete"] span {
+  color: var(--foreground);
+}
+.rj-focus {
+  margin: 0 18px 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.rj-focus-label {
+  color: var(--muted-foreground);
+  margin-bottom: 14px;
+}
+.rj-station-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 32px;
+  margin-bottom: 12px;
+}
+.rj-station-tabs button,
+.rj-controls button {
+  font: 10px var(--font-mono);
+  padding: 6px 8px;
+}
+.rj-station-tabs [aria-pressed="true"] {
+  border-color: var(--foreground);
+}
+.rj-packet {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  background: var(--background);
+  transition: border-color 0.25s;
+}
+.rj-packet > header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+.rj-packet > header span:first-child {
+  color: var(--primary);
+}
+.rj-packet h3 {
+  font-size: 20px;
+  padding: 16px 18px 0;
+  margin: 0;
+}
+.rj-packet-body {
+  padding: 16px 18px;
+  min-height: 280px;
+  font: 12px/1.7 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.rj-packet pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 11px/1.85 var(--font-mono);
+  margin: 8px 0;
+}
+.rj-fields {
+  margin: 12px 0;
+}
+.rj-fields > div {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.rj-fields dd {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+.rj-fields b {
+  color: var(--primary);
+}
+.rj-transform {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+}
+.rj-transform strong {
+  display: block;
+  font-size: 18px;
+  color: var(--foreground);
+}
+.rj-db-count {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.rj-db-count b {
+  color: var(--primary);
+}
+.rj-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.rj .rj-explanation {
+  margin: 0;
+  padding: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+.rj-explanation small {
+  font: 9px var(--font-mono);
+  color: var(--muted-foreground);
+}
+.rj button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .rj-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 8px;
+  }
+  .rj-rail:before {
+    display: none;
+  }
+  .rj-focus {
+    margin-inline: 12px;
+  }
+  .rj-fields > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .rj .rj-explanation {
+    grid-template-columns: 1fr;
+  }
+  .rj-packet-body {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rj * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.rj-travel {
+  height: 12px;
+  margin: 0 24px 10px;
+  position: relative;
+  border-top: 1px solid var(--border);
+}
+.rj-travel span {
+  position: absolute;
+  top: -4px;
+  left: var(--rj-progress);
+  width: 7px;
+  height: 7px;
+  background: var(--primary);
+  transform: translateX(-50%);
+  transition: left 0.45s ease;
+}
+.pt-tour .rj .rj-rail button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: 10px/1.4 var(--font-mono);
+  padding: 0 2px;
+  min-height: 0;
+  overflow-wrap: normal;
+}
+.pt-tour .rj .rj-station-tabs button,
+.pt-tour .rj .rj-controls button {
+  font: 10px/1.5 var(--font-mono);
+  padding: 6px 8px;
+}
+.pt-tour .rj .rj-explanation {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 18px;
+}
+.pt-tour .rj .rj-explanation p {
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 8px 0 0;
+}
+@media (max-width: 600px) {
+  .pt-tour .rj .rj-explanation {
+    grid-template-columns: 1fr;
+  }
+}
+.rj-completed {
+  padding: 10px 18px 0;
+  font: 10px var(--font-mono);
+  color: var(--muted-foreground);
+}
+.rj-digits {
+  display: flex;
+  gap: 8px;
+}
+.rj-digits span {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+}
+.rj-packet details {
+  text-align: left;
+  max-width: 100%;
+}
+.rj-packet summary {
+  cursor: pointer;
+}
+.rj-monitoring .rj-rail {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px 6px;
+}
+.rj-monitoring .rj-rail:before {
+  display: none;
+}
+@media (max-width: 600px) {
+  .rj-monitoring .rj-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.rj-bookings .rj-rail {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+@media (max-width: 600px) {
+  .rj-bookings .rj-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 6px;
+  }
+  .rj-bookings .rj-rail:before {
+    display: none;
+  }
+}
+.rj-settings .rj-rail {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 6px;
+}
+.rj-settings .rj-rail:before {
+  display: none;
+}
+@media (max-width: 600px) {
+  .rj-settings .rj-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -468,12 +468,24 @@ section:has(> .kinetic-edge-infrastructure) > :not(.kinetic-edge-left):not(.kine
 .work-page .work-preview .aspect-square {
   aspect-ratio: 1.45;
 }
-.work-page .flytt-map { height: 100%; min-height: 300px; max-height: 408px; }
-.work-page > footer > .container-edit { padding-top: 72px; }
+.work-page .flytt-map {
+  height: 100%;
+  min-height: 300px;
+  max-height: 408px;
+}
+.work-page > footer > .container-edit {
+  padding-top: 72px;
+}
 @media (min-width: 768px) {
-  .work-page .work-title { font-size: 72px; }
-  .work-page .flytt-exhibit { min-height: 408px; }
+  .work-page .work-title {
+    font-size: 72px;
+  }
+  .work-page .flytt-exhibit {
+    min-height: 408px;
+  }
 }
 @media (min-width: 1280px) {
-  .work-page .work-title { font-size: 90px; }
+  .work-page .work-title {
+    font-size: 90px;
+  }
 }
