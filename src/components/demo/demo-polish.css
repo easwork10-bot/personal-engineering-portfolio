@@ -1,0 +1,440 @@
+/* Exhibit polish layer: one cohesive visual pass over the Snabbprov demo.
+   Presentation only — no behaviour depends on these rules. */
+
+.snabbprov-demo-page .sd-shell {
+  max-width: 1440px;
+}
+
+/* ---------- Page header ---------- */
+.sd-exhibit-header {
+  display: grid;
+  gap: 0;
+  padding-bottom: 40px;
+}
+.sd-exhibit-header .sd-project-context {
+  letter-spacing: 0.08em;
+}
+.sd-exhibit-header .sd-project-context a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+.sd-exhibit-header h1 {
+  margin: 36px 0 22px;
+  font-size: clamp(40px, 6vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  max-width: 14ch;
+}
+.sd-exhibit-header h1 span {
+  display: block;
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 18px;
+}
+.sd-exhibit-header .sd-intro {
+  max-width: 52ch;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.55;
+  color: var(--foreground);
+}
+.sd-sim-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: 28px;
+  padding-left: 14px;
+  border-left: 2px solid var(--primary);
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.sd-sim-notice strong {
+  font: 500 10px/1.6 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+/* ---------- Mode tabs: a different level than global nav ---------- */
+.snabbprov-demo-page .pt-modes {
+  gap: 0;
+  padding: 0;
+  margin-top: 0;
+  border-top: 1px solid var(--foreground);
+  border-bottom: 1px solid var(--border);
+  text-transform: none;
+}
+.snabbprov-demo-page .pt-modes button {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 18px 28px 16px 0;
+  margin-right: 28px;
+  font: 500 15px/1.2 var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--muted-foreground);
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: color 0.15s, box-shadow 0.2s;
+}
+.snabbprov-demo-page .pt-modes button small {
+  font: 10px var(--font-mono);
+  color: var(--muted-foreground);
+}
+.snabbprov-demo-page .pt-modes button:hover {
+  color: var(--foreground);
+}
+.snabbprov-demo-page .pt-modes [aria-current] {
+  background: transparent;
+  color: var(--foreground);
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+.snabbprov-demo-page .pt-modes [aria-current] small {
+  color: var(--primary);
+}
+.snabbprov-demo-page .pt-mode-note {
+  margin: 12px 0 36px;
+  font-size: 12px;
+}
+
+/* ---------- Tour entry ---------- */
+.snabbprov-demo-page .pt-entry {
+  padding: 24px 0 72px;
+}
+.snabbprov-demo-page .pt-entry button {
+  font: 11px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 13px 18px;
+}
+
+/* ---------- Toolbar ---------- */
+.snabbprov-demo-page .pt-toolbar {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+  color: var(--muted-foreground);
+}
+.snabbprov-demo-page .pt-toolbar button,
+.snabbprov-demo-page .pt-toolbar select,
+.snabbprov-demo-page .sd-toolbar button,
+.snabbprov-demo-page .sd-toolbar select {
+  background: transparent;
+  padding: 7px 10px;
+}
+
+/* ---------- Product | System composition ---------- */
+.snabbprov-demo-page .pt-layout {
+  grid-template-columns: minmax(360px, 5fr) minmax(0, 7fr);
+  gap: 0;
+}
+.snabbprov-demo-page .pt-prototype {
+  box-shadow: none;
+  border-radius: 4px;
+  border-color: var(--foreground);
+}
+.snabbprov-demo-page .pt-system {
+  border-top: 0;
+  border-left: 1px solid var(--border);
+  margin-left: 40px;
+  padding-left: 40px;
+}
+.snabbprov-demo-page .pt-layout::before,
+.snabbprov-demo-page .pt-layout::after {
+  display: none;
+}
+
+/* Prototype chrome — calmer, product-like */
+.snabbprov-demo-page .pt-prototype > header {
+  padding: 12px 20px;
+}
+.snabbprov-demo-page .pt-prototype > header strong {
+  font-size: 18px;
+}
+.snabbprov-demo-page .pt-prototype > header small {
+  opacity: 0.6;
+  letter-spacing: 0.1em;
+}
+.snabbprov-demo-page .pt-prototype nav {
+  gap: 0;
+  padding: 0 12px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  font: 500 12px var(--font-sans);
+}
+.snabbprov-demo-page .pt-prototype nav button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 13px 10px 11px;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  box-shadow: inset 0 -2px 0 transparent;
+}
+.snabbprov-demo-page .pt-prototype nav [aria-current] {
+  color: var(--foreground);
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+.snabbprov-demo-page .pt-view {
+  padding: 28px;
+}
+.snabbprov-demo-page .pt-view h2 {
+  font-size: 28px;
+  font-weight: 500;
+}
+.snabbprov-demo-page .pt-view > button {
+  font-size: 12px;
+}
+.snabbprov-demo-page .pt-view input,
+.snabbprov-demo-page .pt-view select {
+  padding: 11px 12px;
+  background: var(--background);
+}
+.snabbprov-demo-page .pt-eyebrow {
+  letter-spacing: 0.1em;
+}
+.snabbprov-demo-page .pt-status-rails {
+  border-block-color: var(--border);
+}
+.snabbprov-demo-page .pt-status-rails strong {
+  font-weight: 500;
+}
+.snabbprov-demo-page .pt-metrics strong {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.snabbprov-demo-page .pt-watcher,
+.snabbprov-demo-page .pt-notification,
+.snabbprov-demo-page .pt-booking {
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--primary);
+  padding: 16px 18px;
+}
+.snabbprov-demo-page .pt-slots strong {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.snabbprov-demo-page .pt-busy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.snabbprov-demo-page .pt-busy::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  animation: sd-pulse 1.2s ease-in-out infinite;
+}
+
+/* ---------- Request journey ---------- */
+.snabbprov-demo-page .rj-heading {
+  padding: 0 0 16px;
+  letter-spacing: 0.06em;
+}
+.snabbprov-demo-page .rj-rail {
+  padding: 22px 0 18px;
+}
+.snabbprov-demo-page .rj-rail button span {
+  width: 22px;
+  line-height: 22px;
+  border-radius: 50%;
+  font-size: 8px;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.snabbprov-demo-page .rj-rail li:not([data-state]) button,
+.snabbprov-demo-page .rj-rail [data-state="future"] button,
+.snabbprov-demo-page .rj-rail [data-state="pending"] button {
+  opacity: 0.55;
+}
+.snabbprov-demo-page .rj-rail [data-state="future"] span,
+.snabbprov-demo-page .rj-rail [data-state="pending"] span {
+  border-style: dashed;
+}
+.snabbprov-demo-page .rj-rail [data-state="complete"] button {
+  color: var(--muted-foreground);
+}
+.snabbprov-demo-page .rj-rail [data-state="complete"] span {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+}
+.snabbprov-demo-page .rj-rail [data-state="current"] span {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 4px var(--background), 0 0 0 5px var(--primary);
+}
+.snabbprov-demo-page .rj-packet {
+  border-radius: 4px;
+  background: var(--surface);
+}
+.snabbprov-demo-page .rj-packet h3 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Background journeys read as server-side work, not user HTTP */
+.snabbprov-demo-page .rj-monitoring .rj-rail:before {
+  background: none;
+  border-top: 1px dashed var(--muted-foreground);
+  height: 0;
+}
+.snabbprov-demo-page .rj-monitoring .rj-heading::after {
+  content: "Background · browser not involved";
+  color: var(--muted-foreground);
+}
+
+/* ---------- System activity: editorial ---------- */
+.snabbprov-demo-page .sd-activity {
+  border-bottom: 0;
+  border-top: 1px solid var(--foreground);
+  padding-top: 22px;
+}
+.snabbprov-demo-page .sd-activity h2 {
+  letter-spacing: 0.08em;
+  color: var(--muted-foreground);
+}
+.snabbprov-demo-page .sd-activity small {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.snabbprov-demo-page .sd-activity > div > * {
+  border-left: 1px solid var(--border);
+  padding-left: 16px;
+}
+.snabbprov-demo-page .sd-activity p {
+  font-size: 15px;
+  color: var(--foreground);
+}
+
+/* ---------- Technical trace: secondary ---------- */
+.snabbprov-demo-page .sd-technical {
+  color: var(--muted-foreground);
+}
+.snabbprov-demo-page .sd-technical[open] {
+  color: var(--foreground);
+}
+.snabbprov-demo-page .pt-trace-open,
+.snabbprov-demo-page .pt-system-map summary {
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  padding: 16px 0;
+  color: var(--muted-foreground);
+}
+.snabbprov-demo-page .pt-trace-open:hover,
+.snabbprov-demo-page .pt-system-map summary:hover {
+  color: var(--foreground);
+}
+
+/* ---------- Engineering labs: compact selector ---------- */
+.snabbprov-demo-page .sd-scenarios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--foreground);
+}
+.snabbprov-demo-page .sd-scenarios button {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  padding: 14px 16px 14px 0;
+  line-height: 1.5;
+  box-shadow: inset 0 0 0 transparent;
+}
+.snabbprov-demo-page .sd-scenarios button:hover {
+  color: var(--primary);
+}
+.snabbprov-demo-page .sd-scenarios [aria-current] {
+  background: transparent;
+  color: var(--foreground);
+  box-shadow: inset 2px 0 0 var(--primary);
+  padding-left: 14px;
+}
+.snabbprov-demo-page .sd-scenarios small {
+  color: var(--muted-foreground);
+}
+
+/* ---------- Shared panels, canvas ---------- */
+.snabbprov-demo-page .sd-regions > section {
+  border-radius: 4px;
+}
+.snabbprov-demo-page .sd-path {
+  stroke-width: 1;
+  opacity: 0.7;
+}
+.snabbprov-demo-page .sd-path-hot {
+  opacity: 1;
+}
+.snabbprov-demo-page .sd-demo .sd-node,
+.snabbprov-demo-page .sd-node {
+  border-radius: 3px;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.snabbprov-demo-page .sd-drawer {
+  box-shadow: none;
+  border-left: 1px solid var(--foreground);
+}
+
+@keyframes sd-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .snabbprov-demo-page .pt-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .snabbprov-demo-page .pt-prototype {
+    max-width: none;
+  }
+  .snabbprov-demo-page .pt-system {
+    border-left: 0;
+    margin-left: 0;
+    padding-left: 0;
+  }
+  .snabbprov-demo-page .sd-scenarios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .snabbprov-demo-page .pt-modes {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .snabbprov-demo-page .pt-modes button {
+    margin: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    flex: none;
+    font-size: 15px;
+  }
+  .snabbprov-demo-page .sd-scenarios {
+    grid-template-columns: 1fr;
+  }
+  .snabbprov-demo-page .pt-view {
+    padding: 20px;
+  }
+  .snabbprov-demo-page .sd-activity > div > * {
+    padding-left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snabbprov-demo-page .pt-busy::before {
+    animation: none;
+  }
+  .snabbprov-demo-page .rj-rail button span {
+    transition: none;
+  }
+}
