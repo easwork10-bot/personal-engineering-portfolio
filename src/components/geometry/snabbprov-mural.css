@@ -1,0 +1,580 @@
+/* The preview is 1056px wide, centered, with 48px existing top padding.
+   Keep all art outside that rectangle; no layout height or preview overrides. */
+.sp-mural {
+  display: none;
+  --sp-gap: 12px;
+  --sp-scale: 0.72;
+}
+.sp-mural .sp-cluster {
+  position: absolute;
+  width: 160px;
+  opacity: 0.88;
+}
+.sp-provider,
+.sp-retry,
+.sp-redis,
+.sp-postgres {
+  right: calc(50% + 528px + var(--sp-gap));
+  transform: scale(var(--sp-scale));
+  transform-origin: top right;
+}
+.sp-auth,
+.sp-http,
+.sp-docker,
+.sp-resend {
+  left: calc(50% + 528px + var(--sp-gap));
+  transform: scale(var(--sp-scale));
+  transform-origin: top left;
+}
+.sp-mural .sp-provider {
+  top: 20px;
+}
+.sp-mural .sp-retry {
+  top: 20%;
+  width: 85px;
+  margin-right: 9px;
+}
+.sp-mural .sp-redis {
+  top: 38%;
+  margin-right: -6px;
+}
+.sp-mural .sp-postgres {
+  top: 70%;
+  margin-right: 5px;
+}
+.sp-mural .sp-auth {
+  top: 22px;
+  width: 170px;
+}
+.sp-mural .sp-http {
+  top: 31%;
+  width: 125px;
+  margin-left: 10px;
+}
+.sp-mural .sp-docker {
+  top: 61%;
+  margin-left: -5px;
+}
+.sp-mural .sp-resend {
+  top: 76%;
+  margin-left: 8px;
+}
+.sp-mural .sp-micro {
+  font-size: 9px;
+}
+.sp-mural-marks {
+  position: absolute;
+  width: 150px;
+  height: 56px;
+  top: -13px;
+  left: -5px;
+  z-index: -1;
+}
+.sp-signal {
+  display: none;
+  position: absolute;
+  left: calc(50% + 360px);
+  bottom: 12px;
+}
+.sp-flow {
+  position: absolute;
+  bottom: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 690px;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-flow::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  right: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 25%, transparent);
+  transform: rotate(-0.2deg);
+}
+.sp-flow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 11px;
+}
+.sp-flow-node {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--pale, #fff5f5);
+}
+.sp-flow li:first-child .sp-flow-node,
+.sp-flow li:nth-child(4) .sp-flow-node,
+.sp-flow li:last-child .sp-flow-node {
+  background: currentColor;
+}
+.sp-flow small {
+  position: absolute;
+  bottom: 24px;
+  white-space: nowrap;
+  font-size: 8px;
+  opacity: 0.65;
+}
+@media (min-width: 1024px) {
+  .sp-mural {
+    display: block;
+  }
+  .sp-mural .sp-cluster {
+    display: none;
+  }
+  .sp-flow {
+    width: 640px;
+  }
+}
+@media (min-width: 1280px) {
+  .sp-mural {
+    --sp-scale: 0.48;
+    --sp-gap: 8px;
+  }
+  .sp-mural .sp-cluster {
+    display: block;
+  }
+  .sp-mural .sp-micro,
+  .sp-mural-marks {
+    display: none;
+  }
+}
+@media (min-width: 1360px) {
+  .sp-mural {
+    --sp-scale: 0.73;
+    --sp-gap: 12px;
+  }
+}
+@media (min-width: 1440px) {
+  .sp-mural {
+    --sp-scale: 0.88;
+    --sp-gap: 20px;
+  }
+}
+@media (min-width: 1500px) {
+  .sp-mural {
+    --sp-scale: 1;
+    --sp-gap: 30px;
+  }
+  .sp-mural .sp-provider {
+    margin-right: 20px;
+  }
+  .sp-mural .sp-auth {
+    margin-left: 0;
+  }
+}
+@media (min-width: 1680px) {
+  .sp-mural {
+    --sp-scale: 1.1;
+    --sp-gap: 40px;
+  }
+  .sp-mural .sp-provider {
+    margin-right: 30px;
+  }
+  .sp-mural .sp-retry {
+    margin-right: 5px;
+  }
+  .sp-mural .sp-postgres {
+    margin-right: 0;
+  }
+  .sp-mural .sp-http {
+    margin-left: 3px;
+  }
+  .sp-mural .sp-docker {
+    margin-left: 0;
+  }
+  .sp-mural .sp-resend {
+    margin-left: 0;
+  }
+  .sp-mural .sp-micro,
+  .sp-mural-marks,
+  .sp-signal {
+    display: block;
+  }
+  .sp-flow {
+    width: 720px;
+    margin-left: 0;
+  }
+}
+/* The provider bridges the upper canvas instead of starting a left column. */
+@media (min-width: 1280px) {
+  .sp-mural .sp-provider {
+    left: calc(50% - 488px);
+    right: auto;
+    top: 7px;
+    width: 330px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: none;
+  }
+  .sp-provider > svg {
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+  .sp-provider > div {
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+  .sp-provider .sp-mural-marks {
+    display: none;
+  }
+  .sp-provider .sp-micro {
+    position: absolute;
+    left: 340px;
+    top: 5px;
+    font-size: 8px;
+  }
+}
+
+/* Emphasize relationships, without changing the preview or its containing section. */
+.sp-redis .font-display,
+.sp-auth > .font-display,
+.sp-http .font-display {
+  font-size: 16px;
+  font-weight: 600;
+}
+.sp-retry > span {
+  font-size: 27px;
+}
+.sp-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+  top: 1px;
+  right: -14px;
+  opacity: 0.5;
+}
+@media (min-width: 1500px) {
+  .sp-mural .sp-micro,
+  .sp-mural-marks,
+  .sp-signal {
+    display: block;
+  }
+  .sp-mural .sp-provider .sp-mural-marks {
+    display: none;
+  }
+  .sp-flow {
+    width: 690px;
+  }
+}
+@media (min-width: 1500px) {
+  .sp-provider .sp-micro {
+    width: 145px;
+    white-space: nowrap;
+    line-height: 10px;
+  }
+}
+
+/* Final art direction: dashboard-facing clusters and two light narrative paths. */
+.sp-story {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: calc(160px * var(--sp-scale));
+  display: none;
+}
+.sp-story-left {
+  right: calc(50% + 528px + var(--sp-gap));
+}
+.sp-story-right {
+  left: calc(50% + 528px + var(--sp-gap));
+}
+.sp-top-construction {
+  display: none;
+  position: absolute;
+  top: 9px;
+  left: calc(50% + 60px);
+}
+.sp-signal {
+  opacity: 0.6;
+  left: calc(50% + 355px);
+}
+@media (min-width: 1360px) {
+  .sp-story {
+    display: block;
+  }
+  .sp-mural .sp-postgres {
+    margin-right: -5px;
+  }
+  .sp-mural .sp-http {
+    margin-left: 0;
+  }
+  .sp-mural .sp-docker {
+    margin-left: -5px;
+  }
+  .sp-mural .sp-resend {
+    margin-left: 6px;
+  }
+}
+@media (min-width: 1500px) {
+  .sp-mural {
+    --sp-gap: 12px;
+  }
+  .sp-top-construction {
+    display: block;
+  }
+  .sp-mural .sp-redis {
+    margin-right: -4px;
+  }
+  .sp-mural .sp-postgres {
+    margin-right: 0;
+  }
+  .sp-mural .sp-docker {
+    margin-left: 0;
+  }
+  .sp-mural .sp-resend {
+    margin-left: 14px;
+  }
+}
+@media (min-width: 1680px) {
+  .sp-mural {
+    --sp-gap: 20px;
+  }
+}
+/* Stronger final mural scale, confined to this decorative canvas. */
+@media (min-width: 1280px) {
+  .sp-mural {
+    --sp-scale: 1.06;
+    --sp-gap: 8px;
+  }
+  .sp-mural .sp-cluster {
+    width: 115px;
+  }
+  .sp-mural .sp-retry {
+    width: 85px;
+    margin-right: 4px;
+  }
+  .sp-mural .sp-redis,
+  .sp-mural .sp-postgres {
+    margin-right: 0;
+  }
+  .sp-mural .sp-http,
+  .sp-mural .sp-docker,
+  .sp-mural .sp-resend {
+    margin-left: 0;
+  }
+  .sp-mural .sp-auth {
+    width: 115px;
+    top: 16px;
+  }
+  .sp-auth > .flex {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .sp-mural .sp-http {
+    top: 32%;
+  }
+  .sp-mural .sp-docker {
+    top: 62%;
+  }
+  .sp-mural .sp-resend {
+    top: 79%;
+  }
+  .sp-cluster .font-display {
+    font-size: 16px;
+  }
+  .sp-cluster .font-mono {
+    font-size: 10px;
+  }
+  .sp-cluster .sp-micro {
+    font-size: 9px;
+  }
+  .sp-redis > .flex,
+  .sp-postgres > .flex,
+  .sp-docker > .flex {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .sp-redis > .ml-16 {
+    margin-left: 18px;
+  }
+  .sp-cluster .relative.inline-block {
+    padding-inline: 5px;
+  }
+  .sp-retry > span {
+    font-size: 35px;
+  }
+  .sp-http > span {
+    left: 72px;
+    font-size: 18px;
+    top: 40px;
+  }
+  .sp-mural .sp-provider {
+    width: 380px;
+  }
+  .sp-provider > div:first-child {
+    transform: scale(1.18);
+    transform-origin: right center;
+  }
+  .sp-provider .sp-micro {
+    left: 385px;
+  }
+  .sp-flow {
+    width: 840px;
+    bottom: 10px;
+  }
+  .sp-flow li {
+    font-size: 11px;
+    line-height: 13px;
+    gap: 5px;
+  }
+  .sp-flow-node {
+    width: 9px;
+    height: 9px;
+  }
+  .sp-flow::before {
+    top: 4px;
+    border-top-width: 1.2px;
+  }
+  .sp-flow li:not(:last-child)::after {
+    top: 2px;
+  }
+  .sp-flow small {
+    bottom: 30px;
+    font-size: 9px;
+  }
+  .sp-signal {
+    left: calc(50% + 450px);
+    bottom: 8px;
+    opacity: 0.8;
+  }
+}
+@media (min-width: 1500px) {
+  .sp-mural {
+    --sp-scale: 1.25;
+    --sp-gap: 30px;
+  }
+  .sp-mural .sp-cluster {
+    width: 160px;
+  }
+  .sp-mural .sp-retry {
+    width: 85px;
+  }
+  .sp-mural .sp-auth {
+    width: 170px;
+  }
+  .sp-auth > .flex {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .sp-redis > .flex,
+  .sp-postgres > .flex,
+  .sp-docker > .flex {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .sp-redis > .ml-16 {
+    margin-left: 55px;
+  }
+  .sp-mural .sp-provider {
+    width: 380px;
+  }
+  .sp-mural .sp-http {
+    width: 130px;
+    top: 33%;
+  }
+  .sp-mural .sp-resend {
+    margin-left: 10px;
+  }
+  .sp-cluster .sp-micro {
+    font-size: 8px;
+  }
+  .sp-provider .sp-micro {
+    font-size: 9px;
+  }
+  .sp-mural .sp-retry > span {
+    font-size: 32px;
+  }
+  .sp-flow {
+    width: 840px;
+  }
+}
+.sp-mural .sp-retry > span {
+  font-size: 34px;
+}
+/* Notebook detail polish; no changes to canvas or dashboard geometry. */
+.sp-cookie-pill {
+  width: fit-content;
+  padding: 3px 6px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 24%, transparent);
+  border-radius: 5px 7px 5px 6px;
+}
+.sp-cookie-pill > span {
+  white-space: nowrap;
+}
+.sp-docker-outline {
+  position: absolute;
+  inset: -7px -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 14px);
+  pointer-events: none;
+}
+.sp-http-detail {
+  position: absolute;
+  left: 92px;
+  bottom: -27px;
+}
+.sp-retry > .font-mono {
+  margin-top: 7px;
+}
+.sp-postgres > .sp-micro {
+  margin-left: 8px;
+  padding-left: 6px;
+  border-left: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+  line-height: 1.5;
+}
+.sp-docker > .font-mono {
+  line-height: 1.65;
+}
+.sp-top-construction {
+  opacity: 0.85;
+}
+.sp-top-construction svg {
+  transform: rotate(-0.4deg);
+}
+.sp-flow li {
+  flex: 1;
+}
+.sp-flow small {
+  color: var(--muted-foreground);
+}
+.sp-flow small::after {
+  content: "";
+  position: absolute;
+  height: 5px;
+  left: 50%;
+  top: 12px;
+  border-left: 1px solid currentColor;
+  transform: rotate(23deg);
+  opacity: 0.6;
+}
+.sp-signal::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  bottom: 18px;
+  width: 23px;
+  border-top: 1px dotted color-mix(in srgb, var(--foreground) 30%, transparent);
+}
+@media (max-width: 1499px) {
+  .sp-http-detail {
+    display: none;
+  }
+}
