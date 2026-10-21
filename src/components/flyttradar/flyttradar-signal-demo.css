@@ -1,0 +1,272 @@
+.frd-shell {
+  color: var(--foreground);
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 28px 56px;
+}
+.frd-intro {
+  padding: 46px 0 54px;
+  max-width: 720px;
+}
+.frd-eyebrow,
+.frd-panel-label,
+.frd-stage,
+.frd-trace,
+.frd-intro small {
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.frd-intro h1 {
+  margin: 18px 0 4px;
+  font-size: clamp(52px, 8vw, 108px);
+  line-height: 0.92;
+  font-weight: 500;
+}
+.frd-intro p {
+  margin: 0;
+  color: var(--primary);
+  font: 13px var(--font-mono);
+  text-transform: uppercase;
+}
+.frd-intro-copy {
+  max-width: 52ch;
+  margin: 24px 0 12px;
+  color: var(--muted-foreground);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.frd-intro small {
+  color: var(--muted-foreground);
+}
+.frd-primary {
+  display: block;
+  margin-top: 28px;
+  padding: 12px 16px;
+  border: 1px solid var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+  font: 10px var(--font-mono);
+  text-transform: uppercase;
+}
+.frd-workspace {
+  border-top: 1px solid var(--border);
+}
+.frd-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  font: 10px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.frd-toolbar button,
+.frd-actions button {
+  border: 0;
+  background: transparent;
+  padding: 7px 10px;
+  font: 10px var(--font-mono);
+  text-transform: uppercase;
+}
+.frd-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  gap: 26px;
+  border-block: 1px solid var(--border);
+  padding: 22px 0;
+}
+.frd-panel-label {
+  color: var(--muted-foreground);
+  margin-bottom: 12px;
+}
+.frd-map {
+  position: relative;
+  min-height: 420px;
+  border: 1px solid var(--border);
+  background: #f7f5f0;
+}
+.frd-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+}
+.frd-road {
+  fill: none;
+  stroke: #555;
+  stroke-width: 1.4;
+}
+.frd-road.faint {
+  stroke: #aaa;
+  stroke-dasharray: 4 8;
+}
+.frd-place {
+  fill: #777;
+  font: 10px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.frd-context {
+  fill: #888;
+}
+.frd-signal {
+  fill: #444;
+}
+.frd-signal.active {
+  fill: var(--primary);
+}
+.frd-ring {
+  fill: none;
+  stroke: #aaa;
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.frd-ring.active {
+  stroke: var(--primary);
+}
+.frd-map-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  color: #777;
+  font: 9px var(--font-mono);
+}
+.frd-trace {
+  padding: 12px 0 0;
+  color: var(--muted-foreground);
+}
+.frd-trace strong {
+  color: var(--foreground);
+}
+.frd-inspector {
+  border-left: 1px solid var(--border);
+  padding-left: 24px;
+}
+.frd-stage {
+  color: var(--primary);
+}
+.frd-inspector h2 {
+  margin: 14px 0 20px;
+  font-size: 32px;
+  font-weight: 500;
+}
+.frd-data {
+  white-space: pre-line;
+  border-left: 2px solid var(--primary);
+  background: var(--surface);
+  padding: 20px;
+  font: 12px/1.9 var(--font-mono);
+  min-height: 210px;
+}
+.frd-why {
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.frd-why small {
+  font: 10px var(--font-mono);
+  color: var(--muted-foreground);
+}
+.frd-why p {
+  margin: 8px 0;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.frd-pipeline {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  padding: 22px 0 16px;
+}
+.frd-pipeline button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0 8px 0 0;
+  color: var(--muted-foreground);
+  font: 10px var(--font-mono);
+}
+.frd-pipeline button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 45px;
+  right: 8px;
+  border-top: 1px solid var(--border);
+}
+.frd-pipeline span {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--muted-foreground);
+}
+.frd-pipeline .complete,
+.frd-pipeline .complete span {
+  color: var(--foreground);
+}
+.frd-pipeline .active,
+.frd-pipeline .active span {
+  color: var(--primary);
+}
+.frd-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.frd-actions button:disabled {
+  opacity: 0.35;
+}
+@media (max-width: 800px) {
+  .frd-shell {
+    padding-inline: 20px;
+  }
+  .frd-main {
+    grid-template-columns: 1fr;
+  }
+  .frd-inspector {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding: 22px 0 0;
+  }
+  .frd-pipeline {
+    overflow-x: auto;
+    grid-template-columns: repeat(7, minmax(90px, 1fr));
+    padding-bottom: 20px;
+  }
+  .frd-map,
+  .frd-map svg {
+    min-height: 320px;
+  }
+}
+@media (max-width: 520px) {
+  .frd-intro {
+    padding: 32px 0 38px;
+  }
+  .frd-intro h1 {
+    font-size: 58px;
+  }
+  .frd-main {
+    gap: 22px;
+  }
+  .frd-map,
+  .frd-map svg {
+    min-height: 260px;
+  }
+  .frd-inspector h2 {
+    font-size: 27px;
+  }
+  .frd-toolbar {
+    align-items: flex-start;
+    gap: 10px;
+    flex-direction: column;
+  }
+  .frd-toolbar div {
+    display: flex;
+    margin-left: -10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frd-shell * {
+    scroll-behavior: auto;
+    transition: none !important;
+  }
+}

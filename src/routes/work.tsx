@@ -79,23 +79,24 @@ function WorkPage() {
           <div className="container-edit py-10 md:py-14">
             <SectionLabel index={FLYTTRADAR.itemId}>{FLYTTRADAR.category}</SectionLabel>
             <h2 className="work-title mt-6">{FLYTTRADAR.name}</h2>
-            <p className="label-mono mt-3 text-primary">
-              {FLYTTRADAR.engine} / Data / Backend Engine
-            </p>
-            <div className="mt-5 grid gap-5 md:grid-cols-2 md:gap-12">
-              <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-[17px]">
-                {FLYTTRADAR.description}
-              </p>
-              <div className="max-w-xl text-base leading-relaxed text-muted-foreground">
-                <p>{FLYTTRADAR.detail}</p>
-                <p className="mt-3">{FLYTTRADAR.relationship}</p>
-              </div>
+            <div className="flyttradar-identity" aria-label="FlyttSignal backend and data engine">
+              <span className="flyttradar-identity-primary">{FLYTTRADAR.engine}</span>
+              <span className="flyttradar-identity-secondary">Backend / Data Engine</span>
             </div>
-            <div className="mt-5 flex flex-wrap gap-1.5 [&>span]:text-[10px]">
+            <div className="flyttradar-hero-copy mt-5">
+              <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-[17px]">
+                {FLYTTRADAR.description} {FLYTTRADAR.detail}
+              </p>
+              <p className="flyttradar-relationship mt-4">{FLYTTRADAR.relationship}</p>
+            </div>
+            <div className="mt-5 flex max-w-xl flex-wrap gap-1.5 [&>span]:text-[10px]">
               {FLYTTRADAR.stack.map((technology) => (
                 <Tag key={technology}>{technology}</Tag>
               ))}
             </div>
+            <Link className="label-mono mt-6 inline-block text-primary" to="/work/flyttradar/demo">
+              Explore signal demo →
+            </Link>
           </div>
         </section>
         <section className="bg-surface fr-exhibit-section">

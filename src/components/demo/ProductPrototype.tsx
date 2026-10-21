@@ -4,17 +4,12 @@ import { type Dispatch } from "react";
 import { Link } from "@tanstack/react-router";
 import { OnboardingView, WatcherForm } from "./ProductForms";
 import type { ProductTourState, TourAction } from "./productTourState";
-import type { ScenarioId } from "./scenario";
 export function ProductPrototype({
   state: s,
   dispatch,
-  onLab,
-  onExplore,
 }: {
   state: ProductTourState;
   dispatch: Dispatch<TourAction>;
-  onLab: (id?: ScenarioId) => void;
-  onExplore: () => void;
 }) {
   const busy = s.status === "running" || s.status === "paused";
   const run = () => dispatch({ type: "run", stage: s.stage });
@@ -183,12 +178,6 @@ export function ProductPrototype({
                       Simulate next check
                     </button>
                   )}
-                  <button disabled={busy} onClick={() => onLab("429-protection")}>
-                    Explore provider 429 →
-                  </button>
-                  <button disabled={busy} onClick={() => onLab("edit-during-poll")}>
-                    Explore edit race condition →
-                  </button>
                 </>
               ) : (
                 <button
@@ -278,15 +267,12 @@ export function ProductPrototype({
                   {s.added.length ? "Deliver demo notification" : "Continue · no new times"}
                 </button>
               )}
-              <button disabled={busy} onClick={() => onLab("user-scoped-availability")}>
-                Explore user-scoped availability →
-              </button>
             </>
           )}
           {s.view === "notifications" && (
             <>
               <p className="pt-eyebrow">NOTIFICATIONS</p>
-              <button disabled={busy} onClick={() => onLab("new-slot-found")}>
+              <button disabled={busy} onClick={() => dispatch({ type: "inspectSnapshot" })}>
                 Explore snapshot diff →
               </button>
               <h2>Discovery and delivery.</h2>
@@ -352,13 +338,7 @@ export function ProductPrototype({
               <small>No booking, cancellation or rescheduling actions.</small>
             </>
           )}
-          {s.view === "settings" && (
-            <SettingsView
-              state={s}
-              dispatch={dispatch}
-              onSessionLab={() => onLab("session-expired")}
-            />
-          )}
+          {s.view === "settings" && <SettingsView state={s} dispatch={dispatch} />}
           {canComplete && (
             <button
               className="sd-primary"
@@ -398,12 +378,6 @@ export function ProductPrototype({
               </div>
             ))}
           </dl>
-          <p>
-            Engineering Labs tests failure, concurrency and edge cases. Explore System lets you
-            inspect the architecture without running a scenario.
-          </p>
-          <button onClick={() => onLab()}>Explore Engineering Labs</button>
-          <button onClick={onExplore}>Explore System</button>
           <Link to="/work">Back to Work</Link>
         </footer>
       )}

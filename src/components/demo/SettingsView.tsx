@@ -3,11 +3,9 @@ import type { ProductTourState, TourAction } from "./productTourState";
 export function SettingsView({
   state: s,
   dispatch,
-  onSessionLab,
 }: {
   state: ProductTourState;
   dispatch: Dispatch<TourAction>;
-  onSessionLab?: () => void;
 }) {
   const [tab, setTab] = useState("Profile");
   const [confirm, setConfirm] = useState(false);
@@ -37,11 +35,6 @@ export function SettingsView({
         Account active · Email {s.verifiedEmail ? "verified" : "unverified"} · Watcher{" "}
         {s.hasWatcher ? "monitoring" : "not created"}
       </p>
-      {tab === "Trafikverket" && onSessionLab && (
-        <button disabled={busy} onClick={onSessionLab}>
-          Explore session expiry →
-        </button>
-      )}
       {tab === "Profile" && (
         <>
           <form

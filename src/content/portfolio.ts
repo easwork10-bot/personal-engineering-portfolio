@@ -62,7 +62,7 @@ export const FLYTTRADAR = {
     "Public housing information is collected from multiple sources, normalised into a shared domain model and evaluated using evidence, timing and data quality.",
   engine: "FlyttSignal",
   relationship: "FlyttSignal is the backend/data engine. FlyttRadar is the operational interface.",
-  stack: ["MapLibre"],
+  stack: ["Python", "React", "TypeScript", "REST / OpenAPI", "Alembic", "MapLibre", "Docker"],
   pipeline: [
     "Sources",
     "Adapters",

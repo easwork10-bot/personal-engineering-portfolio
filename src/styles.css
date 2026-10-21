@@ -461,6 +461,33 @@ section:has(> .kinetic-edge-infrastructure) > :not(.kinetic-edge-left):not(.kine
   font-weight: 500;
   letter-spacing: 0;
 }
+.work-page .flyttradar-identity {
+  display: grid;
+  gap: 3px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.work-page .flyttradar-identity-primary {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.work-page .flyttradar-identity-secondary {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+.work-page .flyttradar-hero-copy {
+  max-width: 640px;
+}
+.work-page .flyttradar-relationship {
+  color: var(--foreground);
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 .work-page .work-preview {
   max-width: 1056px;
   margin-inline: auto;

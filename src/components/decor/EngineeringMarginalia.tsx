@@ -93,7 +93,12 @@ const VARIANTS: Record<"home" | "snabbprov" | "flyttradar" | "lab", Fragment[]> 
       pos: { right: 20, top: "22%" },
       align: "right",
     },
-    { lines: ["localhost:3000", ":443", "healthcheck"], strong: true, pos: { right: 22, bottom: "10%" }, align: "right" },
+    {
+      lines: ["localhost:3000", ":443", "healthcheck"],
+      strong: true,
+      pos: { right: 22, bottom: "10%" },
+      align: "right",
+    },
   ],
 };
 
@@ -114,15 +119,11 @@ export function EngineeringMarginalia({ variant }: { variant: keyof typeof VARIA
               <div
                 className={`flex items-center gap-1.5 ${f.align === "right" ? "justify-end" : ""}`}
               >
-                {f.anchor === j && (
-                  <span className="inline-block size-1 rounded-full bg-primary" />
-                )}
+                {f.anchor === j && <span className="inline-block size-1 rounded-full bg-primary" />}
                 <span className="whitespace-pre">{l}</span>
               </div>
               {f.chain && j < f.lines.length - 1 && (
-                <div
-                  className={`my-0.5 flex ${f.align === "right" ? "justify-end pr-1" : "pl-1"}`}
-                >
+                <div className={`my-0.5 flex ${f.align === "right" ? "justify-end pr-1" : "pl-1"}`}>
                   <span className="block h-2.5 w-px bg-foreground" />
                 </div>
               )}

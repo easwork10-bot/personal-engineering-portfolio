@@ -62,7 +62,7 @@ export function BookingJourney({
       <div className="rj-focus">
         <div className="rj-focus-label">
           <span>{inspecting ? "INSPECTING" : "CURRENT TRANSFORMATION"}</span>
-          <span>{state.status === "paused" ? "PAUSED" : "LOCAL SIMULATION"}</span>
+          <span>{state.status.toUpperCase()}</span>
         </div>
         <div className="rj-station-tabs">
           {stages.map(

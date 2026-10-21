@@ -49,7 +49,7 @@ export function SettingsJourney({
     >
       <div className="rj-heading">
         <span>SETTINGS / {s.settingsAction.toUpperCase()}</span>
-        <span>LOCAL SIMULATION</span>
+        <span>{s.status.toUpperCase()}</span>
       </div>
       <JourneyRail
         labels={labels.map((x, i) => `${i + 1} · ${x}`)}

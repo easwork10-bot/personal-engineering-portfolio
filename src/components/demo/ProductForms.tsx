@@ -240,38 +240,39 @@ export function WatcherForm({
         }}
       >
         <fieldset disabled={busy}>
-          <p className="pt-eyebrow">
-            DEMO METADATA · B / Driving fixture. The real form loads adaptive options through
-            /api/traffic/watcher-form-data and provider search-information.
+          <p className="pt-eyebrow pt-form-note">
+            DEMO DATA · Options mirror the local search-information fixture.
           </p>
-          <label>
-            Licence
-            <select value={c.licence} onChange={(e) => field("licence", e.target.value)}>
-              <option>B</option>
-            </select>
-          </label>
-          <label>
-            Examination type
-            <select value={c.exam} onChange={(e) => field("exam", e.target.value)}>
-              <option>Driving</option>
-            </select>
-          </label>
-          <label>
-            Primary location
-            <select value={c.primary} onChange={(e) => field("primary", e.target.value)}>
-              <option>Gävle</option>
-              <option>Bollnäs</option>
-            </select>
-          </label>
-          <label>
-            Additional location
-            <select value={c.additional} onChange={(e) => field("additional", e.target.value)}>
-              <option value="">None</option>
-              <option>Bollnäs</option>
-              <option>Gävle</option>
-            </select>
-          </label>
-          <div className="pt-form-row">
+          <div className="pt-form-grid">
+            <label>
+              Licence
+              <select value={c.licence} onChange={(e) => field("licence", e.target.value)}>
+                <option>B</option>
+              </select>
+            </label>
+            <label>
+              Examination type
+              <select value={c.exam} onChange={(e) => field("exam", e.target.value)}>
+                <option>Driving</option>
+              </select>
+            </label>
+            <label>
+              Primary location
+              <select value={c.primary} onChange={(e) => field("primary", e.target.value)}>
+                <option>Gävle</option>
+                <option>Bollnäs</option>
+              </select>
+            </label>
+            <label>
+              Additional location
+              <select value={c.additional} onChange={(e) => field("additional", e.target.value)}>
+                <option value="">None</option>
+                <option>Bollnäs</option>
+                <option>Gävle</option>
+              </select>
+            </label>
+          </div>
+          <div className="pt-form-row pt-form-dates">
             <label>
               Date from
               <input
@@ -291,7 +292,7 @@ export function WatcherForm({
               />
             </label>
           </div>
-          <div className="pt-form-row">
+          <div className="pt-form-row pt-form-times">
             <label>
               Time from
               <input
@@ -329,40 +330,44 @@ export function WatcherForm({
               </label>
             ))}
           </fieldset>
-          <label>
-            Excluded dates (comma-separated)
-            <input
-              placeholder="2026-11-20"
-              value={c.excluded}
-              onChange={(e) => field("excluded", e.target.value)}
-            />
-          </label>
-          <label>
-            Minimum days ahead
-            <input
-              type="number"
-              min="0"
-              max="90"
-              value={c.minDays}
-              onChange={(e) => field("minDays", Number(e.target.value))}
-            />
-          </label>
-          <label className="pt-check">
-            <input
-              type="checkbox"
-              checked={c.email}
-              onChange={(e) => field("email", e.target.checked)}
-            />
-            Email notifications
-          </label>
-          <label className="pt-check">
-            <input
-              type="checkbox"
-              checked={c.inApp}
-              onChange={(e) => field("inApp", e.target.checked)}
-            />
-            In-app notifications
-          </label>
+          <div className="pt-form-row pt-form-constraints">
+            <label>
+              Excluded dates (comma-separated)
+              <input
+                placeholder="2026-11-20"
+                value={c.excluded}
+                onChange={(e) => field("excluded", e.target.value)}
+              />
+            </label>
+            <label>
+              Minimum days ahead
+              <input
+                type="number"
+                min="0"
+                max="90"
+                value={c.minDays}
+                onChange={(e) => field("minDays", Number(e.target.value))}
+              />
+            </label>
+          </div>
+          <div className="pt-form-notifications">
+            <label className="pt-check">
+              <input
+                type="checkbox"
+                checked={c.email}
+                onChange={(e) => field("email", e.target.checked)}
+              />
+              Email notifications
+            </label>
+            <label className="pt-check">
+              <input
+                type="checkbox"
+                checked={c.inApp}
+                onChange={(e) => field("inApp", e.target.checked)}
+              />
+              In-app notifications
+            </label>
+          </div>
           <small>
             Fixtures contain Driving / B slots on Monday 16 November. Other valid searches may have
             no matches.

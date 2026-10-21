@@ -35,7 +35,7 @@ export function JourneyRail({
       {(labels ?? (monitoring ? monitoringRail : bankid ? bankidRail : journeyRail)).map(
         (label, i) => (
           <li
-            key={identity && i === 5 ? "Encryption" : label}
+            key={`${i}-${identity && i === 5 ? "Encryption" : label}`}
             data-state={i === current ? "current" : i < current ? "complete" : "future"}
           >
             <button
@@ -377,7 +377,9 @@ export function AccountRequestJourney({
             {state.status === "paused"
               ? "PAUSED"
               : begun
-                ? "LOCAL SIMULATION"
+                ? state.status === "complete"
+                  ? "COMPLETE"
+                  : "PROCESSING"
                 : "SUBMIT THE FORM TO BEGIN"}
           </span>
         </div>

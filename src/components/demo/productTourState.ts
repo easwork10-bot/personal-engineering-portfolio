@@ -330,7 +330,7 @@ export const tourStages: Record<TourStage, TourDefinition> = {
     [
       [
         "react",
-        "Product tour complete · explore the working state or Engineering Labs",
+        "Product tour complete · explore the working product state",
         "PRODUCT_TOUR_COMPLETE",
         "COMPLETE",
       ],
@@ -430,7 +430,8 @@ export type TourAction =
         | "replayMonitoring"
         | "explainBookingSync"
         | "replayBookings"
-        | "replay";
+        | "replay"
+        | "inspectSnapshot";
     }
   | { type: "speed"; value: number }
   | { type: "error"; message: string };
@@ -463,6 +464,10 @@ function start(
   };
 }
 export function tourReducer(s: ProductTourState, a: TourAction): ProductTourState {
+  if (a.type === "inspectSnapshot") {
+    if (s.polls < 2 || s.status === "running" || s.status === "paused" || s.signedOut) return s;
+    return { ...start(s, "availability"), replayOnly: true };
+  }
   if (a.type === "restoreDemo")
     return s.signedOut
       ? {
@@ -650,6 +655,8 @@ export function tourReducer(s: ProductTourState, a: TourAction): ProductTourStat
         { ...s, view: "settings" },
         { type: "settingsAction", action: "overview" },
       );
+    // Opening the dashboard preserves the completed setup journey.
+    if (a.view === "overview") return { ...s, view: a.view };
     const op = a.view === "bookings" ? "bookings" : "notifications";
     const steps =
       a.view === "bookings"

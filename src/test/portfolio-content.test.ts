@@ -14,7 +14,7 @@ import {
 } from "@/content/portfolio";
 
 describe("Verified portfolio facts", () => {
-  it("keeps both Work chapters complete without unsupported FlyttRadar technologies", () => {
+  it("keeps both Work chapters complete with the verified FlyttRadar stack", () => {
     expect([SNABBPROV.itemId, FLYTTRADAR.itemId]).toEqual(["WORK.01", "WORK.02"]);
     expect(SNABBPROV.areas).toHaveLength(8);
     expect(FLYTTRADAR.areas).toHaveLength(8);
@@ -28,7 +28,15 @@ describe("Verified portfolio facts", () => {
       "Signals",
       "FlyttScore",
     ]);
-    expect(FLYTTRADAR.stack).toEqual(["MapLibre"]);
+    expect(FLYTTRADAR.stack).toEqual([
+      "Python",
+      "React",
+      "TypeScript",
+      "REST / OpenAPI",
+      "Alembic",
+      "MapLibre",
+      "Docker",
+    ]);
     expect(FLYTTRADAR_MURAL.stack).toContain("Python · backend");
   });
   it("only includes the verified Learnist teaching role", () => {
