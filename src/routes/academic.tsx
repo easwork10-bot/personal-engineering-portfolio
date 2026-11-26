@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AcademicArchive } from "@/components/academic/AcademicArchive";
 import { AcademicHero } from "@/components/academic/AcademicHero";
 import { AcademicStudyDetails } from "@/components/academic/AcademicStudyDetails";
+import { THESIS } from "@/content/portfolio";
 
 const TITLE = "Academic — Research & projects / Eas Alghiad";
-const DESC =
-  "Bachelor thesis with Lantmäteriet plus university projects in GIS, software, algorithms and data analysis.";
+const DESC = `${THESIS.title} plus university projects in GIS, software, algorithms and data analysis.`;
 
 export const Route = createFileRoute("/academic")({
   head: () => ({

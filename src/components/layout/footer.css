@@ -132,8 +132,8 @@
   transition: transform 140ms ease;
 }
 
-.portfolio-footer__link:hover,
-.portfolio-footer__link:focus-visible {
+.portfolio-footer
+  :is(.portfolio-footer__link, .portfolio-footer__contact-link):is(:hover, :focus-visible) {
   color: var(--footer-red);
 }
 
@@ -141,22 +141,32 @@
   transform: translateX(3px);
 }
 
-.portfolio-footer :is(.portfolio-footer__mark, .portfolio-footer__link):focus-visible {
+.portfolio-footer
+  :is(
+    .portfolio-footer__mark,
+    .portfolio-footer__link,
+    .portfolio-footer__contact-link
+  ):focus-visible {
   outline: 2px solid var(--footer-red);
   outline-offset: 4px;
 }
 
-.portfolio-footer__affiliation {
+.portfolio-footer__contact-link {
   display: flex;
   min-height: 44px;
   align-items: center;
   gap: clamp(0.65rem, 0.9vw, 0.9rem);
   font-size: clamp(1rem, 1.04vw, 1.16rem);
   line-height: 1.35;
+  transition: color 140ms ease;
 }
 
-.portfolio-footer__affiliation svg {
+.portfolio-footer__contact-link > svg {
   flex: none;
+}
+
+.portfolio-footer__contact-link > span {
+  overflow-wrap: anywhere;
 }
 
 .portfolio-footer__tags {
@@ -295,7 +305,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .portfolio-footer__link,
-  .portfolio-footer__link > svg {
+  .portfolio-footer__link > svg,
+  .portfolio-footer__contact-link {
     transition: none;
   }
 

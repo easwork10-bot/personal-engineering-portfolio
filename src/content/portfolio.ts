@@ -1,7 +1,7 @@
 /** All portfolio content in one place — add future projects here. Only verified facts. */
 
 export const SECTIONS = {
-  root: { sectionId: "00", label: "Root" },
+  root: { sectionId: "00", label: "Portfolio / Home" },
   work: { sectionId: "01", label: "Work" },
   academic: { sectionId: "02", label: "Academic" },
   lab: { sectionId: "03", label: "Lab" },
@@ -28,6 +28,22 @@ export const PERSON = {
   name: "Eas Alghiad",
   short: "EA",
   education: `${EDUCATION.field}, ${EDUCATION.university}`,
+  introduction:
+    "Building software, exploring technology and bringing ideas to life through engineering.",
+  about: {
+    opening: `I'm a ${EDUCATION.field} graduate from the ${EDUCATION.university} with a curiosity for`,
+    curiosity: "how things work and how they can be made better.",
+    exploration:
+      "I enjoy exploring new technologies, working through complex problems and turning ideas into something that actually works. My projects reflect a broad interest in software development, data, visualisation and infrastructure.",
+    approach:
+      "For me, engineering is as much about understanding the problem as it is about building the solution.",
+  },
+  contact: {
+    email: "easwork10@gmail.com",
+    linkedIn: "https://www.linkedin.com/in/eas-alghiad-82a508259/",
+    phone: "0724427800",
+    internationalPhone: "+46724427800",
+  },
 };
 
 const SNABBPROV_STACK = [
@@ -160,13 +176,13 @@ export const FLYTTRADAR = {
   ] as [string, string][],
 };
 
-const aiLabTitle = ["Self-Hosted AI", "Development", "Lab"] as const;
+const aiLabTitle = ["Self-Hosted AI", "Dev", "Lab"] as const;
 
 export const AI_LAB = {
   ...identify(SECTIONS.lab.sectionId, "LAB.01"),
   name: aiLabTitle.join(" "),
   titleParts: aiLabTitle,
-  category: "Lab · AI Infrastructure · Developer Tooling",
+  category: "AI Infrastructure · Developer Tooling",
   description:
     "A private environment for running coding agents against local and cloud language models through one OpenAI-compatible routing layer, with MCP integrations and controlled permissions.",
   stack: [
@@ -202,7 +218,7 @@ export const AI_LAB = {
 export const INFRA_LAB = {
   ...identify(SECTIONS.lab.sectionId, "LAB.02"),
   name: "Personal Infrastructure Lab",
-  category: "Lab · Infrastructure",
+  category: "Infrastructure",
   description:
     "A self-hosted engineering lab on Ubuntu and Docker: private networking, tunnelled public entry, a reverse proxy, a central identity layer and a set of containerised services.",
   stack: [
@@ -299,7 +315,7 @@ export const ACADEMIC_ARCHIVE: readonly AcademicArchiveCategory[] = [
     projects: [
       {
         sectionId: SECTIONS.academic.sectionId,
-        itemId: "ACADEMIC.06",
+        itemId: "ACADEMIC.02",
         name: "Shortest Path Finder",
         stack: ["Java", "Dijkstra", "Graphs", "Priority Queue", "Min-heap"],
         description:
@@ -307,7 +323,7 @@ export const ACADEMIC_ARCHIVE: readonly AcademicArchiveCategory[] = [
       },
       {
         sectionId: SECTIONS.academic.sectionId,
-        itemId: "ACADEMIC.04",
+        itemId: "ACADEMIC.03",
         name: "LinguaLink",
         stack: ["Kotlin", "Android", "Firebase ML Kit"],
         description:
@@ -315,7 +331,7 @@ export const ACADEMIC_ARCHIVE: readonly AcademicArchiveCategory[] = [
       },
       {
         sectionId: SECTIONS.academic.sectionId,
-        itemId: "ACADEMIC.05",
+        itemId: "ACADEMIC.04",
         name: "Fitness Tracking Application",
         stack: ["Java", "MVC", "Swing"],
         description:
@@ -330,7 +346,7 @@ export const ACADEMIC_ARCHIVE: readonly AcademicArchiveCategory[] = [
     projects: [
       {
         sectionId: SECTIONS.academic.sectionId,
-        itemId: "ACADEMIC.02",
+        itemId: "ACADEMIC.05",
         name: "Wind Power Site Selection",
         stack: ["C#", "WPF", "ArcGIS Pro SDK"],
         description:
@@ -338,7 +354,7 @@ export const ACADEMIC_ARCHIVE: readonly AcademicArchiveCategory[] = [
       },
       {
         sectionId: SECTIONS.academic.sectionId,
-        itemId: "ACADEMIC.03",
+        itemId: "ACADEMIC.06",
         name: "Wind Turbines & Bird Observations",
         stack: ["JavaScript", "Leaflet", "Turf.js", "GeoServer", "PostGIS"],
         description:
@@ -379,23 +395,23 @@ export const ACADEMIC_ARCHIVE: readonly AcademicArchiveCategory[] = [
   },
 ];
 
-export const EXPERIENCE = [
-  {
-    ...identify(SECTIONS.experience.sectionId, "EXP.01"),
-    when: "Sep 2022 — Mar 2024",
-    org: "Learnist",
-    role: "Coding Teacher · Part-time",
-    description:
-      "Introductory programming education with Minecraft, where curiosity, creativity and problem-solving build real skills.",
-    points: [
-      "Introductory programming education",
-      "Minecraft Education Edition",
-      "Structured lesson plans",
-      "Adapting exercises to different learning levels",
-      "Supporting problem-solving and digital skills",
-    ],
-  },
-];
+export const LEARNIST = {
+  ...identify(SECTIONS.experience.sectionId, "EXP.01"),
+  when: "Sep 2022 — Mar 2024",
+  org: "Learnist",
+  role: "Coding Teacher · Part-time",
+  description:
+    "Introductory programming education with Minecraft, where curiosity, creativity and problem-solving build real skills.",
+  points: [
+    "Introductory programming education",
+    "Minecraft Education Edition",
+    "Structured lesson plans",
+    "Adapting exercises to different learning levels",
+    "Supporting problem-solving and digital skills",
+  ],
+};
+
+export const EXPERIENCE = [LEARNIST];
 
 export const ABOUT_AREAS = [
   "Full-stack software",

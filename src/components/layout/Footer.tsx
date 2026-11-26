@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, GraduationCap } from "lucide-react";
+import { ArrowRight, Linkedin, Mail, Phone } from "lucide-react";
 import { NAV } from "@/components/navigation/portfolio-navigation";
-import { EDUCATION, PERSON } from "@/content/portfolio";
+import { PERSON } from "@/content/portfolio";
 import { FooterEdgeGeometry } from "./FooterEdgeGeometry";
 import "./footer.css";
 
 const focusAreas = ["Software", "AI", "GIS", "Data", "Infrastructure"] as const;
+const [emailName, emailDomain] = PERSON.contact.email.split("@");
 
 export function Footer() {
   return (
@@ -25,10 +26,7 @@ export function Footer() {
               <span>/</span>
             </Link>
             <p className="label-mono portfolio-footer__role">Software Engineer</p>
-            <p className="portfolio-footer__description">
-              Building full-stack products, AI agent tooling, geospatial systems and self-hosted
-              infrastructure.
-            </p>
+            <p className="portfolio-footer__description">{PERSON.introduction}</p>
           </div>
 
           <nav aria-label="Footer navigation" className="portfolio-footer__navigation">
@@ -52,10 +50,40 @@ export function Footer() {
 
           <div className="portfolio-footer__contact">
             <h2 className="label-mono portfolio-footer__heading">Contact</h2>
-            <p className="portfolio-footer__affiliation">
-              <GraduationCap size={21} aria-hidden="true" />
-              <span>{EDUCATION.university}</span>
-            </p>
+            <ul role="list">
+              <li>
+                <a
+                  className="portfolio-footer__contact-link"
+                  href={`mailto:${PERSON.contact.email}`}
+                >
+                  <Mail size={21} aria-hidden="true" />
+                  <span>
+                    {emailName}@<wbr />
+                    {emailDomain}
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="portfolio-footer__contact-link"
+                  href={PERSON.contact.linkedIn}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Linkedin size={21} aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  className="portfolio-footer__contact-link"
+                  href={`tel:${PERSON.contact.internationalPhone}`}
+                >
+                  <Phone size={21} aria-hidden="true" />
+                  <span>{PERSON.contact.phone}</span>
+                </a>
+              </li>
+            </ul>
           </div>
 
           <div className="portfolio-footer__focus">

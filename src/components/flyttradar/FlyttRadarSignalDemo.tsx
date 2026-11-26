@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { FLYTTRADAR } from "@/content/portfolio";
 import { ProjectDemoLanding } from "../demo/ProjectDemoLanding";
 import "./flyttradar-signal-demo.css";
 
@@ -347,8 +348,8 @@ export function FlyttRadarSignalDemo() {
     <div className="frd-shell">
       {!started && (
         <ProjectDemoLanding
-          eyebrow="WORK.02 / FLYTTRADAR"
-          title="FlyttRadar"
+          eyebrow={`${FLYTTRADAR.itemId} / ${FLYTTRADAR.name}`}
+          title={FLYTTRADAR.name}
           type="SIGNAL INVESTIGATION DEMO"
           description="Follow one public-data observation from source ingestion to prioritised radar signal."
           note="ILLUSTRATIVE DEMO DATA"

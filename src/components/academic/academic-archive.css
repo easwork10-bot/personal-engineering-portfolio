@@ -234,7 +234,7 @@
 
 .academic-archive__project {
   display: grid;
-  grid-template-columns: clamp(4.7rem, 5.3vw, 5.6rem) minmax(0, 1fr) minmax(10rem, 24%);
+  grid-template-columns: max-content minmax(0, 1fr) minmax(10rem, 24%);
   column-gap: clamp(0.85rem, 1.46vw, 1.65rem);
   align-items: center;
   min-block-size: clamp(3.38rem, 3.42vw, 4.1rem);

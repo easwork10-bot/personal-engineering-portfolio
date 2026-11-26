@@ -1,12 +1,12 @@
 import { SectionLabel, Tag } from "@/components/typography";
-import { AI_LAB, SECTIONS } from "@/content/portfolio";
+import { AI_LAB } from "@/content/portfolio";
 import { LabArchitecture } from "./LabArchitecture";
 import { LabDraftingBackdrop, LabMountains } from "./LabBackground";
 import { LabRoutingPath } from "./LabRoutingPath";
 import "./lab-showcase.css";
 
 export function LabShowcase() {
-  const [title, development, accent] = AI_LAB.titleParts;
+  const [title, focus, accent] = AI_LAB.titleParts;
 
   return (
     <section className="lab-showcase" aria-labelledby="lab-showcase-title">
@@ -14,15 +14,11 @@ export function LabShowcase() {
       <div className="lab-showcase__frame">
         <div className="lab-showcase__hero">
           <div className="lab-showcase__copy">
-            <SectionLabel
-              index={SECTIONS.lab.sectionId}
-              tone="inverse"
-              className="lab-showcase__eyebrow"
-            >
-              Lab / {AI_LAB.itemId} / AI Infrastructure · Developer Tooling
+            <SectionLabel index={AI_LAB.itemId} tone="inverse" className="lab-showcase__eyebrow">
+              {AI_LAB.category}
             </SectionLabel>
             <h1 id="lab-showcase-title" className="lab-showcase__heading">
-              <span className="lab-showcase__heading-start">{title}</span> {development}{" "}
+              <span className="lab-showcase__heading-start">{title}</span> {focus}{" "}
               <span className="lab-showcase__accent">
                 {accent}.
                 <svg viewBox="0 0 146 23" aria-hidden="true" focusable="false">

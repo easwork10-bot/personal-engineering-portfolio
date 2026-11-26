@@ -30,17 +30,21 @@ export function AboutFeature() {
     <section id="about" className="about-feature" aria-labelledby="about-feature-title">
       <div className="about-feature__layout">
         <div className="about-feature__story">
-          <SectionLabel index={SECTIONS.about.sectionId} className="about-feature__label">
+          <h2 id="about-feature-title" className="sr-only">
             {SECTIONS.about.label}
-          </SectionLabel>
-          <h2 id="about-feature-title" className="about-feature__title">
-            {PERSON.name} — {EDUCATION.field} graduate from the {EDUCATION.university}.
           </h2>
-          <p className="about-feature__statement">Software, data and infrastructure in practice.</p>
-          <p className="about-feature__description">
-            I build web products, data-driven systems, and self-hosted infrastructure, combining
-            software engineering with practical experimentation and visualization.
+          <div aria-hidden="true">
+            <SectionLabel index={SECTIONS.about.sectionId} className="about-feature__label">
+              {SECTIONS.about.label}
+            </SectionLabel>
+          </div>
+          <p className="about-feature__title">
+            {PERSON.about.opening} <span>{PERSON.about.curiosity}</span>
           </p>
+          <div className="about-feature__description">
+            <p>{PERSON.about.exploration}</p>
+            <p>{PERSON.about.approach}</p>
+          </div>
           <dl className="about-feature__facts">
             {educationFacts.map(({ label, value }) => (
               <div key={label}>

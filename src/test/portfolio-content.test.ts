@@ -60,12 +60,32 @@ describe("Verified portfolio facts", () => {
     expect(
       ACADEMIC_ARCHIVE.map(({ category, projects }) => [
         category,
-        projects.map((project) => project.itemId),
+        projects.map(({ itemId, name }) => [itemId, name]),
       ]),
     ).toEqual([
-      ["software", ["ACADEMIC.06", "ACADEMIC.04", "ACADEMIC.05"]],
-      ["geospatial", ["ACADEMIC.02", "ACADEMIC.03", "ACADEMIC.07"]],
-      ["data", ["ACADEMIC.08", "ACADEMIC.09"]],
+      [
+        "software",
+        [
+          ["ACADEMIC.02", "Shortest Path Finder"],
+          ["ACADEMIC.03", "LinguaLink"],
+          ["ACADEMIC.04", "Fitness Tracking Application"],
+        ],
+      ],
+      [
+        "geospatial",
+        [
+          ["ACADEMIC.05", "Wind Power Site Selection"],
+          ["ACADEMIC.06", "Wind Turbines & Bird Observations"],
+          ["ACADEMIC.07", "Leaderleder"],
+        ],
+      ],
+      [
+        "data",
+        [
+          ["ACADEMIC.08", "Agricultural Site Selection"],
+          ["ACADEMIC.09", "Wildfire Restoration Assessment"],
+        ],
+      ],
     ]);
   });
 });
@@ -73,7 +93,7 @@ describe("Verified portfolio facts", () => {
 describe("Portfolio identifiers", () => {
   it("keeps the approved section mapping", () => {
     expect(Object.values(SECTIONS).map(({ sectionId, label }) => [sectionId, label])).toEqual([
-      ["00", "Root"],
+      ["00", "Portfolio / Home"],
       ["01", "Work"],
       ["02", "Academic"],
       ["03", "Lab"],

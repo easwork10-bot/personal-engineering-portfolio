@@ -1,3 +1,4 @@
+import { SNABBPROV } from "@/content/portfolio";
 import { SettingsJourney } from "./SettingsRequestJourney";
 import { BookingJourney } from "./BookingsRequestJourney";
 import { AccountRequestJourney } from "./AccountRequestJourney";
@@ -43,8 +44,8 @@ export function ProductTour({ onStartedChange }: { onStartedChange?: (started: b
     <div ref={root} className="pt-tour">
       {!started ? (
         <ProjectDemoLanding
-          eyebrow="WORK.01 / SNABBPROV"
-          title="Snabbprov"
+          eyebrow={`${SNABBPROV.itemId} / ${SNABBPROV.name}`}
+          title={SNABBPROV.name}
           type="INTERACTIVE SYSTEM DEMO"
           description="Use a simplified Snabbprov product and follow each action through the system behind it."
           note="ILLUSTRATIVE PRODUCT SIMULATION"

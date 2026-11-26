@@ -9,7 +9,7 @@ import "./snabbprov-work.css";
 
 export function SnabbprovWorkShowcase() {
   const techStack = useRef<HTMLDialogElement>(null);
-  const { name, sectionId, category, exhibit } = SNABBPROV;
+  const { name, itemId, category, exhibit } = SNABBPROV;
 
   return (
     <section className="sp-work" aria-labelledby="snabbprov-work-title">
@@ -18,9 +18,9 @@ export function SnabbprovWorkShowcase() {
         <div className="sp-work__layout">
           <header className="sp-work__intro">
             <p className="sp-work__eyebrow">
-              <span>{sectionId}</span>
+              <span>{itemId}</span>
               <span aria-hidden="true" />
-              Work / {category}
+              {category}
             </p>
             <h1 id="snabbprov-work-title">
               {name}

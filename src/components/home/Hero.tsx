@@ -48,10 +48,7 @@ export function Hero() {
         </div>
 
         <div className="hero-summary">
-          <p className="hero-intro font-display">
-            Software engineer building full-stack products, AI agent tooling, geospatial systems and
-            self-hosted infrastructure.
-          </p>
+          <p className="hero-intro font-display">{PERSON.introduction}</p>
           <div className="hero-actions">
             <Link to="/work" className="hero-cta hero-cta-primary label-mono">
               Explore work <span aria-hidden="true">→</span>

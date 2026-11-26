@@ -1,5 +1,5 @@
 import { ArrowRight, ExternalLink } from "lucide-react";
-import { SECTIONS, THESIS } from "@/content/portfolio";
+import { THESIS } from "@/content/portfolio";
 import { AcademicDeviationDiagram } from "./AcademicDeviationDiagram";
 import "./academic-hero.css";
 
@@ -84,7 +84,7 @@ export function AcademicHero() {
         <div className="academic-hero__overview">
           <div className="academic-hero__copy">
             <p className="academic-hero__eyebrow">
-              <span>{SECTIONS.academic.sectionId}</span>
+              <span>{THESIS.itemId}</span>
               Academic / Bachelor thesis
             </p>
             <div className="academic-hero__readout">

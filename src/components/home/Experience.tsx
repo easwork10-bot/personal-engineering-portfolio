@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { SectionLabel } from "@/components/typography";
-import { EXPERIENCE, SECTIONS } from "@/content/portfolio";
+import { EXPERIENCE, LEARNIST, SECTIONS } from "@/content/portfolio";
 import { LearnistIllustration } from "./LearnistIllustration";
 import "./experience-feature.css";
 
-function ExperienceTopics({ topics }: { topics: readonly string[] }) {
+function ExperienceTopics({ label, topics }: { label: string; topics: readonly string[] }) {
   const [selected, setSelected] = useState<string | null>(null);
 
   return (
-    <ol className="experience-feature__topics" role="list" aria-label="Learnist topics">
+    <ol className="experience-feature__topics" role="list" aria-label={label}>
       {topics.map((topic, index) => (
         <li key={topic}>
           <button
@@ -67,12 +67,12 @@ export function Experience({ standalone = false }: { standalone?: boolean }) {
                 </p>
                 <p className="experience-feature__description">{entry.description}</p>
               </div>
-              {entry.itemId === "EXP.01" && (
+              {entry.itemId === LEARNIST.itemId && (
                 <div className="experience-feature__art">
                   <LearnistIllustration />
                 </div>
               )}
-              <ExperienceTopics topics={entry.points} />
+              <ExperienceTopics label={`${entry.org} topics`} topics={entry.points} />
             </article>
           );
         })}

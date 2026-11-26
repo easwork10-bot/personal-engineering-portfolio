@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
 import { NAV } from "@/components/navigation/portfolio-navigation";
+import { ACADEMIC_ARCHIVE, AI_LAB, FLYTTRADAR, SNABBPROV, THESIS } from "@/content/portfolio";
 
 describe("global portfolio shell", () => {
   it.each([
@@ -29,6 +30,18 @@ describe("global portfolio shell", () => {
     expect(document.querySelectorAll(".site-header")).toHaveLength(1);
     expect(document.querySelectorAll(".portfolio-footer")).toHaveLength(1);
     expect(document.querySelectorAll(".portfolio-footer__rail")).toHaveLength(1);
+    expect(document.querySelector(".portfolio-footer__rail > :last-child")?.textContent).toBe(
+      "End",
+    );
+    expect(
+      Array.from(document.querySelectorAll(".portfolio-footer__contact a"), (link) =>
+        link.getAttribute("href"),
+      ),
+    ).toEqual([
+      "mailto:easwork10@gmail.com",
+      "https://www.linkedin.com/in/eas-alghiad-82a508259/",
+      "tel:+46724427800",
+    ]);
     expect(Array.from(shell!.children, (element) => element.tagName)).toEqual([
       "HEADER",
       "DIV",
@@ -39,5 +52,25 @@ describe("global portfolio shell", () => {
     expect(active).toHaveLength(current ? 1 : 0);
     expect(active[0]?.getAttribute("href") ?? null).toBe(current);
     expect(active[0]?.getAttribute("aria-current") ?? null).toBe(currentType);
+
+    if (path === "/academic") {
+      expect(document.querySelector(".academic-hero__eyebrow")?.textContent).toContain(
+        THESIS.itemId,
+      );
+      const entries = ACADEMIC_ARCHIVE.flatMap(({ projects }) => projects);
+      const rows = Array.from(document.querySelectorAll(".academic-archive__project"), (row) => [
+        row.querySelector(".academic-archive__id")?.textContent,
+        row.querySelector("h4")?.textContent,
+      ]);
+      expect(rows).toEqual(entries.map(({ itemId, name }) => [itemId, name]));
+    }
+    if (path === "/work") {
+      expect(document.querySelector(".sp-work__eyebrow")?.textContent).toContain(SNABBPROV.itemId);
+      expect(document.querySelector(".fr-work__eyebrow")?.textContent).toContain(FLYTTRADAR.itemId);
+    }
+    if (path === "/lab") {
+      expect(document.querySelector(".lab-showcase__heading")?.textContent).toBe(`${AI_LAB.name}.`);
+      expect(document.querySelector(".infra-lab-showcase__rail")?.textContent).not.toContain("End");
+    }
   });
 });

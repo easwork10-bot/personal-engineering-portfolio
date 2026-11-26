@@ -3,13 +3,6 @@ import { AcademicArchiveIllustration } from "./AcademicArchiveIllustration";
 import { AcademicArchiveTerrain } from "./AcademicArchiveTerrain";
 import "./academic-archive.css";
 
-const archiveBands = ACADEMIC_ARCHIVE.map((group, index) => ({
-  ...group,
-  firstProjectNumber: ACADEMIC_ARCHIVE.slice(0, index).reduce(
-    (number, { projects }) => number + projects.length,
-    2,
-  ),
-}));
 const projectCount = ACADEMIC_ARCHIVE.reduce((count, { projects }) => count + projects.length, 0);
 
 export function AcademicArchive() {
@@ -64,53 +57,49 @@ export function AcademicArchive() {
           </p>
         </header>
 
-        {archiveBands.map(
-          ({ category, title, description, projects, firstProjectNumber }, index) => (
-            <section
-              className="academic-archive__band"
-              key={category}
-              aria-labelledby={`archive-${category}`}
-            >
-              {index > 0 && (
-                <svg
-                  className="academic-archive__band-break"
-                  viewBox="0 0 72 58"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M0 58 46 12Q56 0 71 0H72" vectorEffect="non-scaling-stroke" />
-                </svg>
-              )}
-              <div className="academic-archive__category">
-                <span className="academic-archive__number" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 id={`archive-${category}`}>
-                  <span>Academic.</span> {title}
-                </h3>
-                <p>{description}</p>
-              </div>
-              <div className="academic-archive__artwork" aria-hidden="true">
-                <AcademicArchiveIllustration category={category} />
-              </div>
-              <ul className="academic-archive__projects" role="list">
-                {projects.map((project, projectIndex) => (
-                  <li className="academic-archive__project" key={project.itemId}>
-                    <span className="academic-archive__id">
-                      ACAD.{String(firstProjectNumber + projectIndex).padStart(2, "0")}
-                    </span>
-                    <div className="academic-archive__project-copy">
-                      <h4>{project.name}</h4>
-                      <p>{project.description}</p>
-                    </div>
-                    <p className="academic-archive__stack">{project.stack.join(" / ")}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ),
-        )}
+        {ACADEMIC_ARCHIVE.map(({ category, title, description, projects }, index) => (
+          <section
+            className="academic-archive__band"
+            key={category}
+            aria-labelledby={`archive-${category}`}
+          >
+            {index > 0 && (
+              <svg
+                className="academic-archive__band-break"
+                viewBox="0 0 72 58"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M0 58 46 12Q56 0 71 0H72" vectorEffect="non-scaling-stroke" />
+              </svg>
+            )}
+            <div className="academic-archive__category">
+              <span className="academic-archive__number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 id={`archive-${category}`}>
+                <span>Academic.</span> {title}
+              </h3>
+              <p>{description}</p>
+            </div>
+            <div className="academic-archive__artwork" aria-hidden="true">
+              <AcademicArchiveIllustration category={category} />
+            </div>
+            <ul className="academic-archive__projects" role="list">
+              {projects.map((project) => (
+                <li className="academic-archive__project" key={project.itemId}>
+                  <span className="academic-archive__id">{project.itemId}</span>
+                  <div className="academic-archive__project-copy">
+                    <h4>{project.name}</h4>
+                    <p>{project.description}</p>
+                  </div>
+                  <p className="academic-archive__stack">{project.stack.join(" / ")}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
 
         <div className="academic-archive__finish">
           <span className="academic-archive__stamp" aria-hidden="true">

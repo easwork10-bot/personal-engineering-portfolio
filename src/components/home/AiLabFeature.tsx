@@ -6,6 +6,7 @@ import { AiLabLandscape } from "./AiLabLandscape";
 import "./ai-lab-feature.css";
 
 const FEATURE_TAGS = ["Ollama", "OmniRoute", "MCP", "Tailscale"];
+const [self, hosted, ...topic] = AI_LAB.name.split(/[- ]/);
 
 export function AiLabFeature() {
   return (
@@ -14,10 +15,10 @@ export function AiLabFeature() {
       <div className="ai-lab-feature__layout">
         <div className="ai-lab-feature__copy">
           <p className="label-mono ai-lab-feature__eyebrow">{AI_LAB.itemId} / AI Infra</p>
-          <h3 id="ai-lab-feature-title" aria-label="Self-Hosted AI Dev Lab.">
-            <span>Self-</span>
-            <span>Hosted</span>
-            <span>AI Dev Lab</span>
+          <h3 id="ai-lab-feature-title" aria-label={AI_LAB.name}>
+            <span>{self}-</span>
+            <span>{hosted}</span>
+            <span>{topic.join(" ")}</span>
           </h3>
           <p className="ai-lab-feature__description">{AI_LAB.description}</p>
           <ul className="ai-lab-feature__tags" aria-label="Featured technologies">

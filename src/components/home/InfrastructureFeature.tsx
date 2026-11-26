@@ -8,6 +8,7 @@ import { InfrastructureServiceMap } from "./InfrastructureServiceMap";
 import "./infrastructure-feature.css";
 
 const FEATURE_TAGS = ["Docker Compose", "Cloudflare Tunnel", "Authentik"];
+const [personal, ...labName] = INFRA_LAB.name.split(" ");
 
 const initialLayer =
   INFRA_LAB.layers.find((layer) => "highlight" in layer && layer.highlight)?.k ??
@@ -22,10 +23,12 @@ export function InfrastructureFeature() {
       <div className="infra-feature__frame">
         <div className="infra-feature__hero">
           <div className="infra-feature__copy">
-            <p className="label-mono infra-feature__eyebrow">{INFRA_LAB.itemId} / Infrastructure</p>
+            <p className="label-mono infra-feature__eyebrow">
+              {INFRA_LAB.itemId} / {INFRA_LAB.category}
+            </p>
             <h3 id="infra-feature-title" aria-label={INFRA_LAB.name}>
-              <span>Personal</span>
-              <span>Infrastructure Lab</span>
+              <span>{personal}</span>
+              <span>{labName.join(" ")}</span>
             </h3>
             <p className="infra-feature__description">{INFRA_LAB.description}</p>
             <ul className="infra-feature__tags" aria-label="Featured technologies">

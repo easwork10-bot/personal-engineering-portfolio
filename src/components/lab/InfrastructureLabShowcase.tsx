@@ -1,5 +1,5 @@
 import { SectionLabel } from "@/components/typography";
-import { INFRA_LAB, PERSON } from "@/content/portfolio";
+import { INFRA_LAB } from "@/content/portfolio";
 import { InfrastructureLabHouse } from "./InfrastructureLabHouse";
 import { InfrastructureLabPipeline } from "./InfrastructureLabPipeline";
 import { InfrastructureLabContours, InfrastructureLabMountains } from "./InfrastructureLabTerrain";
@@ -19,7 +19,7 @@ export function InfrastructureLabShowcase() {
         <div className="infra-lab-showcase__hero">
           <div className="infra-lab-showcase__copy">
             <SectionLabel index={INFRA_LAB.itemId} className="infra-lab-showcase__eyebrow">
-              Infrastructure
+              {INFRA_LAB.category}
             </SectionLabel>
             <h2 className="infra-lab-showcase__heading" id="infra-lab-showcase-title">
               <span className="infra-lab-showcase__heading-start">{personal}</span> {infrastructure}{" "}
@@ -40,9 +40,9 @@ export function InfrastructureLabShowcase() {
           <InfrastructureLabPipeline />
         </div>
         <div className="infra-lab-showcase__rail label-mono" aria-hidden="true">
-          <span>{PERSON.short} / Personal Portfolio</span>
+          <span>{INFRA_LAB.itemId}</span>
           <span className="infra-lab-showcase__track" />
-          <span>End</span>
+          <span>{INFRA_LAB.category}</span>
         </div>
       </div>
       <InfrastructureLabMountains />

@@ -1,7 +1,6 @@
 import { AmbientGeometry } from "@/components/geometry/AmbientGeometry";
 import { Reveal } from "@/components/motion/Reveal";
-import { SectionLabel } from "@/components/typography";
-import { ABOUT_AREAS, PERSON, SECTIONS } from "@/content/portfolio";
+import { ABOUT_AREAS, PERSON } from "@/content/portfolio";
 
 export function About() {
   return (
@@ -9,16 +8,13 @@ export function About() {
       <AmbientGeometry variant="about" />
       <div className="relative container-edit grid gap-12 py-24 md:grid-cols-12 md:py-32">
         <Reveal className="md:col-span-7">
-          <SectionLabel index={SECTIONS.about.sectionId}>About</SectionLabel>
           <p className="display-md mt-6">
-            {PERSON.name} — Computer Science graduate from the University of Gävle, working where{" "}
-            <span className="text-primary">software, data and infrastructure</span> meet.
+            {PERSON.about.opening} <span className="text-primary">{PERSON.about.curiosity}</span>
           </p>
-          <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            Builds web products with background processing and external integrations, runs coding
-            agents against self-routed models, writes GIS tooling from desktop SDKs to web maps, and
-            operates a Linux lab of containerised services.
-          </p>
+          <div className="mt-8 max-w-lg space-y-4 text-lg leading-relaxed text-muted-foreground">
+            <p>{PERSON.about.exploration}</p>
+            <p>{PERSON.about.approach}</p>
+          </div>
         </Reveal>
         <Reveal delay={0.1} className="md:col-span-4 md:col-start-9 md:pt-12">
           <div className="label-mono mb-4 text-muted-foreground">Engineering areas</div>

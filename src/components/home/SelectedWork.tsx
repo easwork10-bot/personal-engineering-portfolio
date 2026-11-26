@@ -19,7 +19,7 @@ export function SelectedWork() {
               Selected work
             </SectionLabel>
             <h2 id="selected-work-title">
-              Products, agents &amp; the <span>systems behind them.</span>
+              Ideas, applications &amp; the <span>systems behind them.</span>
             </h2>
           </div>
           <div className="selected-work-skyline-wrap">

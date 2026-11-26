@@ -41,7 +41,10 @@ const y = (value: number) => `${(100 * value) / artwork.height}%`;
 
 function SlotCallout({ compact = false }: { compact?: boolean }) {
   return (
-    <g className={compact ? "snabbprov-callout-compact" : "snabbprov-callout-wide"}>
+    <g
+      className={compact ? "snabbprov-callout-compact" : "snabbprov-callout-wide"}
+      aria-hidden="true"
+    >
       <path
         d={compact ? "M527 225C650 218 706 148 757 98" : "M527 225c127-5 243-11 370-43"}
         fill="none"

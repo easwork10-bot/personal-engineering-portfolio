@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InfrastructureLabShowcase } from "@/components/lab/InfrastructureLabShowcase";
 import { LabShowcase } from "@/components/lab/LabShowcase";
+import { AI_LAB, INFRA_LAB } from "@/content/portfolio";
 
 const TITLE = "Lab — AI tooling & infrastructure / Eas Alghiad";
-const DESC =
-  "Self-hosted AI development lab and personal infrastructure lab: agents, model routing, MCP, Docker and identity.";
+const DESC = `${AI_LAB.name} and ${INFRA_LAB.name}: agents, model routing, MCP, Docker and identity.`;
 
 export const Route = createFileRoute("/lab")({
   head: () => ({
