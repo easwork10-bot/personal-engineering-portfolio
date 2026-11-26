@@ -2,12 +2,13 @@ import { SettingsJourney } from "./SettingsRequestJourney";
 import { BookingJourney } from "./BookingsRequestJourney";
 import { AccountRequestJourney } from "./AccountRequestJourney";
 import { ActionRequestJourney } from "./ActionRequestJourney";
-import { useReducer, useState, useSyncExternalStore, useEffect, useRef } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import { ProductPrototype } from "./ProductPrototype";
 import { tourReducer, initialTour } from "./productTourState";
 import { usePlaybackClock } from "./usePlayback";
+import { ProjectDemoLanding } from "./ProjectDemoLanding";
 
-export function ProductTour() {
+export function ProductTour({ onStartedChange }: { onStartedChange?: (started: boolean) => void }) {
   const [state, dispatch] = useReducer(tourReducer, initialTour);
   const [resetVersion, setResetVersion] = useState(0);
   const [started, setStarted] = useState(false);
@@ -23,11 +24,6 @@ export function ProductTour() {
       }
     }
   }, [state.status, state.view, state.complete]);
-  const ready = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
   usePlaybackClock(state.status === "running", (delta) => dispatch({ type: "tick", delta }));
 
   const progress = state.complete
@@ -46,17 +42,18 @@ export function ProductTour() {
   return (
     <div ref={root} className="pt-tour">
       {!started ? (
-        <section className="pt-entry">
-          <p className="pt-eyebrow">USE THE PRODUCT. SEE THE SYSTEM.</p>
-          <h2>From account to a new driving-test time.</h2>
-          <p>
-            Start with a fictional profile and follow account creation, monitoring and new
-            availability through the system.
-          </p>
-          <button className="sd-primary" disabled={!ready} onClick={() => setStarted(true)}>
-            Start product tour →
-          </button>
-        </section>
+        <ProjectDemoLanding
+          eyebrow="WORK.01 / SNABBPROV"
+          title="Snabbprov"
+          type="INTERACTIVE SYSTEM DEMO"
+          description="Use a simplified Snabbprov product and follow each action through the system behind it."
+          note="ILLUSTRATIVE PRODUCT SIMULATION"
+          actionLabel="START PRODUCT TOUR →"
+          onStart={() => {
+            setStarted(true);
+            onStartedChange?.(true);
+          }}
+        />
       ) : (
         <div className="pt-workspace">
           <header className="pt-toolbar">

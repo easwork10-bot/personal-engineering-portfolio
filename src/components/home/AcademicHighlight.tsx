@@ -1,47 +1,57 @@
 import { Link } from "@tanstack/react-router";
-import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/typography";
-import { ThesisFrame } from "@/components/previews/ThesisFrame";
 import { THESIS, SECTIONS } from "@/content/portfolio";
-import { AmbientGeometry } from "@/components/geometry/AmbientGeometry";
+import { AcademicFeatureBackdrop } from "./AcademicFeatureBackdrop";
+import { AcademicVisualization } from "./AcademicVisualization";
+import "./academic-feature.css";
 
 export function AcademicHighlight() {
   return (
-    <section id="academic" className="relative scroll-mt-14 bg-surface">
-      <AmbientGeometry variant="academic" />
-      <div className="relative container-edit grid gap-12 py-24 md:grid-cols-12 md:py-32">
-        <Reveal className="md:col-span-6">
-          <SectionLabel index={SECTIONS.academic.sectionId} tone="academic">
+    <section id="academic" className="academic-feature" aria-labelledby="academic-feature-title">
+      <AcademicFeatureBackdrop />
+      <div className="academic-feature__layout">
+        <div className="academic-feature__copy">
+          <SectionLabel
+            index={SECTIONS.academic.sectionId}
+            tone="academic"
+            className="academic-feature__eyebrow"
+          >
             Academic / Featured research
           </SectionLabel>
-          <h2 className="display-md mt-6">
-            Making coordinate <span className="text-academic">uncertainty visible.</span>
+          <h2 id="academic-feature-title">
+            <span>Making coordinate</span>{" "}
+            <span className="academic-feature__heading-accent">
+              uncertainty visible<span className="academic-feature__period">.</span>
+            </span>
           </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            {THESIS.summary}
-          </p>
-          <dl className="mt-10 grid grid-cols-2 border-t md:grid-cols-4">
+          <p className="academic-feature__description">{THESIS.summary}</p>
+          <dl className="academic-feature__facts">
             {THESIS.meta.map(([k, v]) => (
-              <div key={k} className="border-b py-4 pr-3">
-                <dt className="label-mono text-muted-foreground">{k}</dt>
-                <dd className="mt-1 font-display text-xl tracking-tight">{v}</dd>
+              <div key={k}>
+                <dt className="label-mono">{k}</dt>
+                <dd>{v}</dd>
               </div>
             ))}
           </dl>
-          <Link
-            to="/academic"
-            className="label-mono group mt-10 inline-flex items-center gap-3 border-b-2 border-academic pb-1 text-[12px]"
-          >
-            Academic archive{" "}
-            <span className="transition-transform group-hover:translate-x-1">→</span>
+          <Link to="/academic" className="label-mono academic-feature__cta">
+            Academic archive
+            <svg viewBox="0 0 28 18" aria-hidden="true" focusable="false">
+              <path d="M1 9h23m-6-5 6 5-6 5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            </svg>
           </Link>
-        </Reveal>
-        <Reveal delay={0.1} className="md:col-span-5 md:col-start-8 md:pt-10">
-          <div className="label-mono mb-3 text-academic">
+        </div>
+        <figure className="academic-feature__figure">
+          <div className="label-mono academic-feature__figure-label">
             {THESIS.itemId} / {THESIS.title}
           </div>
-          <ThesisFrame />
-        </Reveal>
+          <AcademicVisualization />
+          <figcaption className="label-mono academic-feature__caption">
+            <span className="academic-feature__method-key" aria-hidden="true">
+              2D view · 2D symbolic · 3D vector
+            </span>
+            Schematic illustration — not thesis results
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

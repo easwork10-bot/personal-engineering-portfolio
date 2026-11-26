@@ -11,3 +11,7 @@ export type TileData = {
   depth?: number;
   shadow?: number;
 };
+
+export function isometricTileDimensions(size: number, depth: number) {
+  return { width: size, topHeight: size * 0.53, sideHeight: size * depth };
+}

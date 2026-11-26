@@ -1,4 +1,4 @@
-import type { TileData } from "./tile-data";
+import { isometricTileDimensions, type TileData } from "./tile-data";
 
 function getTopStroke(tone: number): string {
   if (tone <= 2) return "rgba(255,255,255,0.30)";
@@ -32,9 +32,11 @@ export function IsometricTile({
   size?: number;
   depth?: number;
 }) {
-  const tileWidth = size;
-  const tileTopHeight = size * 0.53;
-  const tileDepth = size * (tile.depth ?? depth);
+  const {
+    width: tileWidth,
+    topHeight: tileTopHeight,
+    sideHeight: tileDepth,
+  } = isometricTileDimensions(size, tile.depth ?? depth);
 
   const x = tile.x ?? tile.col * (size * 0.91) + (tile.row % 2 ? size * 0.44 : 0) + (tile.dx ?? 0);
   const y = tile.y ?? tile.row * (size * 0.56) + (tile.dy ?? 0);

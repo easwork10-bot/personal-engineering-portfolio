@@ -1,0 +1,121 @@
+.snabbprov-crew-stage {
+  position: relative;
+}
+
+.snabbprov-worker-target {
+  position: absolute;
+  z-index: 2;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 0.125rem;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.snabbprov-worker-target:focus-visible {
+  outline: 2px solid var(--snabbprov-signal);
+  outline-offset: 2px;
+}
+
+.snabbprov-crew-hint {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  padding: 0.12rem 0.28rem;
+  transform: translate(-100%, -50%);
+  border-inline-end: 1px solid var(--snabbprov-signal);
+  background: #fbf7f1;
+  color: #3c3435;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.snabbprov-crew-hint > :last-child {
+  display: none;
+}
+
+.snabbprov-crew-stage[data-mouse-nearby="true"] .snabbprov-crew-hint,
+.snabbprov-crew-stage:has(.snabbprov-worker-target:focus-visible) .snabbprov-crew-hint {
+  display: block;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .snabbprov-crew-hint,
+  .snabbprov-crew-hint > :last-child {
+    display: block;
+  }
+
+  .snabbprov-crew-hint > :first-child {
+    display: none;
+  }
+}
+
+.snabbprov-speech {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  padding: 0.32rem 0.375rem 0.32rem 0.5rem;
+  transform: translate(-50%, calc(-100% - 0.42rem));
+  border: 1px solid #3c3435;
+  border-inline-start: 2px solid var(--snabbprov-signal);
+  background: #fbf7f1;
+  box-shadow: 2px 2px 0 #3c34351f;
+  color: #3c3435;
+  font-family: var(--font-mono);
+  font-size: clamp(0.65625rem, 0.85vw, 0.875rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.snabbprov-speech::before {
+  position: absolute;
+  inset-inline: calc(50% - 0.85rem);
+  bottom: -1rem;
+  height: 1.05rem;
+  content: "";
+}
+
+.snabbprov-speech::after {
+  position: absolute;
+  bottom: -0.26rem;
+  left: calc(50% - 0.22rem);
+  width: 0.46rem;
+  height: 0.46rem;
+  transform: rotate(45deg);
+  border-right: 1px solid #3c3435;
+  border-bottom: 1px solid #3c3435;
+  background: #fbf7f1;
+  content: "";
+}
+
+.snabbprov-speech > span {
+  display: block;
+  animation: snabbprov-dialogue calc(var(--snabbprov-typing-steps) * 40ms)
+    steps(var(--snabbprov-typing-steps)) both;
+}
+
+@keyframes snabbprov-dialogue {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snabbprov-speech > span {
+    animation: none;
+  }
+}

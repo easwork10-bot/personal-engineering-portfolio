@@ -1,0 +1,64 @@
+.lab-drafting-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 74% 39%, #151e25 0%, transparent 48%),
+    radial-gradient(ellipse at 12% 48%, #121a21 0%, transparent 59%), #10181f;
+  pointer-events: none;
+}
+
+.lab-drafting-backdrop::before,
+.lab-drafting-backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.lab-drafting-backdrop::before {
+  background-image:
+    linear-gradient(to right, rgb(232 208 181 / 9%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(232 208 181 / 9%) 1px, transparent 1px);
+  background-position: 24px 40px;
+  background-size: clamp(31px, 2.55vw, 46px) clamp(31px, 2.55vw, 46px);
+  mask-image:
+    radial-gradient(ellipse 46% 43% at 75% 38%, black 10%, transparent 94%),
+    radial-gradient(ellipse 11% 44% at 1% 21%, rgb(0 0 0 / 75%), transparent 96%);
+}
+
+.lab-drafting-backdrop::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' seed='29' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23grain)' d='M0 0h144v144H0z'/%3E%3C/svg%3E");
+  opacity: 0.23;
+  mix-blend-mode: soft-light;
+}
+
+.lab-drafting-backdrop__crosshair {
+  position: absolute;
+  width: clamp(3.5rem, 6vw, 6.25rem);
+  height: auto;
+  transform: translate(-50%, -50%);
+  color: #eed8b7;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.75;
+}
+
+.lab-mountains {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(4.25rem, 7.18vw, 9rem);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 47.99rem) {
+  .lab-drafting-backdrop::before {
+    mask-image: radial-gradient(ellipse 88% 43% at 70% 42%, black 12%, transparent 89%);
+  }
+
+  .lab-drafting-backdrop__crosshair:nth-child(2),
+  .lab-drafting-backdrop__crosshair:nth-child(4) {
+    display: none;
+  }
+}

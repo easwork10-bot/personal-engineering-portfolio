@@ -21,9 +21,9 @@
 .sd-exhibit-header h1 {
   margin: 24px 0 18px;
   font-size: clamp(40px, 6vw, 84px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  font-weight: var(--editorial-heading-weight);
   max-width: 14ch;
 }
 .sd-exhibit-header h1 span {
@@ -37,8 +37,8 @@
 .sd-exhibit-header .sd-intro {
   max-width: 52ch;
   font-size: clamp(16px, 1.4vw, 19px);
-  line-height: 1.55;
-  color: var(--foreground);
+  line-height: var(--editorial-copy-leading);
+  color: var(--muted-foreground);
 }
 /* ---------- Tour entry ---------- */
 .snabbprov-demo-page .pt-entry {
@@ -79,7 +79,7 @@
 .snabbprov-demo-page .pt-toolbar button,
 .snabbprov-demo-page .pt-toolbar select {
   border-color: transparent;
-  font: 10px var(--font-mono);
+  font: var(--editorial-label-weight) 0.69rem / 1.35 var(--font-mono);
   text-transform: uppercase;
 }
 .snabbprov-demo-page .pt-toolbar button:hover,
@@ -146,6 +146,7 @@
 }
 .snabbprov-demo-page .pt-prototype nav [aria-current] {
   color: var(--foreground);
+  font-weight: var(--editorial-heading-weight);
   box-shadow: inset 0 -2px 0 var(--primary);
 }
 .snabbprov-demo-page .pt-view {
@@ -153,7 +154,7 @@
 }
 .snabbprov-demo-page .pt-view h2 {
   font-size: 28px;
-  font-weight: 500;
+  font-weight: var(--editorial-heading-weight);
 }
 .snabbprov-demo-page .pt-view > button {
   font-size: 12px;
@@ -170,7 +171,7 @@
 .snabbprov-demo-page .pt-form-note {
   margin: 0;
   color: var(--muted-foreground);
-  line-height: 1.5;
+  line-height: var(--editorial-copy-leading);
 }
 .snabbprov-demo-page .pt-form-grid {
   display: grid;

@@ -39,7 +39,7 @@
   margin: 28px 0 14px;
   flex-wrap: wrap;
 }
-.sd-demo button,
+.sd-demo button:not(:where(.project-demo-landing__cta)),
 .sd-demo select,
 .sd-demo input {
   border: 1px solid var(--border);

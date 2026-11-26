@@ -5,7 +5,7 @@ import { ABOUT_AREAS, PERSON, SECTIONS } from "@/content/portfolio";
 
 export function About() {
   return (
-    <section id="about" className="relative scroll-mt-14 bg-pale">
+    <section id="about" className="relative bg-pale">
       <AmbientGeometry variant="about" />
       <div className="relative container-edit grid gap-12 py-24 md:grid-cols-12 md:py-32">
         <Reveal className="md:col-span-7">

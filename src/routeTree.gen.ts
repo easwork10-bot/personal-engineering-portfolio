@@ -17,6 +17,7 @@ import { Route as LabRouteImport } from './routes/lab'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as WorkFlyttradarDemoRouteImport } from './routes/work_.flyttradar.demo'
 import { Route as WorkSnabbprovDemoRouteImport } from './routes/work_.snabbprov.demo'
+import { Route as WorkSnabbprovDemoQrRouteImport } from './routes/work_.snabbprov.demo_.qr'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const WorkSnabbprovDemoRoute = WorkSnabbprovDemoRouteImport.update({
   path: '/work/snabbprov/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkSnabbprovDemoQrRoute = WorkSnabbprovDemoQrRouteImport.update({
+  id: '/work_/snabbprov/demo_/qr',
+  path: '/work/snabbprov/demo/qr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/work': typeof WorkRoute
   '/work/flyttradar/demo': typeof WorkFlyttradarDemoRoute
   '/work/snabbprov/demo': typeof WorkSnabbprovDemoRoute
+  '/work/snabbprov/demo/qr': typeof WorkSnabbprovDemoQrRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/work': typeof WorkRoute
   '/work/flyttradar/demo': typeof WorkFlyttradarDemoRoute
   '/work/snabbprov/demo': typeof WorkSnabbprovDemoRoute
+  '/work/snabbprov/demo/qr': typeof WorkSnabbprovDemoQrRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/work': typeof WorkRoute
   '/work_/flyttradar/demo': typeof WorkFlyttradarDemoRoute
   '/work_/snabbprov/demo': typeof WorkSnabbprovDemoRoute
+  '/work_/snabbprov/demo_/qr': typeof WorkSnabbprovDemoQrRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/work'
     | '/work/flyttradar/demo'
     | '/work/snabbprov/demo'
+    | '/work/snabbprov/demo/qr'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/work'
     | '/work/flyttradar/demo'
     | '/work/snabbprov/demo'
+    | '/work/snabbprov/demo/qr'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/work'
     | '/work_/flyttradar/demo'
     | '/work_/snabbprov/demo'
+    | '/work_/snabbprov/demo_/qr'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   WorkRoute: typeof WorkRoute
   WorkFlyttradarDemoRoute: typeof WorkFlyttradarDemoRoute
   WorkSnabbprovDemoRoute: typeof WorkSnabbprovDemoRoute
+  WorkSnabbprovDemoQrRoute: typeof WorkSnabbprovDemoQrRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSnabbprovDemoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work_/snabbprov/demo_/qr': {
+      id: '/work_/snabbprov/demo_/qr'
+      path: '/work/snabbprov/demo/qr'
+      fullPath: '/work/snabbprov/demo/qr'
+      preLoaderRoute: typeof WorkSnabbprovDemoQrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkRoute: WorkRoute,
   WorkFlyttradarDemoRoute: WorkFlyttradarDemoRoute,
   WorkSnabbprovDemoRoute: WorkSnabbprovDemoRoute,
+  WorkSnabbprovDemoQrRoute: WorkSnabbprovDemoQrRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

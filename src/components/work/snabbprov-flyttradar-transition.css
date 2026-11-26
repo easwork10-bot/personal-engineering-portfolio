@@ -1,0 +1,33 @@
+.sp-flytt-handoff {
+  --handoff-red: #b90d18;
+  --handoff-seam: clamp(1.35rem, 2.15vw, 2.3rem);
+  position: relative;
+  z-index: 1;
+  height: clamp(3.2rem, 5.1vw, 5.35rem);
+  background: #fbf5f2;
+  pointer-events: none;
+}
+
+.sp-flytt-handoff::before {
+  position: absolute;
+  inset: var(--handoff-seam) 0 auto;
+  height: 2px;
+  background: var(--handoff-red);
+  content: "";
+}
+
+.sp-flytt-handoff__map {
+  position: absolute;
+  inset-block-start: calc(var(--handoff-seam) + 1px);
+  inset-inline-start: 51.4%;
+  display: block;
+  width: min(calc(100% - 1rem), clamp(17rem, 40.6vw, 42rem));
+  height: auto;
+  transform: translate(-50%, -42.857%);
+}
+
+@media (max-width: 48rem) {
+  .sp-flytt-handoff__map {
+    inset-inline-start: 50%;
+  }
+}

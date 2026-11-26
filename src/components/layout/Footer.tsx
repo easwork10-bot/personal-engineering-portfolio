@@ -1,36 +1,76 @@
 import { Link } from "@tanstack/react-router";
-import { NAV } from "@/components/navigation/Header";
-import { PERSON } from "@/content/portfolio";
+import { ArrowRight, GraduationCap } from "lucide-react";
+import { NAV } from "@/components/navigation/portfolio-navigation";
+import { EDUCATION, PERSON } from "@/content/portfolio";
+import { FooterEdgeGeometry } from "./FooterEdgeGeometry";
+import "./footer.css";
+
+const focusAreas = ["Software", "AI", "GIS", "Data", "Infrastructure"] as const;
 
 export function Footer() {
   return (
-    <footer className="bg-surface">
-      <div className="container-edit pt-24 pb-10 md:pt-32">
-        <div className="label-mono text-muted-foreground">
-          <span className="text-primary">—</span> / Index
+    <footer className="portfolio-footer">
+      <FooterEdgeGeometry />
+      <div className="container-edit portfolio-footer__inner">
+        <div className="label-mono portfolio-footer__rail" aria-hidden="true">
+          <span>{PERSON.short} / Personal Portfolio</span>
+          <span className="portfolio-footer__track" />
+          <span>End</span>
         </div>
-        <h2 className="display-xl mt-8">
-          {PERSON.name.split(" ")[0]}
-          <br />
-          <span className="text-muted-foreground">{PERSON.name.split(" ")[1]}</span>
-          <span className="text-primary">.</span>
-        </h2>
-        <nav className="mt-16 grid grid-cols-2 border-t md:grid-cols-5">
-          {NAV.map((l) => (
-            <Link
-              key={l.label}
-              to={l.to}
-              className="group flex items-center justify-between border-b py-6 pr-6 md:border-b-0 md:border-r md:pl-6 md:first:pl-0 md:last:border-r-0"
-            >
-              <span className="label-mono text-[13px] transition-colors group-hover:text-primary">
-                <span className="text-muted-foreground">{l.sectionId} </span>
-                {l.label}
-              </span>
-              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+
+        <div className="portfolio-footer__columns">
+          <div className="portfolio-footer__identity">
+            <Link to="/" className="portfolio-footer__mark" aria-label={`${PERSON.name} — Home`}>
+              {PERSON.short}
+              <span>/</span>
             </Link>
-          ))}
-        </nav>
-        <div className="label-mono mt-16 flex flex-col justify-between gap-2 text-muted-foreground md:flex-row">
+            <p className="label-mono portfolio-footer__role">Software Engineer</p>
+            <p className="portfolio-footer__description">
+              Building full-stack products, AI agent tooling, geospatial systems and self-hosted
+              infrastructure.
+            </p>
+          </div>
+
+          <nav aria-label="Footer navigation" className="portfolio-footer__navigation">
+            <h2 className="label-mono portfolio-footer__heading">Navigation</h2>
+            <ul role="list">
+              {NAV.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    activeOptions={{ exact: true, includeSearch: false }}
+                    className="label-mono portfolio-footer__link"
+                  >
+                    <span aria-hidden="true">{link.sectionId} /</span>
+                    {link.label}
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="portfolio-footer__contact">
+            <h2 className="label-mono portfolio-footer__heading">Contact</h2>
+            <p className="portfolio-footer__affiliation">
+              <GraduationCap size={21} aria-hidden="true" />
+              <span>{EDUCATION.university}</span>
+            </p>
+          </div>
+
+          <div className="portfolio-footer__focus">
+            <h2 className="label-mono portfolio-footer__heading">Focus</h2>
+            <ul role="list" className="portfolio-footer__tags">
+              {focusAreas.map((area) => (
+                <li className="label-mono" key={area}>
+                  {area}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="label-mono portfolio-footer__baseline">
           <span>© 2026 {PERSON.name}</span>
           <span>{PERSON.education}</span>
         </div>

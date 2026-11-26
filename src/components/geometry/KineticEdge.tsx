@@ -3,61 +3,9 @@ import { AboutCluster } from "./AboutCluster";
 import { academicLeftTiles, academicRightTiles } from "./academic-tiles";
 import { workLeftTiles, workRightTiles } from "./work-tiles";
 import { IsometricTile } from "./IsometricTile";
-import { heroLeftTiles, heroRightTiles } from "./hero-tiles";
+import { HeroArchitecture } from "./HeroArchitecture";
 import { InteractiveTile, useTilePointer } from "./tile-interaction";
 import { cn } from "@/lib/utils";
-
-function HeroLeftCluster() {
-  const tiles = heroLeftTiles;
-  const pointer = useTilePointer();
-
-  const orderedTiles = [...tiles].sort(
-    (a, b) => (a.y ?? 0) - (b.y ?? 0) || (a.x ?? 0) - (b.x ?? 0),
-  );
-
-  return (
-    <svg
-      ref={pointer.ref}
-      viewBox="0 0 260 650"
-      width="260"
-      height="650"
-      className="overflow-visible"
-      aria-hidden="true"
-    >
-      {orderedTiles.map((tile, i) => (
-        <InteractiveTile key={i} tile={tile} pointer={pointer}>
-          <IsometricTile tile={tile} size={46} depth={0.28} />
-        </InteractiveTile>
-      ))}
-    </svg>
-  );
-}
-
-function HeroRightCluster() {
-  const tiles = heroRightTiles;
-  const pointer = useTilePointer();
-
-  const orderedTiles = [...tiles].sort(
-    (a, b) => (a.y ?? 0) - (b.y ?? 0) || (a.x ?? 0) - (b.x ?? 0),
-  );
-
-  return (
-    <svg
-      ref={pointer.ref}
-      viewBox="0 0 290 700"
-      width="290"
-      height="700"
-      className="overflow-visible"
-      aria-hidden="true"
-    >
-      {orderedTiles.map((tile, i) => (
-        <InteractiveTile key={i} tile={tile} pointer={pointer}>
-          <IsometricTile tile={tile} size={46} depth={0.28} />
-        </InteractiveTile>
-      ))}
-    </svg>
-  );
-}
 
 function WorkLeftCluster() {
   const pointer = useTilePointer();
@@ -162,10 +110,10 @@ export function KineticEdge({
     return (
       <>
         <div className={cn("kinetic-edge-left kinetic-edge-hero", className)}>
-          <HeroLeftCluster />
+          <HeroArchitecture side="left" />
         </div>
         <div className={cn("kinetic-edge-right kinetic-edge-hero", className)}>
-          <HeroRightCluster />
+          <HeroArchitecture side="right" />
         </div>
       </>
     );

@@ -1,0 +1,125 @@
+.lab-routing-path {
+  --lab-path-paper: #f4e5d0;
+  --lab-path-red: #ef2935;
+  --lab-path-shadow: #0a0f14;
+  min-inline-size: 0;
+}
+
+.lab-routing-path__layout {
+  position: relative;
+}
+
+.lab-routing-path__trace {
+  display: block;
+  overflow: visible;
+}
+
+.lab-routing-path__trace--wide {
+  display: none;
+}
+
+.lab-routing-path__trace--compact {
+  inline-size: 3.5rem;
+  block-size: auto;
+}
+
+.lab-routing-path__shadow,
+.lab-routing-path__runner,
+.lab-routing-path__wire {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lab-routing-path__shadow {
+  stroke: var(--lab-path-shadow);
+  stroke-width: 9;
+}
+
+.lab-routing-path__runner {
+  transform: translate(0, 6px);
+  stroke: var(--lab-path-paper);
+  stroke-width: 0.85;
+  opacity: 0.31;
+}
+
+.lab-routing-path__wire {
+  stroke: var(--lab-path-paper);
+  stroke-width: 4;
+}
+
+.lab-routing-path__red {
+  stroke: var(--lab-path-red);
+}
+
+.lab-routing-path__arrow,
+.lab-routing-path__core {
+  fill: var(--lab-path-red);
+}
+
+.lab-routing-path__socket {
+  fill: var(--lab-path-shadow);
+}
+
+.lab-routing-path__ring {
+  fill: var(--lab-path-paper);
+  stroke: #c8ae8f;
+  stroke-width: 0.65;
+}
+
+.lab-routing-path__core {
+  stroke: #a92526;
+  stroke-width: 0.65;
+}
+
+.lab-routing-path__stages {
+  position: absolute;
+  inset: 0;
+  color: var(--lab-path-paper);
+  font: 500 clamp(0.875rem, 1.9vw, 0.96rem) / 1.24 var(--font-mono);
+  text-transform: uppercase;
+}
+
+.lab-routing-path__stage {
+  position: absolute;
+  inset-block-start: var(--stage-compact-y);
+  inset-inline: 3.75rem 0;
+  transform: translateY(-50%);
+}
+
+.lab-routing-path__trace--compact .lab-routing-path__runner {
+  transform: translate(5px, 0);
+}
+
+@media (min-width: 56rem) {
+  .lab-routing-path {
+    padding-block-end: clamp(0px, (96rem - 100vw) / 24, 0.625rem);
+  }
+
+  .lab-routing-path__trace--wide {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .lab-routing-path__trace--compact {
+    display: none;
+  }
+
+  .lab-routing-path__stages {
+    font-size: clamp(0.72rem, 0.97vw, 1rem);
+  }
+
+  .lab-routing-path__stage {
+    inset-block-start: var(--stage-y);
+    inset-inline: var(--stage-x) auto;
+    transform: none;
+  }
+
+  .lab-routing-path__stage span {
+    display: block;
+  }
+
+  .lab-routing-path__stage:last-child {
+    inset-inline: auto 1.25%;
+  }
+}

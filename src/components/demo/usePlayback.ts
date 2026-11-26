@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { scenarios, type ScenarioId, type DemoStep } from "./scenario";
 export interface Playback {
   scenario: ScenarioId;
@@ -75,15 +75,6 @@ export function advanceSteps(
     step = steps[index];
   }
   return { ...state, index, elapsed };
-}
-
-export function usePlayback(initialScenario: ScenarioId = "create-watcher") {
-  const [state, dispatch] = useReducer(playbackReducer, {
-    ...initialPlayback,
-    scenario: initialScenario,
-  });
-  usePlaybackClock(state.status === "running", (delta) => dispatch({ type: "tick", delta }));
-  return { state, dispatch };
 }
 
 export function usePlaybackClock(running: boolean, tick: (delta: number) => void) {

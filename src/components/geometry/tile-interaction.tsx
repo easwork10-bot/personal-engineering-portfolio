@@ -61,21 +61,39 @@ export function InteractiveTile({
 }) {
   const cx = (tile.x ?? 0) + 23 * (tile.scale ?? 1);
   const cy = (tile.y ?? 0) + 12 * (tile.scale ?? 1);
+  return (
+    <InteractiveSvgGroup centerX={cx} centerY={cy} pointer={pointer}>
+      {children}
+    </InteractiveSvgGroup>
+  );
+}
+
+export function InteractiveSvgGroup({
+  centerX,
+  centerY,
+  pointer,
+  children,
+}: {
+  centerX: number;
+  centerY: number;
+  pointer: ReturnType<typeof useTilePointer>;
+  children: ReactNode;
+}) {
   const weight = useTransform(() => {
-    const distance = Math.hypot(cx - pointer.x.get(), cy - pointer.y.get());
+    const distance = Math.hypot(centerX - pointer.x.get(), centerY - pointer.y.get());
     return Math.max(0, 1 - distance / 125) ** 2;
   });
   const targetX = useTransform(
     () =>
-      ((cx - pointer.x.get()) /
-        Math.max(1, Math.hypot(cx - pointer.x.get(), cy - pointer.y.get()))) *
+      ((centerX - pointer.x.get()) /
+        Math.max(1, Math.hypot(centerX - pointer.x.get(), centerY - pointer.y.get()))) *
       6 *
       weight.get(),
   );
   const targetY = useTransform(
     () =>
-      (((cy - pointer.y.get()) /
-        Math.max(1, Math.hypot(cx - pointer.x.get(), cy - pointer.y.get()))) *
+      (((centerY - pointer.y.get()) /
+        Math.max(1, Math.hypot(centerX - pointer.x.get(), centerY - pointer.y.get()))) *
         3 -
         5) *
       weight.get(),

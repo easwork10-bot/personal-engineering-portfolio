@@ -1,5 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Subtle fade/slide-in when entering the viewport. Respects reduced motion. */
 export function Reveal({
@@ -12,10 +14,18 @@ export function Reveal({
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  const [hydrated, setHydrated] = useState(false);
+
+  useIsomorphicLayoutEffect(() => {
+    setHydrated(true);
+  }, []);
+
+  const reveal = hydrated && reduce !== true;
+
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 16 }}
+      initial={reveal ? { opacity: 0, y: 16 } : false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay, ease: [0.2, 0.7, 0.2, 1] }}

@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/navigation/Header";
-import { Footer } from "@/components/layout/Footer";
 import { FlyttRadarSignalDemo } from "@/components/flyttradar/FlyttRadarSignalDemo";
 
 export const Route = createFileRoute("/work_/flyttradar/demo")({
@@ -19,12 +17,8 @@ export const Route = createFileRoute("/work_/flyttradar/demo")({
 
 function FlyttRadarDemoPage() {
   return (
-    <div className="work-page">
-      <Header />
-      <main>
-        <FlyttRadarSignalDemo />
-      </main>
-      <Footer />
-    </div>
+    <main className="work-page">
+      <FlyttRadarSignalDemo />
+    </main>
   );
 }

@@ -1,0 +1,270 @@
+.lab-page {
+  --lab-ink: #10181f;
+  --lab-paper: #f5e7d6;
+  --lab-signal: #f02632;
+  position: relative;
+}
+
+/* The shared sticky header sits above this page at its initial scroll position. */
+.lab-page::before {
+  position: absolute;
+  inset: calc(-1 * var(--site-header-height)) 0 auto;
+  height: var(--site-header-height);
+  background: var(--lab-ink);
+  pointer-events: none;
+  content: "";
+}
+
+.lab-showcase {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--lab-ink);
+  color: var(--lab-paper);
+}
+
+.lab-showcase__frame {
+  position: relative;
+  z-index: 1;
+  width: min(96rem, calc(100% - 2 * clamp(1.1rem, 5.65vw, 7.5rem)));
+  margin-inline: auto;
+  padding-block-start: clamp(1.8rem, 2.17vw, 2.55rem);
+}
+
+.lab-showcase__hero {
+  display: grid;
+  gap: clamp(1.4rem, 3vw, 2.55rem);
+  align-items: start;
+}
+
+.lab-showcase__copy,
+.lab-showcase__diagram {
+  min-width: 0;
+}
+
+.lab-showcase__copy {
+  max-width: 43rem;
+}
+
+.lab-showcase__eyebrow {
+  gap: clamp(0.55rem, 0.78vw, 0.88rem);
+  font-size: clamp(0.68rem, 0.84vw, 0.88rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.lab-showcase__eyebrow > :first-child {
+  color: #ff555b;
+}
+
+.lab-showcase__eyebrow > :nth-child(2) {
+  flex: 0 0 clamp(1.45rem, 2.2vw, 2.3rem);
+  opacity: 0.72;
+}
+
+.lab-showcase__heading {
+  position: relative;
+  margin-block-start: clamp(1.5rem, 1.92vw, 2.15rem);
+  font-size: clamp(2.15rem, 6.3vw, 4.1rem);
+  font-weight: 700;
+  letter-spacing: -0.047em;
+  line-height: 0.98;
+}
+
+.lab-showcase__heading::before {
+  position: absolute;
+  inset-block-start: -0.22em;
+  inset-inline-start: clamp(-1.48rem, -1.4vw, -0.82rem);
+  width: clamp(1.25rem, 2.25vw, 2.4rem);
+  height: clamp(1.25rem, 2.25vw, 2.4rem);
+  border-block-start: 2px solid var(--lab-signal);
+  border-inline-start: 2px solid var(--lab-signal);
+  content: "";
+}
+
+.lab-showcase__heading-start {
+  display: block;
+}
+
+.lab-showcase__accent {
+  position: relative;
+  display: inline-block;
+  color: #f52d37;
+}
+
+.lab-showcase__accent > svg {
+  position: absolute;
+  inset: auto auto -0.29em 0.16em;
+  width: 107%;
+  height: auto;
+  pointer-events: none;
+}
+
+.lab-showcase__description {
+  max-width: 37rem;
+  margin-block-start: clamp(1.45rem, 1.84vw, 2rem);
+  color: #f0e7dd;
+  font-size: clamp(1rem, 1.16vw, 1.26rem);
+  line-height: 1.44;
+}
+
+.lab-showcase__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.5rem, 0.78vw, 0.84rem) clamp(0.4rem, 0.63vw, 0.68rem);
+  max-width: 38rem;
+  margin-block-start: clamp(1.15rem, 1.38vw, 1.45rem);
+}
+
+.lab-showcase__stack .label-mono {
+  display: block;
+  border-color: rgb(245 231 214 / 74%);
+  border-radius: 0.32rem;
+  padding: 0.36rem clamp(0.48rem, 0.62vw, 0.72rem);
+  background: rgb(7 13 19 / 18%);
+  color: var(--lab-paper);
+  font-size: clamp(0.68rem, 0.83vw, 0.88rem);
+  font-weight: 500;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.lab-showcase__overview {
+  display: grid;
+  grid-template-columns: 0.88fr 1.33fr 1.1fr;
+  max-width: 41rem;
+  margin-block-start: clamp(1.9rem, 2.8vw, 3rem);
+}
+
+.lab-showcase__overview > div {
+  --overview-inset: clamp(1rem, 2.2vw, 2.35rem);
+  position: relative;
+  min-width: 0;
+  padding: 0.27rem 0.4rem 0.52rem var(--overview-inset);
+}
+
+.lab-showcase__overview > div + div {
+  border-inline-start: 1px solid rgb(245 231 214 / 64%);
+}
+
+.lab-showcase__overview > div::before {
+  position: absolute;
+  inset-block-start: 0.38rem;
+  inset-inline-start: max(0.4rem, calc(var(--overview-inset) / 3));
+  width: clamp(0.25rem, 0.46vw, 0.48rem);
+  height: clamp(1.03rem, 1.63vw, 1.78rem);
+  transform: skewX(-32deg);
+  background: var(--lab-signal);
+  content: "";
+}
+
+.lab-showcase__overview > div:nth-child(2)::before {
+  box-shadow: 0.71rem 0 var(--lab-signal);
+}
+
+.lab-showcase__overview dt {
+  font-size: clamp(1.03rem, 1.6vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.038em;
+  line-height: 1.14;
+}
+
+.lab-showcase__overview > div:nth-child(2) dt {
+  color: #ff4048;
+}
+
+.lab-showcase__overview dd {
+  margin-block-start: 0.46rem;
+  color: #f0e7dd;
+  font-size: clamp(0.78rem, 0.98vw, 1.07rem);
+  line-height: 1.28;
+}
+
+.lab-showcase__overview dd > span {
+  display: block;
+}
+
+.lab-showcase__notes {
+  margin-block-start: 0.85rem;
+  color: rgb(245 231 214 / 78%);
+  font-size: clamp(0.6rem, 0.68vw, 0.74rem);
+}
+
+.lab-showcase__diagram {
+  width: min(100%, 54rem);
+  justify-self: center;
+}
+
+.lab-showcase__pathway {
+  margin-block: clamp(1.25rem, 1.37vw, 1.55rem) clamp(0.24rem, 0.29vw, 0.5rem);
+}
+
+@media (max-width: 36rem) {
+  .lab-showcase__overview > div {
+    --overview-inset: 1.13rem;
+  }
+
+  .lab-showcase__overview > div:nth-child(2) {
+    --overview-inset: 1.45rem;
+  }
+
+  .lab-showcase__overview > div:nth-child(2)::before {
+    box-shadow: 0.31rem 0 var(--lab-signal);
+  }
+}
+
+@media (min-width: 69rem) {
+  .lab-showcase__hero {
+    grid-template-columns: minmax(0, 0.415fr) minmax(0, 0.585fr);
+    column-gap: clamp(1.5rem, 2.25vw, 2.45rem);
+  }
+
+  .lab-showcase__copy {
+    padding-inline-start: clamp(1rem, 1.92vw, 2rem);
+  }
+
+  .lab-showcase__heading {
+    font-size: clamp(2.55rem, 3.78vw, 4.4rem);
+    letter-spacing: 0.005em;
+  }
+
+  .lab-showcase__description,
+  .lab-showcase__stack {
+    width: calc(100% + clamp(1rem, 2.65vw, 2.75rem));
+    max-width: 38.15rem;
+  }
+
+  .lab-showcase__stack .label-mono {
+    font-size: clamp(0.69rem, 0.78vw, 0.85rem);
+  }
+
+  .lab-showcase__overview {
+    position: relative;
+    z-index: 1;
+    width: calc(100% + clamp(1.2rem, 3.5vw, 3.7rem));
+    grid-template-columns: 0.86fr 1.4fr 1.12fr;
+  }
+
+  .lab-showcase__overview > div {
+    --overview-inset: clamp(2.25rem, 3.75vw, 3.9rem);
+    min-height: 5.7rem;
+  }
+
+  .lab-showcase__overview > div:first-child {
+    padding-inline-start: 0;
+  }
+
+  .lab-showcase__overview > div:first-child::before {
+    inset-inline-start: -1.72rem;
+  }
+
+  .lab-showcase__overview > div:last-child dd {
+    white-space: nowrap;
+  }
+
+  .lab-showcase__diagram {
+    width: 100%;
+    margin-block-start: 0.68rem;
+    transform: translateX(clamp(0.4rem, 1.1vw, 1.25rem));
+  }
+}

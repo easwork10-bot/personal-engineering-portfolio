@@ -1,0 +1,40 @@
+.hero-work-transition {
+  --wave-graphite: #787173;
+  --wave-red: var(--color-primary);
+  background: linear-gradient(#f7f4f4, #faf8f8);
+  pointer-events: none;
+}
+
+.hero-work-transition > svg {
+  display: block;
+  width: min(100%, 112rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Give the wave the Hero's unused viewport-height tail while keeping content and art anchored. */
+.hero-section:has(+ .hero-work-transition) {
+  min-height: auto;
+}
+
+.hero-section:has(+ .hero-work-transition) > .hero-content {
+  min-height: inherit;
+}
+
+@media (min-width: 1200px) {
+  .hero-section:has(+ .hero-work-transition) {
+    /* The right cuboid viewBox is 432 × 785 and starts 6px below the top of the Hero. */
+    --hero-art-height: calc(min(25.8vw, 432px) * 785 / 432 + 12px);
+    min-height: min(calc(100svh - var(--hero-header-height)), var(--hero-art-height));
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-work-transition {
+    padding-block: 0.25rem 0.5rem;
+  }
+
+  .hero-work-transition__detail {
+    display: none;
+  }
+}

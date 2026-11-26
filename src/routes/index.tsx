@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/navigation/Header";
-import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
+import { HeroToWorkTransition } from "@/components/home/HeroToWorkTransition";
 import { SelectedWork } from "@/components/home/SelectedWork";
-import { AcademicHighlight } from "@/components/home/AcademicHighlight";
-import { Experience } from "@/components/home/Experience";
-import { About } from "@/components/home/About";
+import { AcademicSignalTransition } from "@/components/home/AcademicSignalTransition";
+import { AcademicToExperienceTransition } from "@/components/home/AcademicToExperienceTransition";
+import { ExperienceToAboutTransition } from "@/components/home/ExperienceToAboutTransition";
 
 const TITLE = "Eas Alghiad — Software Engineer Portfolio";
 const DESC =
@@ -27,16 +26,13 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <SelectedWork />
-        <AcademicHighlight />
-        <Experience />
-        <About />
-      </main>
-      <Footer />
-    </>
+    <main>
+      <Hero />
+      <HeroToWorkTransition />
+      <SelectedWork />
+      <AcademicSignalTransition />
+      <AcademicToExperienceTransition />
+      <ExperienceToAboutTransition />
+    </main>
   );
 }

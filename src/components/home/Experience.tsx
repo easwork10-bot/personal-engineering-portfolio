@@ -1,47 +1,81 @@
-import { Reveal } from "@/components/motion/Reveal";
+import { useState } from "react";
 import { SectionLabel } from "@/components/typography";
 import { EXPERIENCE, SECTIONS } from "@/content/portfolio";
+import { LearnistIllustration } from "./LearnistIllustration";
+import "./experience-feature.css";
 
-export function Experience() {
+function ExperienceTopics({ topics }: { topics: readonly string[] }) {
+  const [selected, setSelected] = useState<string | null>(null);
+
   return (
-    <section id="experience" className="scroll-mt-14 bg-graphite text-graphite-foreground">
-      <div className="container-edit py-24 md:py-32">
-        <Reveal>
-          <SectionLabel index={SECTIONS.experience.sectionId} tone="inverse">
+    <ol className="experience-feature__topics" role="list" aria-label="Learnist topics">
+      {topics.map((topic, index) => (
+        <li key={topic}>
+          <button
+            type="button"
+            aria-pressed={selected === topic}
+            onClick={() => setSelected(topic)}
+          >
+            <span className="experience-feature__topic-number" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span>{topic}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function Experience({ standalone = false }: { standalone?: boolean }) {
+  return (
+    <section
+      id="experience"
+      className={
+        standalone ? "experience-feature experience-feature--standalone" : "experience-feature"
+      }
+      aria-label="Experience"
+    >
+      <div className="experience-feature__inner">
+        <header className="experience-feature__header">
+          <SectionLabel
+            index={SECTIONS.experience.sectionId}
+            tone="inverse"
+            className="experience-feature__label"
+          >
             Experience
           </SectionLabel>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <ul className="mt-12 border-t border-line-dark">
-            {EXPERIENCE.map((r) => (
-              <li
-                key={r.org}
-                className="group grid gap-6 border-b border-line-dark py-10 md:grid-cols-12"
-              >
-                <span className="label-mono text-primary md:col-span-3">
-                  {r.itemId} / {r.when}
-                </span>
-                <div className="md:col-span-4">
-                  <div className="font-display text-4xl font-medium tracking-tight transition-transform group-hover:translate-x-1 md:text-6xl">
-                    {r.org}
-                  </div>
-                  <div className="label-mono mt-3 text-graphite-foreground/60">{r.role}</div>
+        </header>
+        {EXPERIENCE.map((entry, index) => {
+          const Title = standalone && index === 0 ? "h1" : "h2";
+
+          return (
+            <article
+              key={entry.itemId}
+              className="experience-feature__entry"
+              aria-labelledby={`${entry.itemId}-title`}
+            >
+              <div className="experience-feature__story">
+                <p className="label-mono experience-feature__meta">
+                  {entry.itemId} <span>/</span> {entry.when}
+                </p>
+                <Title id={`${entry.itemId}-title`} className="experience-feature__title">
+                  {entry.org}
+                </Title>
+                <p className="label-mono experience-feature__role">
+                  {entry.role.replace(" · ", " • ")}
+                </p>
+                <p className="experience-feature__description">{entry.description}</p>
+              </div>
+              {entry.itemId === "EXP.01" && (
+                <div className="experience-feature__art">
+                  <LearnistIllustration />
                 </div>
-                <ol className="md:col-span-5">
-                  {r.points.map((p, i) => (
-                    <li
-                      key={p}
-                      className="grid grid-cols-[36px_1fr] border-t border-line-dark py-3 first:border-t-0 first:pt-0"
-                    >
-                      <span className="label-mono text-graphite-foreground/40">0{i + 1}</span>
-                      <span className="text-lg leading-snug">{p}</span>
-                    </li>
-                  ))}
-                </ol>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+              )}
+              <ExperienceTopics topics={entry.points} />
+            </article>
+          );
+        })}
       </div>
     </section>
   );

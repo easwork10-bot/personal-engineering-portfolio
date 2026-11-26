@@ -1,0 +1,260 @@
+.ai-lab-feature {
+  --ai-lab-accent: #ff3b4b;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--graphite-foreground);
+  background-color: var(--graphite);
+  /* The lead-in shares the exact color of the Snabbprov terrain. */
+  background-image:
+    linear-gradient(to bottom, var(--graphite), transparent 2.5rem),
+    radial-gradient(ellipse at 60% 31%, rgb(34 34 46 / 30%), transparent 67%),
+    linear-gradient(108deg, #17171d 0%, #14151a 23%, #17181e 34%, #14151a 49%, #17171e 73%, #131419);
+}
+
+.ai-lab-feature__layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(calc(100% - 2 * clamp(1.25rem, 7vw, 4rem)), 51rem);
+  gap: clamp(2rem, 5vw, 3.5rem);
+  margin-inline: auto;
+  padding-block: clamp(5.25rem, 13vw, 8rem) clamp(8rem, 19vw, 10rem);
+}
+
+.ai-lab-feature__copy,
+.ai-lab-feature__diagram {
+  min-width: 0;
+}
+
+.ai-lab-feature__eyebrow {
+  color: var(--ai-lab-accent);
+  font-size: clamp(0.75rem, 0.83vw, 0.875rem);
+  font-weight: 600;
+}
+
+.ai-lab-feature h3 {
+  margin-block-start: clamp(1.15rem, 1.4vw, 1.5rem);
+  font-size: clamp(2.8rem, 3.73vw, 4.22rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 0.91;
+}
+
+.ai-lab-feature h3 > span {
+  display: block;
+}
+
+.ai-lab-feature h3 > span:last-child::after {
+  display: inline-block;
+  width: 0.22em;
+  height: 0.22em;
+  margin-inline-start: 0.07em;
+  border-radius: 50%;
+  background: #f71c32;
+  content: "";
+}
+
+.ai-lab-feature__description {
+  max-width: 23rem;
+  margin-block-start: clamp(1.35rem, 1.9vw, 1.9rem);
+  color: #e1dfe4;
+  font-size: clamp(1rem, 1.09vw, 1.17rem);
+  letter-spacing: -0.012em;
+  line-height: 1.42;
+}
+
+.ai-lab-feature__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-start: 1.15rem;
+}
+
+.ai-lab-feature__tags span {
+  display: block;
+  border-color: #55515b;
+  border-radius: 5px;
+  padding: 0.32rem 0.625rem;
+  background: #1a1b21;
+  color: #f3f1f5;
+  font-size: clamp(0.6875rem, 0.77vw, 0.8125rem);
+  font-weight: 500;
+}
+
+.ai-lab-feature__cta {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.55rem;
+  margin-block-start: 1.15rem;
+  border-bottom: 2px solid var(--ai-lab-accent);
+  color: inherit;
+  font-size: clamp(0.8rem, 0.89vw, 0.95rem);
+  font-weight: 600;
+}
+
+.ai-lab-feature__cta:hover {
+  color: #ff8891;
+}
+
+.ai-lab-feature__cta:focus-visible {
+  outline: 2px solid var(--ai-lab-accent);
+  outline-offset: 4px;
+}
+
+.ai-lab-feature__diagram {
+  width: 100%;
+  max-width: 54rem;
+}
+
+.ai-lab-landscape {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ai-lab-landscape > svg {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+.ai-lab-landscape > .ai-lab-landscape__left {
+  inset: 0 auto auto 0;
+  width: min(24vw, 25rem);
+}
+
+.ai-lab-landscape > .ai-lab-landscape__right {
+  inset: clamp(1.5rem, 2.6vw, 3.25rem) 0 auto auto;
+  width: min(19.5vw, 20rem);
+}
+
+.ai-lab-landscape > .ai-lab-landscape__rocks-left {
+  inset: auto auto 3.125rem 0;
+  width: min(31vw, 32rem);
+}
+
+.ai-lab-landscape > .ai-lab-landscape__rocks-right {
+  inset: auto 0 3.125rem auto;
+  width: min(35vw, 36rem);
+}
+
+.ai-lab-landscape > .ai-lab-landscape__leaves {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ai-lab-landscape [data-leaf-anchor] {
+  transform-origin: 0 0;
+}
+
+.ai-lab-landscape__falling-leaf {
+  position: absolute;
+  inset-block: 0;
+  display: none;
+  transform-origin: top left;
+  opacity: 0;
+}
+
+.ai-lab-landscape__falling-leaf > svg {
+  display: block;
+  width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ai-lab-landscape [data-leaf-anchor] {
+    transition: transform 330ms cubic-bezier(0.18, 1.25, 0.48, 1);
+  }
+
+  .ai-lab-landscape[data-falling] > .ai-lab-landscape__falling-leaf {
+    display: block;
+    animation-name: ai-lab-leaf-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes ai-lab-leaf-fall {
+  0% {
+    transform: translate(0, -4%) rotate(0deg);
+  }
+  13% {
+    opacity: 0.84;
+  }
+  26% {
+    transform: translate(var(--leaf-drift), 24%) rotate(var(--leaf-turn));
+  }
+  54% {
+    transform: translate(calc(var(--leaf-drift) * -0.28), 53%)
+      rotate(calc(var(--leaf-turn) * -0.55));
+  }
+  77% {
+    transform: translate(calc(var(--leaf-drift) * 0.46), 77%) rotate(calc(var(--leaf-turn) * 0.6));
+    opacity: 0.84;
+  }
+  100% {
+    transform: translate(calc(var(--leaf-drift) * 0.8), 100%) rotate(var(--leaf-turn));
+    opacity: 0;
+  }
+}
+
+@media (min-width: 72rem) {
+  .ai-lab-feature__layout {
+    width: min(calc(100% - 17vw), 82.5rem);
+    min-height: clamp(47rem, 52.65vw, 56rem);
+    grid-template-columns: minmax(0, clamp(18.5rem, 21.55vw, 22.5rem)) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2.75rem, 4.1vw, 4.5rem);
+    padding-block: clamp(8rem, 10.54vw, 11.25rem) clamp(7.5rem, 10.4vw, 11rem);
+  }
+
+  .ai-lab-feature__diagram {
+    margin-block-start: 1.4rem;
+  }
+
+  .ai-lab-landscape > .ai-lab-landscape__left {
+    height: calc(100% - clamp(4.5rem, 5.6vw, 6.35rem));
+  }
+}
+
+@media (max-width: 71.999rem) {
+  .ai-lab-landscape > .ai-lab-landscape__left {
+    left: -2.5rem;
+    width: clamp(8.5rem, 24vw, 13rem);
+    mask-image: linear-gradient(#000 32%, transparent 78%);
+  }
+
+  .ai-lab-landscape > .ai-lab-landscape__right {
+    right: -2.25rem;
+    width: clamp(8rem, 22vw, 12rem);
+  }
+
+  .ai-lab-landscape > .ai-lab-landscape__rocks-left {
+    bottom: 1.25rem;
+    width: clamp(10rem, 30vw, 18rem);
+  }
+
+  .ai-lab-landscape > .ai-lab-landscape__rocks-right {
+    bottom: 1.25rem;
+    width: clamp(11rem, 33vw, 17rem);
+  }
+
+  .ai-lab-landscape__loose-leaves {
+    display: none;
+  }
+}
+
+@media (max-width: 35rem) {
+  .ai-lab-landscape > .ai-lab-landscape__left,
+  .ai-lab-landscape > .ai-lab-landscape__right {
+    opacity: 0.62;
+  }
+
+  .ai-lab-landscape > .ai-lab-landscape__rocks-left {
+    left: -2rem;
+  }
+}

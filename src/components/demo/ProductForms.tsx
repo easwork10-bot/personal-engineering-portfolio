@@ -1,5 +1,8 @@
-import { useState, type Dispatch } from "react";
+import { useEffect, useState, type Dispatch } from "react";
 import type { ProductTourState, TourAction, WatcherConfig } from "./productTourState";
+
+const qrDemoPath = "/work/snabbprov/demo/qr";
+
 export function OnboardingView({
   state: s,
   dispatch,
@@ -37,6 +40,29 @@ export function OnboardingView({
       .slice(0, s.index + 1)
       .filter((step) => step.token.startsWith("QR 0"))
       .at(-1)?.token ?? "QR 01";
+  const [qrMarkup, setQrMarkup] = useState<string | null>(null);
+  useEffect(() => {
+    if (s.stage !== "providerConnection") return;
+    let cancelled = false;
+    const destination = `${window.location.origin}${qrDemoPath}`;
+    void import("qrcode")
+      .then(({ default: qrCode }) =>
+        qrCode.toString(destination, {
+          type: "svg",
+          margin: 1,
+          color: { dark: "#111111", light: "#ffffff" },
+        }),
+      )
+      .then((svg) => {
+        if (!cancelled) setQrMarkup(svg);
+      })
+      .catch(() => {
+        if (!cancelled) setQrMarkup("");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [s.stage]);
   return (
     <div className="pt-view">
       <p className="pt-eyebrow">ONBOARDING · DEMO PROFILE</p>
@@ -44,7 +70,7 @@ export function OnboardingView({
         <>
           <h2>Create account</h2>
           <p>Use the prefilled fictional profile. Don’t enter real credentials.</p>
-          <form onSubmit={submit}>
+          <form className="pt-account-form" onSubmit={submit}>
             <fieldset disabled={busy}>
               <label>
                 First name
@@ -161,33 +187,35 @@ export function OnboardingView({
             </button>
           ) : (
             <div className="pt-qr">
-              <svg
-                viewBox="0 0 120 120"
-                role="img"
-                aria-label={`Decorative non-scannable simulated ${qr}`}
-              >
-                <rect width="120" height="120" fill="white" />
-                {Array.from({ length: 36 }, (_, i) =>
-                  (i + Number(qr.slice(-1))) % 3 !== 0 ? (
-                    <rect
-                      key={i}
-                      x={8 + (i % 6) * 18}
-                      y={8 + Math.floor(i / 6) * 18}
-                      width="9"
-                      height="9"
-                      fill="#555"
-                    />
-                  ) : null,
-                )}
-                <rect x="0" y="42" width="120" height="36" fill="white" />
-                <text x="60" y="63" textAnchor="middle" fontSize="13" fill="#df1525">
-                  DEMO ONLY
-                </text>
-              </svg>
+              {qrMarkup ? (
+                <a
+                  className="pt-qr-code"
+                  href={qrDemoPath}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Open the simulated BankID QR page in a new tab"
+                  dangerouslySetInnerHTML={{ __html: qrMarkup }}
+                />
+              ) : null}
               <strong>
                 {qr} · {qr === "QR 03" ? "Authentication complete ✓" : "Waiting for BankID"}
               </strong>
-              <small>SIMULATED BANKID FLOW · not scannable</small>
+              <small>
+                SIMULATED BANKID QR ·{" "}
+                {qrMarkup === "" ? (
+                  <a
+                    href={qrDemoPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Open the demo QR page in a new tab"
+                    className="underline"
+                  >
+                    Open the demo QR page
+                  </a>
+                ) : (
+                  "scan or open in a new tab"
+                )}
+              </small>
             </div>
           )}
         </>

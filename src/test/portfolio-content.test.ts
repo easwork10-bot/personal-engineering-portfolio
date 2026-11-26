@@ -8,9 +8,7 @@ import {
   FLYTTRADAR_MURAL,
   AI_LAB,
   INFRA_LAB,
-  ACADEMIC_STANDARD,
-  ACADEMIC_COMPACT,
-  ACADEMIC_DATA,
+  ACADEMIC_ARCHIVE,
 } from "@/content/portfolio";
 
 describe("Verified portfolio facts", () => {
@@ -37,7 +35,15 @@ describe("Verified portfolio facts", () => {
       "MapLibre",
       "Docker",
     ]);
-    expect(FLYTTRADAR_MURAL.stack).toContain("Python · backend");
+    expect(FLYTTRADAR_MURAL.lifecycle).toEqual([
+      "ingest",
+      "normalize",
+      "deduplicate",
+      "enrich",
+      "score",
+      "cluster",
+      "publish",
+    ]);
   });
   it("only includes the verified Learnist teaching role", () => {
     expect(EXPERIENCE.map(({ org, role, when }) => ({ org, role, when }))).toEqual([
@@ -49,6 +55,18 @@ describe("Verified portfolio facts", () => {
   });
   it("records exactly seven research participants", () => {
     expect(THESIS.meta.find(([key]) => key === "Participants")?.[1]).toBe("7");
+  });
+  it("groups the documented academic projects in archive order", () => {
+    expect(
+      ACADEMIC_ARCHIVE.map(({ category, projects }) => [
+        category,
+        projects.map((project) => project.itemId),
+      ]),
+    ).toEqual([
+      ["software", ["ACADEMIC.06", "ACADEMIC.04", "ACADEMIC.05"]],
+      ["geospatial", ["ACADEMIC.02", "ACADEMIC.03", "ACADEMIC.07"]],
+      ["data", ["ACADEMIC.08", "ACADEMIC.09"]],
+    ]);
   });
 });
 
@@ -71,9 +89,7 @@ describe("Portfolio identifiers", () => {
       AI_LAB,
       INFRA_LAB,
       ...EXPERIENCE,
-      ...ACADEMIC_STANDARD,
-      ...ACADEMIC_COMPACT,
-      ...ACADEMIC_DATA,
+      ...ACADEMIC_ARCHIVE.flatMap(({ projects }) => projects),
     ];
     const parents = { WORK: "01", ACADEMIC: "02", LAB: "03", EXP: "04" };
     expect(new Set(items.map((item) => item.itemId)).size).toBe(items.length);

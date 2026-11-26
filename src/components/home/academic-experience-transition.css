@@ -1,0 +1,119 @@
+.academic-experience-handoff {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+/* Continue the Academic surface under the cut without changing the flow height. */
+.academic-experience-handoff > .academic-feature {
+  margin-block-end: calc(-1 * var(--academic-experience-drop));
+  padding-block-end: var(--academic-experience-drop);
+}
+
+.academic-experience-handoff .academic-feature-backdrop > .academic-feature-backdrop__waves {
+  bottom: var(--academic-experience-drop);
+  mask-image: linear-gradient(#000 26%, transparent 90%);
+}
+
+/* Clip the existing gradient and grain along the exact line drawn by the SVG. */
+.academic-experience-handoff > .experience-feature {
+  clip-path: var(--academic-experience-clip);
+}
+
+.academic-experience-transition-anchor {
+  position: relative;
+  z-index: 2;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.academic-experience-transition {
+  position: absolute;
+  inset-block-start: var(--academic-experience-offset);
+  inset-inline: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.academic-experience-transition__edge {
+  stroke: #481c23;
+  stroke-width: 6;
+}
+
+.academic-experience-transition__red {
+  stroke: #fa2931;
+  stroke-width: 4.4;
+}
+
+.academic-experience-transition__light {
+  stroke: #fff6ed;
+  stroke-width: 2;
+}
+
+.academic-experience-transition__plates {
+  transform: scale(min(1, calc(var(--academic-experience-design-width) / 100cqw)));
+  transform-origin: 836px 120px;
+}
+
+.academic-experience-slab {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+
+.academic-experience-slab polygon {
+  transition: filter 140ms ease;
+}
+
+.academic-experience-slab:focus {
+  outline: none;
+}
+
+.academic-experience-slab__focus {
+  pointer-events: none;
+  visibility: hidden;
+  stroke: #fff6ed;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 1.5px #3a1018);
+}
+
+.academic-experience-slab:focus-visible .academic-experience-slab__focus {
+  visibility: visible;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .academic-experience-slab:hover .academic-experience-slab__top {
+    filter: brightness(1.08);
+  }
+
+  .academic-experience-slab:hover .academic-experience-slab__side {
+    filter: brightness(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-experience-slab polygon {
+    transition: none;
+  }
+}
+
+@media (max-width: 38rem) {
+  .academic-experience-transition__edge {
+    stroke-width: 4.2;
+  }
+
+  .academic-experience-transition__red {
+    stroke-width: 3.1;
+  }
+
+  .academic-experience-transition__light {
+    stroke-width: 1.35;
+  }
+
+  .academic-experience-transition__plates {
+    transform: scale(1.36);
+    transform-origin: 836px 152px;
+  }
+}

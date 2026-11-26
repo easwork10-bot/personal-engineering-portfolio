@@ -52,14 +52,16 @@ not deploy or require a Cloudflare login. Rebuild after source changes.
 The Lovable configuration retains its existing Nitro `cloudflare-module` target.
 Plain `vite preview` expects `dist/server/server.js`, which this build does not
 produce, so the preview script uses `.output/server/wrangler.json` instead. Do not
-edit the generated output.
+edit the generated output. `nitro.config.ts` pins the Worker compatibility date to
+match the local `workerd` runtime in the lockfile. Verify the preview when updating
+the runtime or the compatibility date.
 
 ### Known tooling warnings
 
 - Lovable's configuration imports and requires `vite-tsconfig-paths` internally.
   Vite 8 calls it redundant, but removing the dependency would break that wrapper.
   Keep it until the wrapper supports Vite's native resolver.
-- ESLint retains seven Fast Refresh warnings for shared exports in the navigation
+- ESLint retains seven Fast Refresh warnings for shared exports in the geometry
   and UI components. They do not fail lint or production builds; splitting those
   modules is deferred to avoid unnecessary component restructuring.
 

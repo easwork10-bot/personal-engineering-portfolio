@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SnabbprovDemoShell } from "@/components/demo/SnabbprovDemoShell";
-import { Header } from "@/components/navigation/Header";
-import { Footer } from "@/components/layout/Footer";
 export const Route = createFileRoute("/work_/snabbprov/demo")({
   head: () => ({
     meta: [
@@ -19,9 +17,7 @@ export const Route = createFileRoute("/work_/snabbprov/demo")({
 function SnabbprovDemoPage() {
   return (
     <div className="snabbprov-demo-page bg-background">
-      <Header />
       <SnabbprovDemoShell />
-      <Footer />
     </div>
   );
 }
