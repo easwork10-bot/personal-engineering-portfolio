@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { ArrowDown, Check, CornerDownRight } from "lucide-react";
 import { SNABBPROV } from "@/content/portfolio";
 import "./snabbprov-technical-cards.css";
@@ -98,6 +99,7 @@ function BankIdPhone() {
 }
 
 export function SnabbprovDataCards() {
+  const t = useCopy();
   const { provider, redis, postgres } = SNABBPROV.exhibit;
   return (
     <div className="sp-work-data-cards">
@@ -105,24 +107,25 @@ export function SnabbprovDataCards() {
         <header className="sp-tech-card__heading">
           <LayerStack />
           <div>
-            <h2>{provider.name}</h2>
+            <h2>{t(provider.name)}</h2>
             <p className="sp-tech-card__meta">
-              Provider API <span aria-hidden="true">·</span> <strong>{provider.method}</strong>{" "}
-              <code>{provider.endpoint}</code>
+              {t(t("Provider API") + " ")}
+              <span aria-hidden="true">·</span> <strong>{t(provider.method)}</strong>{" "}
+              <code>{t(provider.endpoint)}</code>
             </p>
           </div>
         </header>
         <div className="sp-tech-provider__body">
           <div className="sp-tech-provider__recovery">
             <div className="sp-tech-provider__rate">
-              <strong>{provider.rateLimit.code}</strong>
-              <span>{provider.rateLimit.label}</span>
+              <strong>{t(provider.rateLimit.code)}</strong>
+              <span>{t(provider.rateLimit.label)}</span>
             </div>
             <ul role="list" className="sp-tech-provider__actions">
               {provider.rateLimit.recovery.map((action) => (
                 <li key={action}>
                   <CornerDownRight size={14} aria-hidden="true" />
-                  {action}
+                  {t(action)}
                 </li>
               ))}
             </ul>
@@ -135,8 +138,8 @@ export function SnabbprovDataCards() {
           <div className="sp-tech-card__heading">
             <LayerStack />
             <div>
-              <h2>{redis.name}</h2>
-              <p className="sp-tech-card__meta">{redis.summary}</p>
+              <h2>{t(redis.name)}</h2>
+              <p className="sp-tech-card__meta">{t(redis.summary)}</p>
             </div>
           </div>
         </article>
@@ -144,8 +147,8 @@ export function SnabbprovDataCards() {
           <div className="sp-tech-card__heading">
             <Cylinder />
             <div>
-              <h2>{postgres.name}</h2>
-              <p className="sp-tech-card__meta">{postgres.summary}</p>
+              <h2>{t(postgres.name)}</h2>
+              <p className="sp-tech-card__meta">{t(postgres.summary)}</p>
             </div>
           </div>
         </article>
@@ -155,12 +158,13 @@ export function SnabbprovDataCards() {
 }
 
 export function SnabbprovIntegrationCards() {
+  const t = useCopy();
   const { bankId, http, docker, email } = SNABBPROV.exhibit;
   return (
     <div className="sp-work-integration-cards">
       <article className="sp-tech-card sp-tech-card--bracket sp-tech-bankid">
         <h2>
-          {bankId.name}
+          {t(bankId.name)}
           <svg viewBox="0 0 35 41" aria-hidden="true">
             <path d="M7 13 6 3m9 11 6-6m-2 16 12-3m-13 12 7 5" />
           </svg>
@@ -171,24 +175,24 @@ export function SnabbprovIntegrationCards() {
             {bankId.steps.map((step) => (
               <li key={step}>
                 <Check className="sp-tech-bankid__check" size={15} aria-hidden="true" />
-                {step}
+                {t(step)}
               </li>
             ))}
           </ul>
         </div>
-        <p className="sp-tech-bankid__session sp-tech-card__meta">{bankId.session}</p>
+        <p className="sp-tech-bankid__session sp-tech-card__meta">{t(bankId.session)}</p>
       </article>
       <article className="sp-tech-card sp-tech-card--bracket sp-tech-http">
         <div className="sp-tech-http__heading">
-          <h2>{http.name}</h2>
-          <code>{http.path}</code>
+          <h2>{t(http.name)}</h2>
+          <code>{t(http.path)}</code>
         </div>
-        <p className="sp-tech-http__methods sp-tech-card__meta">{http.methods.join(" · ")}</p>
+        <p className="sp-tech-http__methods sp-tech-card__meta">{t(http.methods.join(" · "))}</p>
         <ol role="list" className="sp-tech-http__flow">
           {http.validation.map((step, i) => (
             <li key={step}>
               {i !== 0 && <ArrowDown size={14} aria-hidden="true" />}
-              <span>{step}</span>
+              <span>{t(step)}</span>
             </li>
           ))}
         </ol>
@@ -196,15 +200,15 @@ export function SnabbprovIntegrationCards() {
       <article className="sp-tech-card sp-tech-card--bracket sp-tech-deployment">
         <div className="sp-tech-card__heading">
           <DeploymentCube />
-          <h2>{docker.name}</h2>
+          <h2>{t(docker.name)}</h2>
         </div>
         <ul
           className="sp-tech-deployment__services"
           role="list"
-          aria-label="Conceptual service groups"
+          aria-label={t("Conceptual service groups")}
         >
           {docker.services.map((service) => (
-            <li key={service}>{service}</li>
+            <li key={service}>{t(service)}</li>
           ))}
         </ul>
       </article>
@@ -212,8 +216,8 @@ export function SnabbprovIntegrationCards() {
         <div className="sp-tech-card__heading">
           <Envelope />
           <div>
-            <h2>{email.name}</h2>
-            <p className="sp-tech-card__meta">{email.description}</p>
+            <h2>{t(email.name)}</h2>
+            <p className="sp-tech-card__meta">{t(email.description)}</p>
           </div>
         </div>
       </article>

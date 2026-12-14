@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { useCopy, useLocale } from "@/i18n/use-copy";
+import { LocalizedLink } from "@/i18n/LocalizedLink";
 import { useState } from "react";
 import { Tag } from "@/components/typography";
 import { INFRA_LAB, type InfrastructureLayer } from "@/content/portfolio";
@@ -15,6 +16,8 @@ const initialLayer =
   INFRA_LAB.layers[0].k;
 
 export function InfrastructureFeature() {
+  const t = useCopy();
+  const swedish = useLocale() === "sv";
   const [layer, setLayer] = useState<InfrastructureLayer>(initialLayer);
 
   return (
@@ -24,26 +27,26 @@ export function InfrastructureFeature() {
         <div className="infra-feature__hero">
           <div className="infra-feature__copy">
             <p className="label-mono infra-feature__eyebrow">
-              {INFRA_LAB.itemId} / {INFRA_LAB.category}
+              {INFRA_LAB.itemId} / {t(INFRA_LAB.category)}
             </p>
-            <h3 id="infra-feature-title" aria-label={INFRA_LAB.name}>
-              <span>{personal}</span>
-              <span>{labName.join(" ")}</span>
+            <h3 id="infra-feature-title" aria-label={t(INFRA_LAB.name)}>
+              <span>{t(swedish ? "Personligt" : personal)}</span>
+              <span>{t(swedish ? "infrastrukturlabb" : labName.join(" "))}</span>
             </h3>
-            <p className="infra-feature__description">{INFRA_LAB.description}</p>
-            <ul className="infra-feature__tags" aria-label="Featured technologies">
+            <p className="infra-feature__description">{t(INFRA_LAB.description)}</p>
+            <ul className="infra-feature__tags" aria-label={t("Featured technologies")}>
               {FEATURE_TAGS.map((tool) => (
                 <li key={tool}>
-                  <Tag>{tool}</Tag>
+                  <Tag>{t(tool)}</Tag>
                 </li>
               ))}
             </ul>
-            <Link to="/lab" className="label-mono infra-feature__cta">
-              See the service map
+            <LocalizedLink to="/lab" className="label-mono infra-feature__cta">
+              {t("See the service map")}
               <svg viewBox="0 0 28 18" aria-hidden="true" focusable="false">
                 <path d="M1 9h23m-7-7 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" />
               </svg>
-            </Link>
+            </LocalizedLink>
           </div>
           <div className="infra-feature__art">
             <InfrastructureIllustration

@@ -41,6 +41,7 @@ export const PERSON = {
   contact: {
     email: "easwork10@gmail.com",
     linkedIn: "https://www.linkedin.com/in/eas-alghiad-82a508259/",
+    github: "https://github.com/easwork10-bot",
     phone: "0724427800",
     internationalPhone: "+46724427800",
   },

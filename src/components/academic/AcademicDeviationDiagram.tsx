@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId } from "react";
 
 type Point = readonly [x: number, y: number];
@@ -134,6 +135,7 @@ function SurfaceMesh({
 }
 
 export function AcademicDeviationDiagram() {
+  const t = useCopy();
   const id = useId();
   const paper = `${id}-reference-paper`;
   const redSurface = `${id}-transformed-surface`;
@@ -156,10 +158,11 @@ export function AcademicDeviationDiagram() {
       role="img"
       aria-labelledby={`${id}-title ${id}-description`}
     >
-      <title id={`${id}-title`}>Coordinate transformation deviation</title>
+      <title id={`${id}-title`}>{t("Coordinate transformation deviation")}</title>
       <desc id={`${id}-description`}>
-        A schematic shows a curved red grid above a reference plane and two intermediate grids. A
-        dashed red arrow connects the reference point to its transformed position.
+        {t(
+          "A schematic shows a curved red grid above a reference plane and two intermediate grids. A dashed red arrow connects the reference point to its transformed position.",
+        )}
       </desc>
       <defs>
         <linearGradient id={paper} x1="0" x2=".2" y1="1" y2="0">

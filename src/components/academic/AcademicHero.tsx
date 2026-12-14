@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { THESIS } from "@/content/portfolio";
 import { AcademicDeviationDiagram } from "./AcademicDeviationDiagram";
@@ -75,6 +76,7 @@ function AcademicDraftingMarks() {
 }
 
 export function AcademicHero() {
+  const t = useCopy();
   const [titleLead, titlePartner] = THESIS.heroTitleLines;
 
   return (
@@ -85,24 +87,24 @@ export function AcademicHero() {
           <div className="academic-hero__copy">
             <p className="academic-hero__eyebrow">
               <span>{THESIS.itemId}</span>
-              Academic / Bachelor thesis
+              {t("Academic / Bachelor thesis")}
             </p>
             <div className="academic-hero__readout">
               <h1 id="academic-hero-title" className="academic-hero__title">
-                <span>{titleLead}</span>{" "}
+                <span>{t(titleLead)}</span>{" "}
                 <span>
-                  {titlePartner}
+                  {t(titlePartner)}
                   <span className="academic-hero__period">.</span>
                 </span>
               </h1>
-              <p className="academic-hero__summary">{THESIS.heroDescription}</p>
+              <p className="academic-hero__summary">{t(THESIS.heroDescription)}</p>
               <dl className="academic-hero__metrics">
                 {THESIS.heroMetrics.map(({ icon, label, value }) => (
                   <div key={icon} className="academic-hero__metric">
-                    <dt>{label}</dt>
+                    <dt>{t(label)}</dt>
                     <dd>
                       <MetricGlyph icon={icon} />
-                      <span>{value}</span>
+                      <span>{t(value)}</span>
                     </dd>
                   </div>
                 ))}
@@ -112,7 +114,7 @@ export function AcademicHero() {
                   className="academic-hero__action academic-hero__action--primary"
                   href="#study-details"
                 >
-                  Explore the study
+                  {t("Explore the study")}
                   <ArrowRight aria-hidden="true" />
                 </a>
                 <a
@@ -121,9 +123,9 @@ export function AcademicHero() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View the thesis
+                  {t("View the thesis")}
                   <ExternalLink aria-hidden="true" />
-                  <span className="sr-only"> (PDF, opens in a new tab)</span>
+                  <span className="sr-only"> {t("(PDF, opens in a new tab)")}</span>
                 </a>
               </div>
             </div>
@@ -131,7 +133,7 @@ export function AcademicHero() {
 
           <figure className="academic-hero__figure">
             <AcademicDeviationDiagram />
-            <figcaption>Schematic illustration</figcaption>
+            <figcaption>{t("Schematic illustration")}</figcaption>
           </figure>
         </div>
       </div>

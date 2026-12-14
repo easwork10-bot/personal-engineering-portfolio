@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { ArrowRight, Database, Globe, Layers3, LayoutGrid, LockKeyhole } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { INFRA_LAB, type InfrastructureLayer } from "@/content/portfolio";
@@ -18,10 +19,11 @@ export function InfrastructureServiceMap({
   selectedLayer: InfrastructureLayer;
   onSelect: (layer: InfrastructureLayer) => void;
 }) {
+  const t = useCopy();
   return (
     <section className="infra-service-map" aria-labelledby="infrastructure-service-map-title">
       <h4 className="infra-service-map__heading" id="infrastructure-service-map-title">
-        Service map / Request path
+        {t("Service map / Request path")}
       </h4>
       <ol className="infra-service-map__steps" role="list">
         {INFRA_LAB.layers.map((layer, index) => {
@@ -47,10 +49,10 @@ export function InfrastructureServiceMap({
                     <Icon focusable="false" strokeWidth={1.8} />
                   </span>
                   <span>
-                    {step} / {layer.k}
+                    {t(step)} / {t(layer.k)}
                   </span>
                 </span>
-                <span className="infra-service-map__stack">{layer.v}</span>
+                <span className="infra-service-map__stack">{t(layer.v)}</span>
               </button>
               {index < INFRA_LAB.layers.length - 1 && (
                 <ArrowRight

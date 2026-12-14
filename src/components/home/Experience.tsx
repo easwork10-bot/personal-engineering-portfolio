@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useState } from "react";
 import { SectionLabel } from "@/components/typography";
 import { EXPERIENCE, LEARNIST, SECTIONS } from "@/content/portfolio";
@@ -5,10 +6,11 @@ import { LearnistIllustration } from "./LearnistIllustration";
 import "./experience-feature.css";
 
 function ExperienceTopics({ label, topics }: { label: string; topics: readonly string[] }) {
+  const t = useCopy();
   const [selected, setSelected] = useState<string | null>(null);
 
   return (
-    <ol className="experience-feature__topics" role="list" aria-label={label}>
+    <ol className="experience-feature__topics" role="list" aria-label={t(label)}>
       {topics.map((topic, index) => (
         <li key={topic}>
           <button
@@ -19,7 +21,7 @@ function ExperienceTopics({ label, topics }: { label: string; topics: readonly s
             <span className="experience-feature__topic-number" aria-hidden="true">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span>{topic}</span>
+            <span>{t(topic)}</span>
           </button>
         </li>
       ))}
@@ -28,13 +30,14 @@ function ExperienceTopics({ label, topics }: { label: string; topics: readonly s
 }
 
 export function Experience({ standalone = false }: { standalone?: boolean }) {
+  const t = useCopy();
   return (
     <section
       id="experience"
       className={
         standalone ? "experience-feature experience-feature--standalone" : "experience-feature"
       }
-      aria-label="Experience"
+      aria-label={t("Experience")}
     >
       <div className="experience-feature__inner">
         <header className="experience-feature__header">
@@ -43,7 +46,7 @@ export function Experience({ standalone = false }: { standalone?: boolean }) {
             tone="inverse"
             className="experience-feature__label"
           >
-            Experience
+            {t("Experience")}
           </SectionLabel>
         </header>
         {EXPERIENCE.map((entry, index) => {
@@ -57,22 +60,25 @@ export function Experience({ standalone = false }: { standalone?: boolean }) {
             >
               <div className="experience-feature__story">
                 <p className="label-mono experience-feature__meta">
-                  {entry.itemId} <span>/</span> {entry.when}
+                  {entry.itemId} <span>/</span> {t(entry.when)}
                 </p>
                 <Title id={`${entry.itemId}-title`} className="experience-feature__title">
-                  {entry.org}
+                  {t(entry.org)}
                 </Title>
                 <p className="label-mono experience-feature__role">
-                  {entry.role.replace(" · ", " • ")}
+                  {t(t(entry.role).replace(" · ", " • "))}
                 </p>
-                <p className="experience-feature__description">{entry.description}</p>
+                <p className="experience-feature__description">{t(entry.description)}</p>
               </div>
               {entry.itemId === LEARNIST.itemId && (
                 <div className="experience-feature__art">
                   <LearnistIllustration />
                 </div>
               )}
-              <ExperienceTopics label={`${entry.org} topics`} topics={entry.points} />
+              <ExperienceTopics
+                label={t("{org} topics", { org: entry.org })}
+                topics={entry.points}
+              />
             </article>
           );
         })}

@@ -1,5 +1,7 @@
+import { useCopy } from "@/i18n/use-copy";
 import type { WatcherConfig } from "./productTourState";
 export function FormAssembly({ config: c }: { config: WatcherConfig }) {
+  const t = useCopy();
   return (
     <dl className="rj-fields">
       {[
@@ -13,8 +15,10 @@ export function FormAssembly({ config: c }: { config: WatcherConfig }) {
         ],
       ].map(([field, value]) => (
         <div key={field}>
-          <dt>{field}</dt>
-          <dd>{value} → configuration</dd>
+          <dt>{t(field)}</dt>
+          <dd>
+            {t(value)} {t("→ configuration")}
+          </dd>
         </div>
       ))}
     </dl>
@@ -27,6 +31,7 @@ export function WatcherPacketContents({
   kind: string;
   config: WatcherConfig;
 }) {
+  const t = useCopy();
   const availability = {
     dateRanges: [{ from: c.dateFrom, to: c.dateTo }],
     timeWindows: [{ start: c.timeFrom, end: c.timeTo }],
@@ -40,13 +45,17 @@ export function WatcherPacketContents({
   if (kind === "availability")
     return (
       <>
-        <strong>AVAILABILITY RULES</strong>
+        <strong>{t("AVAILABILITY RULES")}</strong>
         <pre>
-          {Object.entries(availability)
-            .map(([key, value]) => `${key}: ${JSON.stringify(value)}`)
-            .join("\n\n")}
+          {t(
+            Object.entries(availability)
+              .map(([key, value]) => `${key}: ${JSON.stringify(value)}`)
+              .join("\n\n"),
+          )}
         </pre>
-        <small>Day labels shown for readability; backend uses canonical weekday values.</small>
+        <small>
+          {t("Day labels shown for readability; backend uses canonical weekday values.")}
+        </small>
       </>
     );
   if (kind === "request" || kind === "config")
@@ -55,23 +64,24 @@ export function WatcherPacketContents({
         {kind === "request" && <strong>POST /api/watchers</strong>}
         <FormAssembly config={c} />
         <p>
-          availability: structured rules
+          {t("availability: structured rules")}
           <br />
-          searchParams: provider options + nearbyLocationIds
+          {t("searchParams: provider options + nearbyLocationIds")}
         </p>
         <small>
-          Provider IDs represented by labels · illustrative fixture, no live lookup. No owner or SSN
-          in the request.
+          {t(
+            "Provider IDs represented by labels · illustrative fixture, no live lookup. No owner or SSN in the request.",
+          )}
         </small>
       </>
     );
   if (kind === "owner")
     return (
       <div className="rj-transform">
-        <strong>APP SESSION ACTIVE ✓</strong>
+        <strong>{t("APP SESSION ACTIVE ✓")}</strong>
         <span>↓ req.user.userId</span>
-        <strong>WATCHER OWNER</strong>
-        <small>Verified email + provider session + profile identity required</small>
+        <strong>{t("WATCHER OWNER")}</strong>
+        <small>{t("Verified email + provider session + profile identity required")}</small>
       </div>
     );
   if (kind === "schema")
@@ -79,41 +89,43 @@ export function WatcherPacketContents({
       <dl className="rj-fields">
         <div>
           <dt>licenceId / examinationTypeId / cityid</dt>
-          <dd>Positive integer ✓</dd>
+          <dd>{t("Positive integer ✓")}</dd>
         </div>
         <div>
           <dt>availability / searchParams</dt>
-          <dd>Object shape ✓ · domain checks follow</dd>
+          <dd>{t("Object shape ✓ · domain checks follow")}</dd>
         </div>
         <div>
           <dt>notificationPreferences</dt>
-          <dd>Expected preferences shape ✓</dd>
+          <dd>{t("Expected preferences shape ✓")}</dd>
         </div>
       </dl>
     );
   if (kind === "domain")
     return (
       <>
-        <strong>VALID JSON → VALID SEARCH INTENT</strong>
+        <strong>{t("VALID JSON → VALID SEARCH INTENT")}</strong>
         <p>getSearchInformationResult → validateWatcherAgainstSearchInfo</p>
         <FormAssembly config={c} />
-        <strong>Provider fixture permits search ✓</strong>
+        <strong>{t("Provider fixture permits search ✓")}</strong>
         <small>
-          Real source checks live metadata, options and booking hindrances. Demo makes no provider
-          request.
+          {t(
+            "Real source checks live metadata, options and booking hindrances. Demo makes no provider request.",
+          )}
         </small>
       </>
     );
   if (kind === "duplicate")
     return (
       <>
-        <strong>NO EXACT DUPLICATE ✓</strong>
-        <p>Potential overlap: none · first watcher</p>
+        <strong>{t("NO EXACT DUPLICATE ✓")}</strong>
+        <p>{t("Potential overlap: none · first watcher")}</p>
         <details>
-          <summary>Duplicate versus overlap</summary>
+          <summary>{t("Duplicate versus overlap")}</summary>
           <p>
-            Identical search: 409 WATCHER_DUPLICATE. Proven partial overlap: 409 WATCHER_OVERLAP
-            unless explicitly confirmed with allowOverlap. That confirmation is request-only.
+            {t(
+              "Identical search: 409 WATCHER_DUPLICATE. Proven partial overlap: 409 WATCHER_OVERLAP unless explicitly confirmed with allowOverlap. That confirmation is request-only.",
+            )}
           </p>
         </details>
       </>
@@ -121,11 +133,11 @@ export function WatcherPacketContents({
   if (kind === "model" || kind === "database")
     return (
       <>
-        <strong>{kind === "database" ? "PARAMETERIZED WRITE" : "DURABLE WATCHER"}</strong>
+        <strong>{t(kind === "database" ? "PARAMETERIZED WRITE" : "DURABLE WATCHER")}</strong>
         <dl className="rj-fields">
           <div>
             <dt>user_id</dt>
-            <dd>Authenticated owner</dd>
+            <dd>{t("Authenticated owner")}</dd>
           </div>
           <div>
             <dt>is_active</dt>
@@ -140,9 +152,11 @@ export function WatcherPacketContents({
             <dd>false</dd>
           </div>
         </dl>
-        <p>watchers + watcher_effectiveness baseline → saved ✓</p>
+        <p>{t("watchers + watcher_effectiveness baseline → saved ✓")}</p>
         <small>
-          Search, availability, preferences and metadata persisted. Values and SQL remain separate.
+          {t(
+            "Search, availability, preferences and metadata persisted. Values and SQL remain separate.",
+          )}
         </small>
       </>
     );
@@ -152,27 +166,27 @@ export function WatcherPacketContents({
         <strong>200 OK</strong>
         <pre>{"{ success: true, data: [public watcher] }"}</pre>
         <p>PostgreSQL → service → controller → Express → Next.js → React</p>
-        <small>Response shape shown schematically; no invented resource ID.</small>
+        <small>{t("Response shape shown schematically; no invented resource ID.")}</small>
       </>
     );
   if (kind === "complete")
     return (
       <div className="rj-transform">
-        <strong>ACTIVE WATCHERS · 0 → 1</strong>
+        <strong>{t("ACTIVE WATCHERS · 0 → 1")}</strong>
         <span>
-          {c.primary}
-          {c.additional ? ` + ${c.additional}` : ""}
+          {t(c.primary)}
+          {t(c.additional ? ` + ${c.additional}` : "")}
         </span>
-        <strong>MONITORING ✓</strong>
-        <span>FOUND TIMES · 0</span>
-        <small>Simulate next check when ready · no polling has started</small>
+        <strong>{t("MONITORING ✓")}</strong>
+        <span>{t("FOUND TIMES · 0")}</span>
+        <small>{t("Simulate next check when ready · no polling has started")}</small>
       </div>
     );
   return (
     <>
-      <strong>FORM → WATCHER CONFIGURATION</strong>
+      <strong>{t("FORM → WATCHER CONFIGURATION")}</strong>
       <FormAssembly config={c} />
-      <p>Dates + time windows + weekdays → availability rules</p>
+      <p>{t("Dates + time windows + weekdays → availability rules")}</p>
     </>
   );
 }

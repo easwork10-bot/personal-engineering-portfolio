@@ -1,15 +1,18 @@
+import { useCopy } from "@/i18n/use-copy";
 import { SNABBPROV } from "@/content/portfolio";
 import { SettingsJourney } from "./SettingsRequestJourney";
 import { BookingJourney } from "./BookingsRequestJourney";
 import { AccountRequestJourney } from "./AccountRequestJourney";
 import { ActionRequestJourney } from "./ActionRequestJourney";
 import { useEffect, useReducer, useRef, useState } from "react";
+import { Pause, Play, RotateCcw, RotateCw } from "lucide-react";
 import { ProductPrototype } from "./ProductPrototype";
 import { tourReducer, initialTour } from "./productTourState";
 import { usePlaybackClock } from "./usePlayback";
 import { ProjectDemoLanding } from "./ProjectDemoLanding";
 
 export function ProductTour({ onStartedChange }: { onStartedChange?: (started: boolean) => void }) {
+  const t = useCopy();
   const [state, dispatch] = useReducer(tourReducer, initialTour);
   const [resetVersion, setResetVersion] = useState(0);
   const [started, setStarted] = useState(false);
@@ -44,12 +47,14 @@ export function ProductTour({ onStartedChange }: { onStartedChange?: (started: b
     <div ref={root} className="pt-tour">
       {!started ? (
         <ProjectDemoLanding
-          eyebrow={`${SNABBPROV.itemId} / ${SNABBPROV.name}`}
-          title={SNABBPROV.name}
+          eyebrow={t(`${SNABBPROV.itemId} / ${SNABBPROV.name}`)}
+          title={t(SNABBPROV.name)}
           type="INTERACTIVE SYSTEM DEMO"
-          description="Use a simplified Snabbprov product and follow each action through the system behind it."
-          note="ILLUSTRATIVE PRODUCT SIMULATION"
-          actionLabel="START PRODUCT TOUR →"
+          description={t(
+            "Use a simplified Snabbprov product and follow each action through the system behind it.",
+          )}
+          note={t("ILLUSTRATIVE PRODUCT SIMULATION")}
+          actionLabel={t("START PRODUCT TOUR →")}
           onStart={() => {
             setStarted(true);
             onStartedChange?.(true);
@@ -59,34 +64,44 @@ export function ProductTour({ onStartedChange }: { onStartedChange?: (started: b
         <div className="pt-workspace">
           <header className="pt-toolbar">
             <div className="pt-toolbar-context">
-              <small>PRODUCT TOUR / {progress}</small>
+              <small>
+                {t("PRODUCT TOUR /")} {t(progress)}
+              </small>
               <span role="status">
-                {state.complete
-                  ? "PRODUCT TOUR COMPLETE"
-                  : state.status === "running"
-                    ? "SYSTEM PROCESSING"
-                    : state.status === "paused"
-                      ? "PAUSED"
-                      : "YOUR TURN"}
+                {t(
+                  state.complete
+                    ? "PRODUCT TOUR COMPLETE"
+                    : state.status === "running"
+                      ? "SYSTEM PROCESSING"
+                      : state.status === "paused"
+                        ? "PAUSED"
+                        : "YOUR TURN",
+                )}
               </span>
             </div>
-            <div>
+            <div className="pt-toolbar-controls">
               <button
                 disabled={!["running", "paused"].includes(state.status)}
                 onClick={() => dispatch({ type: "toggle" })}
               >
-                {state.status === "paused" ? "Resume" : "Pause"}
+                {state.status === "paused" ? (
+                  <Play aria-hidden="true" />
+                ) : (
+                  <Pause aria-hidden="true" />
+                )}
+                {t(state.status === "paused" ? "Resume" : "Pause")}
               </button>
               <button
                 disabled={!state.operation || state.signedOut}
                 onClick={() => dispatch({ type: "replay" })}
               >
-                Replay journey
+                <RotateCcw aria-hidden="true" />
+                {t("Replay journey")}
               </button>
               <label>
-                Speed{" "}
+                {t("Speed")}{" "}
                 <select
-                  aria-label="Tour speed"
+                  aria-label={t("Tour speed")}
                   value={state.speed}
                   onChange={(e) => dispatch({ type: "speed", value: Number(e.target.value) })}
                 >
@@ -101,13 +116,14 @@ export function ProductTour({ onStartedChange }: { onStartedChange?: (started: b
                   setResetVersion((v) => v + 1);
                 }}
               >
-                Reset tour
+                <RotateCw aria-hidden="true" />
+                {t("Reset tour")}
               </button>
             </div>
           </header>
           <div className="pt-layout">
             <ProductPrototype key={resetVersion} state={state} dispatch={dispatch} />
-            <section className="pt-system" aria-label="Request and system journey">
+            <section className="pt-system" aria-label={t("Request and system journey")}>
               {state.operation === "settings" ? (
                 <SettingsJourney
                   state={state}

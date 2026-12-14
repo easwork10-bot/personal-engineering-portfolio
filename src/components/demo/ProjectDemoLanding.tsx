@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import "./project-demo-landing.css";
 
 type ProjectDemoLandingProps = {
@@ -19,18 +20,22 @@ export function ProjectDemoLanding({
   actionLabel,
   onStart,
 }: ProjectDemoLandingProps) {
+  const t = useCopy();
   return (
-    <section className="project-demo-landing" aria-label={`${title} demo introduction`}>
+    <section
+      className="project-demo-landing"
+      aria-label={t("{name} demo introduction", { name: title })}
+    >
       <div className="project-demo-landing__identity">
-        <span className="project-demo-landing__eyebrow">{eyebrow}</span>
-        <h1>{title}</h1>
-        <p className="project-demo-landing__type">{type}</p>
+        <span className="project-demo-landing__eyebrow">{t(eyebrow)}</span>
+        <h1>{t(title)}</h1>
+        <p className="project-demo-landing__type">{t(type)}</p>
       </div>
       <div className="project-demo-landing__action">
-        <p>{description}</p>
-        <small>{note}</small>
+        <p>{t(description)}</p>
+        <small>{t(note)}</small>
         <button className="project-demo-landing__cta" type="button" onClick={onStart}>
-          {actionLabel}
+          {t(actionLabel)}
         </button>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId, useState } from "react";
 import { INFRA_LAB, type InfrastructureLayer } from "@/content/portfolio";
 import "./infrastructure-lab-pipeline.css";
@@ -144,6 +145,7 @@ function PipelineStep({
   connected: boolean;
   select: (key: InfrastructureLayer) => void;
 }) {
+  const t = useCopy();
   const details = useId();
 
   return (
@@ -152,7 +154,7 @@ function PipelineStep({
         type="button"
         className="infra-lab-pipeline__step"
         data-service={service.k}
-        aria-label={service.k}
+        aria-label={t(service.k)}
         aria-describedby={details}
         aria-pressed={selected}
         onClick={() => select(service.k)}
@@ -162,9 +164,9 @@ function PipelineStep({
           <span className="infra-lab-pipeline__number" aria-hidden="true">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <span className="infra-lab-pipeline__name">{service.k}</span>
+          <span className="infra-lab-pipeline__name">{t(service.k)}</span>
           <span className="infra-lab-pipeline__details" id={details}>
-            {service.v}
+            {t(service.v)}
           </span>
         </span>
       </button>
@@ -176,12 +178,13 @@ function PipelineStep({
 }
 
 export function InfrastructureLabPipeline() {
+  const t = useCopy();
   const [selected, select] = useState<InfrastructureLayer>(initialService);
 
   return (
     <ol
       className="infra-lab-pipeline"
-      aria-label="Personal infrastructure service path"
+      aria-label={t("Personal infrastructure service path")}
       role="list"
     >
       {INFRA_LAB.layers.map((service, index) => (

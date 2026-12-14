@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId } from "react";
 
 type SignalPosition = {
@@ -109,6 +110,7 @@ const junctions = [
 
 /** Hand-drawn schematic with shared intersections and no real-world coordinates. */
 export function FlyttRadarConceptMap({ signals }: { signals: readonly SignalPosition[] }) {
+  const t = useCopy();
   const mapId = useId();
   const hatchId = `${mapId}-hatch`;
   const riverClipId = `${mapId}-river`;
@@ -120,7 +122,9 @@ export function FlyttRadarConceptMap({ signals }: { signals: readonly SignalPosi
         viewBox="0 0 600 370"
         preserveAspectRatio="xMidYMid slice"
         role="img"
-        aria-label="Illustrative river and street map with three conceptual signal areas and a schematic scale"
+        aria-label={t(
+          "Illustrative river and street map with three conceptual signal areas and a schematic scale",
+        )}
       >
         <defs>
           <pattern

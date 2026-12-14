@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { useCopy } from "@/i18n/use-copy";
+import { LocalizedLink } from "@/i18n/LocalizedLink";
 import { SectionLabel } from "@/components/typography";
 import { SNABBPROV, SECTIONS } from "@/content/portfolio";
 import { AiLabFeature } from "./AiLabFeature";
@@ -10,21 +11,23 @@ import { SnabbprovLandscapeTransition } from "./SnabbprovLandscapeTransition";
 import "./selected-work.css";
 
 export function SelectedWork() {
+  const t = useCopy();
   return (
     <div id="work">
       <section className="selected-work" aria-labelledby="selected-work-title">
         <header className="selected-work-frame selected-work-intro">
           <div>
             <SectionLabel index={SECTIONS.work.sectionId} className="selected-work-label">
-              Selected work
+              {t("Selected work")}
             </SectionLabel>
             <h2 id="selected-work-title">
-              Ideas, applications &amp; the <span>systems behind them.</span>
+              {t(t("Ideas, applications & the") + " ")}
+              <span>{t("systems behind them.")}</span>
             </h2>
           </div>
           <div className="selected-work-skyline-wrap">
             <SelectedWorkSkyline />
-            <span className="label-mono selected-work-count">03 featured</span>
+            <span className="label-mono selected-work-count">{t("03 featured")}</span>
           </div>
         </header>
 
@@ -32,19 +35,19 @@ export function SelectedWork() {
           <div className="selected-work-frame selected-work-feature-grid">
             <div className="selected-work-copy">
               <p className="label-mono selected-work-eyebrow">
-                {SNABBPROV.itemId} / {SNABBPROV.category}
+                {SNABBPROV.itemId} / {t(SNABBPROV.category)}
               </p>
               <h3 id="snabbprov-feature-title" className="selected-work-project-title">
-                {SNABBPROV.name}
+                {t(SNABBPROV.name)}
                 <span aria-hidden="true" />
               </h3>
-              <p className="selected-work-tagline">{SNABBPROV.featured.tagline}</p>
-              <p className="selected-work-description">{SNABBPROV.featured.description}</p>
+              <p className="selected-work-tagline">{t(SNABBPROV.featured.tagline)}</p>
+              <p className="selected-work-description">{t(SNABBPROV.featured.description)}</p>
               <p className="label-mono selected-work-stack">
-                {SNABBPROV.featured.stack.join(" / ")}
+                {t(SNABBPROV.featured.stack.join(" / "))}
               </p>
-              <Link to="/work" className="label-mono selected-work-cta">
-                Read the build
+              <LocalizedLink to="/work" className="label-mono selected-work-cta">
+                {t("Read the build")}
                 <svg viewBox="0 0 44 18" aria-hidden="true" focusable="false">
                   <path
                     d="M1 9h40m-7-7 7 7-7 7"
@@ -53,7 +56,7 @@ export function SelectedWork() {
                     strokeWidth="2"
                   />
                 </svg>
-              </Link>
+              </LocalizedLink>
             </div>
             <SnabbprovIllustration />
           </div>

@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useState, type CSSProperties } from "react";
 import { JourneyRail, DataPacket } from "./AccountRequestJourney";
 import { BankidPacketContents } from "./BankidPacketContents";
@@ -10,6 +11,7 @@ export function SettingsJourney({
   state: ProductTourState;
   onPause: () => void;
 }) {
+  const t = useCopy();
   const stages = settingsJourneys[s.settingsAction];
   const [inspection, setInspection] = useState<{ run: number; index: number } | null>(null);
   const index =
@@ -48,11 +50,14 @@ export function SettingsJourney({
       }
     >
       <div className="rj-heading">
-        <span>SETTINGS / {s.settingsAction.toUpperCase()}</span>
-        <span>{s.status.toUpperCase()}</span>
+        <span>
+          {t(t("SETTINGS /") + " ")}
+          {t(s.settingsAction.toUpperCase())}
+        </span>
+        <span>{t(s.status.toUpperCase())}</span>
       </div>
       <JourneyRail
-        labels={labels.map((x, i) => `${i + 1} · ${x}`)}
+        labels={labels.map((x, i) => `${i + 1} · ${t(x)}`)}
         current={Math.max(0, s.index)}
         inspected={index}
         onInspect={inspect}
@@ -62,12 +67,12 @@ export function SettingsJourney({
       </div>
       <div className="rj-focus">
         <DataPacket
-          title={stage.title}
-          label="SETTINGS"
-          caption={s.status === "paused" ? "PAUSED / INSPECTING" : "SYSTEM JOURNEY"}
+          title={t(stage.title)}
+          label={t("SETTINGS")}
+          caption={t(s.status === "paused" ? "PAUSED / INSPECTING" : "SYSTEM JOURNEY")}
         >
           <div className="rj-transform">
-            <strong>{stage.transformation}</strong>
+            <strong>{t(stage.transformation)}</strong>
           </div>
           {s.settingsAction === "reconnect" && index > 0 && (
             <BankidPacketContents kind={stage.kind} />
@@ -99,25 +104,25 @@ export function SettingsJourney({
         </DataPacket>
         <div className="rj-controls">
           <button disabled={index === 0} onClick={() => inspect(index - 1)}>
-            ← Previous detail
+            {t("← Previous detail")}
           </button>
           <button disabled={index === stages.length - 1} onClick={() => inspect(index + 1)}>
-            Next detail →
+            {t("Next detail →")}
           </button>
         </div>
       </div>
       <div className="rj-explanation" aria-live="polite">
         <div>
-          <small>CURRENT STATION</small>
-          <p>{stage.title}</p>
+          <small>{t("CURRENT STATION")}</small>
+          <p>{t(stage.title)}</p>
         </div>
         <div>
-          <small>TRANSFORMATION</small>
-          <p>{stage.transformation}</p>
+          <small>{t("TRANSFORMATION")}</small>
+          <p>{t(stage.transformation)}</p>
         </div>
         <div>
-          <small>WHY</small>
-          <p>{stage.why}</p>
+          <small>{t("WHY")}</small>
+          <p>{t(stage.why)}</p>
         </div>
       </div>
     </div>

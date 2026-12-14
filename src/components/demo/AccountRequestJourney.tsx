@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { monitoringJourney, monitoringRail } from "./monitoringJourney";
 import { MonitoringPacketContents } from "./MonitoringPacketContents";
 import { watcherJourney } from "./watcherJourney";
@@ -8,7 +9,7 @@ import { identityJourney } from "./identityJourney";
 import { IdentityPacketContents } from "./IdentityPacketContents";
 import { emailJourney } from "./emailJourney";
 import { EmailPacketContents } from "./EmailPacketContents";
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 import { accountJourney, journeyRail, type AccountData } from "./accountJourney";
 import type { ProductTourState } from "./productTourState";
 import "./request-journey.css";
@@ -30,25 +31,32 @@ export function JourneyRail({
   bankid?: boolean;
   identity?: boolean;
 }) {
+  const t = useCopy();
+  const stations = labels ?? (monitoring ? monitoringRail : bankid ? bankidRail : journeyRail);
   return (
-    <ol className="rj-rail" aria-label="Request journey stations">
-      {(labels ?? (monitoring ? monitoringRail : bankid ? bankidRail : journeyRail)).map(
-        (label, i) => (
-          <li
-            key={`${i}-${identity && i === 5 ? "Encryption" : label}`}
-            data-state={i === current ? "current" : i < current ? "complete" : "future"}
+    <ol
+      className="rj-rail"
+      aria-label={t("Request journey stations")}
+      data-idle={current < 0 ? "" : undefined}
+      style={{ "--rj-stations": stations.length } as CSSProperties}
+    >
+      {stations.map((label, i) => (
+        <li
+          key={`${i}-${identity && i === 5 ? "Encryption" : label}`}
+          data-state={i === current ? "current" : i < current ? "complete" : "future"}
+        >
+          <button
+            aria-current={i === current ? "step" : undefined}
+            aria-pressed={i === inspected}
+            onClick={() => onInspect(i)}
           >
-            <button
-              aria-current={i === current ? "step" : undefined}
-              aria-pressed={i === inspected}
-              onClick={() => onInspect(i)}
-            >
-              <span>{i < current ? "✓" : String(i + 1).padStart(2, "0")}</span>
-              {identity && i === 5 ? "Encryption" : label}
-            </button>
-          </li>
-        ),
-      )}
+            <span className="rj-node" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="rj-node-label">{t(identity && i === 5 ? "Encryption" : label)}</span>
+          </button>
+        </li>
+      ))}
     </ol>
   );
 }
@@ -65,13 +73,14 @@ export function DataPacket({
   label?: string;
   caption?: string | undefined;
 }) {
+  const t = useCopy();
   return (
     <div className="rj-packet" data-direction={returning ? "return" : "outbound"}>
       <header>
-        <span>{caption ?? (returning ? "← RESPONSE" : "→ REQUEST")}</span>
-        <span>{label}</span>
+        <span>{t(caption ?? (returning ? "← RESPONSE" : "→ REQUEST"))}</span>
+        <span>{t(label)}</span>
       </header>
-      <h3>{title}</h3>
+      <h3>{t(title)}</h3>
       <div className="rj-packet-body">{children}</div>
     </div>
   );
@@ -82,7 +91,40 @@ const body = (data: AccountData) => ({
   acceptTerms: true,
   termsVersion: "2026-demo-1",
 });
+
+function NumberedJson({ data }: { data: object }) {
+  const lines = JSON.stringify(data, null, 2).split("\n");
+  return (
+    <pre className="rj-json">
+      <code>
+        {lines.map((line, index) => {
+          const primitive = line.match(/^(\s*"[^"]+":\s*)(true|false|null)(,?)$/);
+          return (
+            <Fragment key={index}>
+              {index > 0 && "\n"}
+              <span className="rj-json-line">
+                <span className="rj-json-number" aria-hidden="true">
+                  {index + 1}
+                </span>
+                {primitive ? (
+                  <>
+                    {primitive[1]}
+                    <span className="rj-json-literal">{primitive[2]}</span>
+                    {primitive[3]}
+                  </>
+                ) : (
+                  line
+                )}
+              </span>
+            </Fragment>
+          );
+        })}
+      </code>
+    </pre>
+  );
+}
 export function SchemaCheck() {
+  const t = useCopy();
   return (
     <dl className="rj-fields">
       {[
@@ -93,9 +135,9 @@ export function SchemaCheck() {
         ["termsVersion", '"2026-demo-1"'],
       ].map(([field, rule]) => (
         <div key={field}>
-          <dt>{field}</dt>
+          <dt>{t(field)}</dt>
           <dd>
-            {rule} <b>✓</b>
+            {t(rule)} <b>✓</b>
           </dd>
         </div>
       ))}
@@ -103,28 +145,31 @@ export function SchemaCheck() {
   );
 }
 export function SecurityTransform() {
+  const t = useCopy();
   return (
     <div className="rj-transform">
       <span>
-        PASSWORD<strong>••••••••</strong>
+        {t("PASSWORD")}
+        <strong>••••••••</strong>
       </span>
       <span>↓</span>
       <span>
-        bcrypt<strong>12 rounds</strong>
+        bcrypt<strong>{t("12 rounds")}</strong>
       </span>
       <span>↓</span>
       <span>
         password_hash<strong>████████████</strong>
       </span>
-      <small>Illustrative hash · merged into persistence values</small>
+      <small>{t("Illustrative hash · merged into persistence values")}</small>
     </div>
   );
 }
 export function DatabaseOperation({ data, committed }: { data: AccountData; committed: boolean }) {
+  const t = useCopy();
   return committed ? (
     <>
       <div className="rj-db-count">
-        <span>0 demo rows</span>
+        <span>{t("0 demo rows")}</span>
         <b>INSERT → +1</b>
       </div>
       <dl className="rj-fields">
@@ -138,10 +183,10 @@ export function DatabaseOperation({ data, committed }: { data: AccountData; comm
         </div>
         <div>
           <dt>email_verified_at</dt>
-          <dd>NULL · unverified</dd>
+          <dd>{t("NULL · unverified")}</dd>
         </div>
       </dl>
-      <p>BEGIN → user + terms + verification + session → COMMIT</p>
+      <p>{t("BEGIN → user + terms + verification + session → COMMIT")}</p>
     </>
   ) : (
     <>
@@ -158,16 +203,17 @@ export function DatabaseOperation({ data, committed }: { data: AccountData; comm
           ["$4", data.lastName],
         ].map(([key, value]) => (
           <div key={key}>
-            <dt>{key} ←</dt>
-            <dd>{value}</dd>
+            <dt>{t(key)} ←</dt>
+            <dd>{t(value)}</dd>
           </div>
         ))}
       </dl>
-      <small>Values are bound separately from this SQL command.</small>
+      <small>{t("Values are bound separately from this SQL command.")}</small>
     </>
   );
 }
 function PacketContents({ kind, data }: { kind: string; data: AccountData }) {
+  const t = useCopy();
   if (kind === "schema") return <SchemaCheck />;
   if (kind === "hash") return <SecurityTransform />;
   if (kind === "sql" || kind === "database")
@@ -176,11 +222,12 @@ function PacketContents({ kind, data }: { kind: string; data: AccountData }) {
     return (
       <div className="rj-transform">
         <span>
-          Global API limiter<strong>ALLOWED ✓</strong>
+          {t("Global API limiter")}
+          <strong>{t("ALLOWED ✓")}</strong>
         </span>
         <span>↓</span>
         <span>
-          createAccountLimiter<strong>5 / 15 min / IP · ALLOWED ✓</strong>
+          createAccountLimiter<strong>{t("5 / 15 min / IP · ALLOWED ✓")}</strong>
         </span>
         <span>↓ registerSchema</span>
       </div>
@@ -191,16 +238,16 @@ function PacketContents({ kind, data }: { kind: string; data: AccountData }) {
         <p>PostgreSQL → registerUserWithSession → register</p>
         <dl className="rj-fields">
           <div>
-            <dt>App session</dt>
-            <dd>created · email unverified</dd>
+            <dt>{t("App session")}</dt>
+            <dd>{t("created · email unverified")}</dd>
           </div>
           <div>
-            <dt>HttpOnly cookies</dt>
-            <dd>access + refresh · values hidden</dd>
+            <dt>{t("HttpOnly cookies")}</dt>
+            <dd>{t("access + refresh · values hidden")}</dd>
           </div>
           <div>
-            <dt>Verification email</dt>
-            <dd>delivery attempted</dd>
+            <dt>{t("Verification email")}</dt>
+            <dd>{t("delivery attempted")}</dd>
           </div>
         </dl>
       </>
@@ -209,21 +256,19 @@ function PacketContents({ kind, data }: { kind: string; data: AccountData }) {
     return (
       <>
         <b>202 Accepted</b>
-        <pre>
-          {JSON.stringify({ success: true, data: { registration: { next: "CONTINUE" } } }, null, 2)}
-        </pre>
-        <small>Express → Next.js → React · session checked separately</small>
+        <NumberedJson data={{ success: true, data: { registration: { next: "CONTINUE" } } }} />
+        <small>{t("Express → Next.js → React · session checked separately")}</small>
       </>
     );
   if (kind === "complete")
     return (
       <div className="rj-transform">
         <span>
-          React · getSession()<strong>Unverified app session ✓</strong>
+          React · getSession()<strong>{t("Unverified app session ✓")}</strong>
         </span>
-        <span>← Back to the product</span>
-        <strong>VERIFY EMAIL</strong>
-        <small>New-account demo branch · no real account created</small>
+        <span>{t("← Back to the product")}</span>
+        <strong>{t("VERIFY EMAIL")}</strong>
+        <small>{t("New-account demo branch · no real account created")}</small>
       </div>
     );
   return (
@@ -236,8 +281,8 @@ function PacketContents({ kind, data }: { kind: string; data: AccountData }) {
         </p>
       )}
       {kind === "command" && <small>register → registerUserWithSession</small>}
-      <pre>{JSON.stringify(body(data), null, 2)}</pre>
-      {kind === "form" && <small>Form fields → one data object · password masked</small>}
+      <NumberedJson data={body(data)} />
+      {kind === "form" && <small>{t("Form fields → one data object · password masked")}</small>}
     </>
   );
 }
@@ -258,6 +303,7 @@ export function SystemExplanation({
   bankid?: boolean;
   identity?: boolean;
 }) {
+  const t = useCopy();
   const stage = (
     monitoring
       ? monitoringJourney
@@ -274,16 +320,19 @@ export function SystemExplanation({
   return (
     <div className="rj-explanation" aria-live="polite">
       <div>
-        <small>CURRENT STATION</small>
-        <p>{complete ? `${stage.title} · complete` : stage.title}</p>
+        <small>{t("CURRENT STATION")}</small>
+        <p>
+          {t(stage.title)}
+          {complete && ` · ${t("complete")}`}
+        </p>
       </div>
       <div>
-        <small>TRANSFORMATION</small>
-        <p>{stage.transformation}</p>
+        <small>{t("TRANSFORMATION")}</small>
+        <p>{t(stage.transformation)}</p>
       </div>
       <div>
-        <small>WHY</small>
-        <p>{stage.why}</p>
+        <small>{t("WHY")}</small>
+        <p>{t(stage.why)}</p>
       </div>
     </div>
   );
@@ -298,6 +347,7 @@ export function AccountRequestJourney({
   onPause: () => void;
   onReplay: () => void;
 }) {
+  const t = useCopy();
   const monitoring = state.operation === "monitoring";
   const watcher = state.operation === "watcherCreation";
   const bankid = state.operation === "providerConnection";
@@ -319,6 +369,9 @@ export function AccountRequestJourney({
   const inspecting = inspection?.run === state.run && state.status !== "running";
   const index = inspecting ? inspection.index : current;
   const stage = stages[index]!;
+  const stationSteps = stages
+    .map((step, index) => ({ step, index }))
+    .filter(({ step }) => step.rail === stage.rail);
   const begun =
     state.operation === "account" || email || identity || bankid || watcher || monitoring;
   const inspect = (i: number) => {
@@ -326,37 +379,40 @@ export function AccountRequestJourney({
     setInspection({ index: i, run: state.run });
   };
   return (
-    <div
-      className={monitoring ? "rj rj-monitoring" : "rj"}
-      style={
-        {
-          "--rj-progress": `${(stages[current]!.rail / (monitoring ? 11 : 8)) * 100}%`,
-        } as CSSProperties
-      }
-    >
-      <div className="rj-heading">
+    <div className={monitoring ? "rj rj-monitoring" : "rj"}>
+      <div
+        className="rj-heading"
+        data-background-label={monitoring ? t("Background · browser not involved") : undefined}
+      >
         <span>
-          {monitoring
-            ? "BACKGROUND MONITORING"
-            : watcher
-              ? "CREATE WATCHER"
-              : bankid
-                ? "TRAFIKVERKET / BANKID"
-                : identity
-                  ? "IDENTITY / SSN"
-                  : email
-                    ? "VERIFY EMAIL"
-                    : "CREATE ACCOUNT"}{" "}
-          / REQUEST JOURNEY
+          {t(
+            monitoring
+              ? "BACKGROUND MONITORING"
+              : watcher
+                ? "CREATE WATCHER"
+                : bankid
+                  ? "TRAFIKVERKET / BANKID"
+                  : identity
+                    ? "IDENTITY / SSN"
+                    : email
+                      ? "VERIFY EMAIL"
+                      : "CREATE ACCOUNT",
+          )}{" "}
+          <span className="rj-heading-divider" aria-hidden="true">
+            /
+          </span>{" "}
+          {t("/ REQUEST JOURNEY").replace(/^\/\s*/, "")}
         </span>
-        <span>{begun ? `${current + 1} / ${stages.length}` : "READY"}</span>
+        <span>{t(begun ? `${current + 1} / ${stages.length}` : "READY")}</span>
       </div>
       {email && (
-        <p className="rj-completed">✓ Create Account completed · same system, next request</p>
+        <p className="rj-completed">
+          {t("✓ Create Account completed · same system, next request")}
+        </p>
       )}
       {identity && (
         <p className="rj-completed">
-          ✓ Account created · Email verified · Same path, sensitive data
+          {t("✓ Account created · Email verified · Same path, sensitive data")}
         </p>
       )}
       <JourneyRail
@@ -367,35 +423,23 @@ export function AccountRequestJourney({
         inspected={stage.rail}
         onInspect={(rail) => inspect(stages.findIndex((s) => s.rail === rail))}
       />
-      <div className="rj-travel" aria-hidden="true">
-        <span />
-      </div>
       <div className="rj-focus">
-        <div className="rj-focus-label">
-          <span>{inspecting ? "INSPECTING" : "CURRENT TRANSFORMATION"}</span>
-          <span>
-            {state.status === "paused"
-              ? "PAUSED"
-              : begun
-                ? state.status === "complete"
-                  ? "COMPLETE"
-                  : "PROCESSING"
-                : "SUBMIT THE FORM TO BEGIN"}
-          </span>
-        </div>
-        <div className="rj-station-tabs" aria-label="Transformation steps">
-          {stages.map(
-            (s, i) =>
-              s.rail === stage.rail && (
-                <button key={s.title} aria-pressed={i === index} onClick={() => inspect(i)}>
-                  {s.title}
-                </button>
-              ),
-          )}
-        </div>
+        {stationSteps.length > 1 && (
+          <div className="rj-station-tabs" role="group" aria-label={t("Transformation steps")}>
+            {stationSteps.map(({ step, index: stepIndex }) => (
+              <button
+                key={step.title}
+                aria-pressed={stepIndex === index}
+                onClick={() => inspect(stepIndex)}
+              >
+                {t(step.title)}
+              </button>
+            ))}
+          </div>
+        )}
         <DataPacket
-          title={stage.kind === "command" ? "CREATE ACCOUNT COMMAND" : stage.title}
-          label={
+          title={t(stage.kind === "command" ? "CREATE ACCOUNT COMMAND" : stage.title)}
+          label={t(
             monitoring
               ? "FIRST CHECK / 06"
               : watcher
@@ -406,16 +450,18 @@ export function AccountRequestJourney({
                     ? "IDENTITY / 03"
                     : email
                       ? "VERIFY EMAIL / 02"
-                      : "ACCOUNT / 01"
-          }
+                      : "ACCOUNT / 01",
+          )}
           returning={!monitoring && stage.rail >= 7}
-          caption={
+          caption={t(
             monitoring
               ? stage.rail === 11
                 ? "← PERSISTED STATE READ"
                 : "→ BACKGROUND WORK"
-              : undefined
-          }
+              : inspecting
+                ? "INSPECTING"
+                : "CURRENT TRANSFORMATION",
+          )}
         >
           {monitoring ? (
             <MonitoringPacketContents kind={stage.kind} config={state.watcher} />
@@ -433,10 +479,10 @@ export function AccountRequestJourney({
         </DataPacket>
         <div className="rj-controls">
           <button disabled={index === 0} onClick={() => inspect(index - 1)}>
-            ← Previous detail
+            {t("← Previous detail")}
           </button>
           <button disabled={index === stages.length - 1} onClick={() => inspect(index + 1)}>
-            Next detail →
+            {t("Next detail →")}
           </button>
           {begun && (
             <button
@@ -445,17 +491,19 @@ export function AccountRequestJourney({
                 onReplay();
               }}
             >
-              {monitoring
-                ? "Replay first check"
-                : watcher
-                  ? "Replay watcher"
-                  : bankid
-                    ? "Replay connection"
-                    : identity
-                      ? "Replay identity"
-                      : email
-                        ? "Replay verification"
-                        : "Replay account"}
+              {t(
+                monitoring
+                  ? "Replay first check"
+                  : watcher
+                    ? "Replay watcher"
+                    : bankid
+                      ? "Replay connection"
+                      : identity
+                        ? "Replay identity"
+                        : email
+                          ? "Replay verification"
+                          : "Replay account",
+              )}
             </button>
           )}
         </div>

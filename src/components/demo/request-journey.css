@@ -40,7 +40,7 @@
   position: relative;
   color: var(--muted-foreground);
 }
-.rj-rail button span {
+.rj-rail .rj-node {
   display: block;
   margin: 0 auto 8px;
   width: 25px;
@@ -52,12 +52,12 @@
   color: var(--foreground);
   font-weight: 600;
 }
-.rj-rail [data-state="current"] span {
+.rj-rail [data-state="current"] .rj-node {
   background: var(--primary);
   color: white;
   border-color: var(--primary);
 }
-.rj-rail [data-state="complete"] span {
+.rj-rail [data-state="complete"] .rj-node {
   color: var(--foreground);
 }
 .rj-focus {

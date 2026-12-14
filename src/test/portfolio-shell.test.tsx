@@ -40,6 +40,7 @@ describe("global portfolio shell", () => {
     ).toEqual([
       "mailto:easwork10@gmail.com",
       "https://www.linkedin.com/in/eas-alghiad-82a508259/",
+      "https://github.com/easwork10-bot",
       "tel:+46724427800",
     ]);
     expect(Array.from(shell!.children, (element) => element.tagName)).toEqual([

@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId } from "react";
 import "./work-ending-transition.css";
 
@@ -166,6 +167,7 @@ function SignalTrace() {
 }
 
 export function WorkEndingTransition() {
+  const t = useCopy();
   return (
     <div className="work-ending">
       <WorkBoundary />
@@ -177,13 +179,15 @@ export function WorkEndingTransition() {
       <div className="work-ending__inner">
         <div className="work-ending__annotation">
           <p className="work-ending__title">
-            Project trace <span aria-hidden="true">/</span> <strong>End</strong>
+            {t(t("Project trace") + " ")}
+            <span aria-hidden="true">/</span> <strong>{t("End")}</strong>
           </p>
-          <p className="work-ending__summary">End of Work showcase</p>
+          <p className="work-ending__summary">{t("End of Work showcase")}</p>
         </div>
         <SignalTrace />
         <p className="work-ending__status" aria-hidden="true">
-          Signal resolved <span>[ ✓ ]</span>
+          {t(t("Signal resolved") + " ")}
+          <span>[ ✓ ]</span>
         </p>
       </div>
       <VoxelSculpture />

@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId, type CSSProperties } from "react";
 import { AcademicExperienceDrafting, AcademicExperiencePlates } from "./AcademicExperienceArtwork";
 import { AcademicHighlight } from "./AcademicHighlight";
@@ -31,6 +32,7 @@ const geometry = {
 } as CSSProperties;
 
 export function AcademicToExperienceTransition() {
+  const t = useCopy();
   const id = useId();
   const lightSide = `${id}-light`;
 
@@ -43,7 +45,7 @@ export function AcademicToExperienceTransition() {
           viewBox={`0 0 ${width} ${height}`}
           focusable="false"
           role="group"
-          aria-label="Interactive transition slabs"
+          aria-label={t("Interactive transition slabs")}
         >
           <defs>
             <clipPath id={lightSide}>

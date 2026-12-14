@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useState, type CSSProperties } from "react";
 import { DataPacket, JourneyRail } from "./AccountRequestJourney";
 import { productTourNodes } from "./tourArchitecture";
@@ -13,6 +14,7 @@ export function ActionRequestJourney({
   onPause: () => void;
   onReplay: () => void;
 }) {
+  const t = useCopy();
   const [inspection, setInspection] = useState<{ run: number; index: number } | null>(null);
   const steps = state.steps;
   const current = Math.max(0, Math.min(state.index, steps.length - 1));
@@ -35,8 +37,12 @@ export function ActionRequestJourney({
       }
     >
       <div className="rj-heading">
-        <span>{isProductRead ? state.view : definition.availableActions[0]} / System journey</span>
-        <span>{state.status === "complete" ? "COMPLETE" : `${current + 1} / ${steps.length}`}</span>
+        <span>
+          {t(isProductRead ? state.view : definition.availableActions[0])} {t("/ System journey")}
+        </span>
+        <span>
+          {t(state.status === "complete" ? "COMPLETE" : `${current + 1} / ${steps.length}`)}
+        </span>
       </div>
       <JourneyRail
         labels={steps.map((item) => station(item.node))}
@@ -49,55 +55,61 @@ export function ActionRequestJourney({
       </div>
       <div className="rj-focus">
         <div className="rj-focus-label">
-          <span>CURRENT TRANSFORMATION</span>
-          <span>{state.status}</span>
+          <span>{t("CURRENT TRANSFORMATION")}</span>
+          <span>{t(state.status)}</span>
         </div>
         <div className="rj-station-tabs">
-          <span>{step?.label ?? "Product state"}</span>
+          <span>{t(step?.label ?? "Product state")}</span>
         </div>
         <DataPacket
-          title={step?.label ?? "Ready"}
-          label="SYSTEM JOURNEY"
-          caption={step ? station(step.node) : "PRODUCT"}
+          title={t(step?.label ?? "Ready")}
+          label={t("SYSTEM JOURNEY")}
+          caption={t(step ? station(step.node) : "PRODUCT")}
         >
-          <p>{step?.event ?? definition.activityContent.system}</p>
+          <p>{t(step?.event ?? definition.activityContent.system)}</p>
           {step && (
             <dl className="rj-fields">
               <div>
-                <dt>Responsibility</dt>
-                <dd>{station(step.node)}</dd>
+                <dt>{t("Responsibility")}</dt>
+                <dd>{t(station(step.node))}</dd>
               </div>
               <div>
-                <dt>Operation</dt>
-                <dd>{step.token}</dd>
+                <dt>{t("Operation")}</dt>
+                <dd>{t(step.token)}</dd>
               </div>
             </dl>
           )}
           {state.operation === "availability" && (
             <dl className="rj-fields">
               <div>
-                <dt>Previous snapshot</dt>
-                <dd>{state.previousSlots.length || state.slots.length} times</dd>
-              </div>
-              <div>
-                <dt>Current snapshot</dt>
+                <dt>{t("Previous snapshot")}</dt>
                 <dd>
-                  {state.status === "complete" ? `${state.slots.length} times` : "Processing"}
+                  {state.previousSlots.length || state.slots.length} {t("times")}
                 </dd>
               </div>
               <div>
-                <dt>Added</dt>
-                <dd>{state.status === "complete" ? state.added.length : "Comparing"}</dd>
+                <dt>{t("Current snapshot")}</dt>
+                <dd>
+                  {t(
+                    state.status === "complete"
+                      ? t("{count} times", { count: state.slots.length })
+                      : t("Processing"),
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt>{t("Added")}</dt>
+                <dd>{t(state.status === "complete" ? state.added.length : "Comparing")}</dd>
               </div>
             </dl>
           )}
         </DataPacket>
         <div className="rj-controls">
           <button disabled={index === 0} onClick={() => inspect(index - 1)}>
-            ← Previous detail
+            {t("← Previous detail")}
           </button>
           <button disabled={index >= steps.length - 1} onClick={() => inspect(index + 1)}>
-            Next detail →
+            {t("Next detail →")}
           </button>
           <button
             onClick={() => {
@@ -105,25 +117,27 @@ export function ActionRequestJourney({
               onReplay();
             }}
           >
-            Replay journey
+            {t("Replay journey")}
           </button>
         </div>
       </div>
       <div className="rj-explanation" aria-live="polite">
         <div>
-          <small>CURRENT STATION</small>
-          <p>{step ? station(step.node) : "Product"}</p>
+          <small>{t("CURRENT STATION")}</small>
+          <p>{t(step ? station(step.node) : "Product")}</p>
         </div>
         <div>
-          <small>TRANSFORMATION</small>
-          <p>{step?.label ?? definition.activityContent.system}</p>
+          <small>{t("TRANSFORMATION")}</small>
+          <p>{t(step?.label ?? definition.activityContent.system)}</p>
         </div>
         <div>
-          <small>WHY</small>
+          <small>{t("WHY")}</small>
           <p>
-            {isProductRead
-              ? "Read the signed-in user's saved product state without starting a provider check."
-              : definition.activityContent.why}
+            {t(
+              isProductRead
+                ? "Read the signed-in user's saved product state without starting a provider check."
+                : definition.activityContent.why,
+            )}
           </p>
         </div>
       </div>

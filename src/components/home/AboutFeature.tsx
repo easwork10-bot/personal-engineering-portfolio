@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId, useState } from "react";
 import { SectionLabel } from "@/components/typography";
 import { ABOUT_AREAS, EDUCATION, PERSON, SECTIONS, type AboutArea } from "@/content/portfolio";
@@ -21,6 +22,7 @@ const artworkDetails: Record<AboutArea, string> = {
 };
 
 export function AboutFeature() {
+  const t = useCopy();
   const artworkId = useId();
   const [selectedArea, setSelectedArea] = useState<AboutArea | null>(null);
   const [previewArea, setPreviewArea] = useState<AboutArea | null>(null);
@@ -31,25 +33,25 @@ export function AboutFeature() {
       <div className="about-feature__layout">
         <div className="about-feature__story">
           <h2 id="about-feature-title" className="sr-only">
-            {SECTIONS.about.label}
+            {t(SECTIONS.about.label)}
           </h2>
           <div aria-hidden="true">
             <SectionLabel index={SECTIONS.about.sectionId} className="about-feature__label">
-              {SECTIONS.about.label}
+              {t(SECTIONS.about.label)}
             </SectionLabel>
           </div>
           <p className="about-feature__title">
-            {PERSON.about.opening} <span>{PERSON.about.curiosity}</span>
+            {t(PERSON.about.opening)} <span>{t(PERSON.about.curiosity)}</span>
           </p>
           <div className="about-feature__description">
-            <p>{PERSON.about.exploration}</p>
-            <p>{PERSON.about.approach}</p>
+            <p>{t(PERSON.about.exploration)}</p>
+            <p>{t(PERSON.about.approach)}</p>
           </div>
           <dl className="about-feature__facts">
             {educationFacts.map(({ label, value }) => (
               <div key={label}>
-                <dt className="label-mono">{label}</dt>
-                <dd>{value}</dd>
+                <dt className="label-mono">{t(label)}</dt>
+                <dd>{t(value)}</dd>
               </div>
             ))}
           </dl>
@@ -61,7 +63,7 @@ export function AboutFeature() {
           />
         </div>
         <div className="about-feature__areas">
-          <h3 className="label-mono">Engineering areas</h3>
+          <h3 className="label-mono">{t("Engineering areas")}</h3>
           <ol role="list" className="about-feature__area-list">
             {ABOUT_AREAS.map((area, index) => (
               <li key={area}>
@@ -85,13 +87,18 @@ export function AboutFeature() {
                   <span className="label-mono about-feature__area-number" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span>{area}</span>
+                  <span>{t(area)}</span>
                 </button>
               </li>
             ))}
           </ol>
           <span className="sr-only" role="status">
-            {selectedArea && `Highlighted in the illustration: ${artworkDetails[selectedArea]}.`}
+            {t(
+              selectedArea &&
+                t("Highlighted in the illustration: {detail}.", {
+                  detail: t(artworkDetails[selectedArea]),
+                }),
+            )}
           </span>
         </div>
       </div>

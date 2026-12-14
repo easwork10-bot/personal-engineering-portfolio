@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { FLYTTRADAR } from "@/content/portfolio";
 import { ProjectDemoLanding } from "../demo/ProjectDemoLanding";
@@ -56,32 +57,35 @@ const LAST = stages.length - 1;
 /* ---------- Stage visuals: one focal transformation at a time ---------- */
 
 function Row({ k, v, tone }: { k: string; v: ReactNode; tone?: "changed" | "muted" }) {
+  const t = useCopy();
   return (
     <div className={`frd-row ${tone ?? ""}`}>
-      <dt>{k}</dt>
-      <dd>{v}</dd>
+      <dt>{t(k)}</dt>
+      <dd>{t(v)}</dd>
     </div>
   );
 }
 
 function SourceView() {
+  const t = useCopy();
   return (
     <div className="frd-viz">
       <div className="frd-viz-head">
-        <span>source record · as published</span>
-        <span>trace DEMO-001</span>
+        <span>{t("source record · as published")}</span>
+        <span>{t("trace DEMO-001")}</span>
       </div>
       <dl className="frd-rows raw">
         <Row k="addressText" v={<q>Kvarngatan 12</q>} />
-        <Row k="sourceStatus" v={<q>published</q>} />
+        <Row k="sourceStatus" v={<q>{t("published")}</q>} />
         <Row k="rentString" v={<q>9 450 kr</q>} />
       </dl>
-      <p className="frd-note">Strings, source-specific field names.</p>
+      <p className="frd-note">{t("Strings, source-specific field names.")}</p>
     </div>
   );
 }
 
 function NormalizeView() {
+  const t = useCopy();
   const map = [
     ["addressText", "address", "Kvarngatan 12"],
     ["sourceStatus", "status", "published"],
@@ -91,17 +95,17 @@ function NormalizeView() {
   return (
     <div className="frd-viz">
       <div className="frd-viz-head">
-        <span>source field</span>
-        <span>canonical field</span>
+        <span>{t("source field")}</span>
+        <span>{t("canonical field")}</span>
       </div>
       <ol className="frd-map-rows">
         {map.map(([from, to, value], i) => (
           <li key={to} style={{ animationDelay: `${i * 70}ms` }}>
-            <span className="from">{from}</span>
+            <span className="from">{t(from)}</span>
             <span className="arrow" aria-hidden="true" />
             <span className="to">
-              {to}
-              <b>{value}</b>
+              {t(to)}
+              <b>{t(value)}</b>
             </span>
           </li>
         ))}
@@ -111,11 +115,12 @@ function NormalizeView() {
 }
 
 function RevisionView() {
+  const t = useCopy();
   return (
     <div className="frd-viz">
       <div className="frd-rev">
         <div>
-          <span className="frd-rev-tag">REV-001 · previous</span>
+          <span className="frd-rev-tag">{t("REV-001 · previous")}</span>
           <dl className="frd-rows">
             <Row k="address" v="Kvarngatan 12" tone="muted" />
             <Row k="status" v="published" tone="muted" />
@@ -123,7 +128,7 @@ function RevisionView() {
           </dl>
         </div>
         <div>
-          <span className="frd-rev-tag current">REV-002 · current</span>
+          <span className="frd-rev-tag current">{t("REV-002 · current")}</span>
           <dl className="frd-rows">
             <Row k="address" v="Kvarngatan 12" tone="muted" />
             <Row k="status" v="published" tone="muted" />
@@ -132,13 +137,15 @@ function RevisionView() {
         </div>
       </div>
       <p className="frd-note">
-        changed: <strong>rent</strong> · unchanged fields are not new signals.
+        {t(t("changed:") + " ")}
+        <strong>{t("rent")}</strong> {t("· unchanged fields are not new signals.")}
       </p>
     </div>
   );
 }
 
 function EventView() {
+  const t = useCopy();
   return (
     <div className="frd-viz">
       <div className="frd-event">
@@ -148,44 +155,46 @@ function EventView() {
           <Row k="revision" v="REV-002" />
         </dl>
       </div>
-      <div className="frd-lineage" aria-label="Event links back to revision REV-002">
-        <span>EVENT</span>
+      <div className="frd-lineage" aria-label={t("Event links back to revision REV-002")}>
+        <span>{t("EVENT")}</span>
         <i aria-hidden="true" />
         <span>REV-002</span>
         <i aria-hidden="true" />
-        <span>SOURCE · DEMO-001</span>
+        <span>{t("SOURCE · DEMO-001")}</span>
       </div>
     </div>
   );
 }
 
 function SignalView() {
+  const t = useCopy();
   return (
     <div className="frd-viz frd-split">
-      <section className="frd-observed" aria-label="Observed facts">
-        <span className="frd-kind">Observed · fact</span>
+      <section className="frd-observed" aria-label={t("Observed facts")}>
+        <span className="frd-kind">{t("Observed · fact")}</span>
         <ul>
-          <li>source record changed</li>
-          <li>revision timestamp</li>
+          <li>{t("source record changed")}</li>
+          <li>{t("revision timestamp")}</li>
         </ul>
       </section>
       <div className="frd-infer" aria-hidden="true">
-        <span>inference</span>
+        <span>{t("inference")}</span>
       </div>
-      <section className="frd-derived" aria-label="Derived signal">
-        <span className="frd-kind">Derived · inferred</span>
+      <section className="frd-derived" aria-label={t("Derived signal")}>
+        <span className="frd-kind">{t("Derived · inferred")}</span>
         <ul>
-          <li>candidate signal created</li>
+          <li>{t("candidate signal created")}</li>
         </ul>
-        <p>Not a confirmed move.</p>
+        <p>{t("Not a confirmed move.")}</p>
       </section>
     </div>
   );
 }
 
 function Segments({ value, max = 3 }: { value: number; max?: number }) {
+  const t = useCopy();
   return (
-    <span className="frd-seg" aria-label={`${value} of ${max}`}>
+    <span className="frd-seg" aria-label={t("{id} of {total}", { id: value, total: max })}>
       {Array.from({ length: max }, (_, i) => (
         <i key={i} className={i < value ? "on" : ""} />
       ))}
@@ -194,6 +203,7 @@ function Segments({ value, max = 3 }: { value: number; max?: number }) {
 }
 
 function ScoreView() {
+  const t = useCopy();
   const inputs = [
     ["Evidence", 3],
     ["Timing", 2],
@@ -204,7 +214,7 @@ function ScoreView() {
       <dl className="frd-score-inputs">
         {inputs.map(([k, v]) => (
           <div key={k}>
-            <dt>{k}</dt>
+            <dt>{t(k)}</dt>
             <dd>
               <Segments value={v} />
               <span>{v} / 3</span>
@@ -214,7 +224,7 @@ function ScoreView() {
       </dl>
       <div className="frd-score">
         <div className="frd-score-head">
-          <span>Demo FlyttScore</span>
+          <span>{t("Demo FlyttScore")}</span>
           <strong>78</strong>
         </div>
         <div className="frd-scale" aria-hidden="true">
@@ -224,16 +234,17 @@ function ScoreView() {
           ))}
         </div>
         <div className="frd-scale-labels" aria-hidden="true">
-          <span>lower priority</span>
-          <span>higher priority</span>
+          <span>{t("lower priority")}</span>
+          <span>{t("higher priority")}</span>
         </div>
-        <p className="frd-note">Relative prioritisation · not a probability.</p>
+        <p className="frd-note">{t("Relative prioritisation · not a probability.")}</p>
       </div>
     </div>
   );
 }
 
 function RadarView() {
+  const t = useCopy();
   return (
     <div className="frd-viz">
       <dl className="frd-rows">
@@ -242,7 +253,7 @@ function RadarView() {
         <Row k="evidence" v="3" />
         <Row k="trace" v="DEMO-001" />
       </dl>
-      <p className="frd-note">Placed on the radar. Traceable back to its source record.</p>
+      <p className="frd-note">{t("Placed on the radar. Traceable back to its source record.")}</p>
     </div>
   );
 }
@@ -260,16 +271,17 @@ const VIEWS = [
 /* ---------- Map ---------- */
 
 function RadarMap({ stage }: { stage: number }) {
+  const t = useCopy();
   const located = stage >= 1;
   const onRadar = stage === LAST;
   return (
     <div
       className={`frd-map stage-${stage}`}
-      aria-label={
+      aria-label={t(
         onRadar
           ? "Illustrative geographic radar with one selected signal at Kvarngatan"
-          : "Illustrative geographic radar; the traced record is not yet a radar signal"
-      }
+          : "Illustrative geographic radar; the traced record is not yet a radar signal",
+      )}
       role="img"
     >
       <svg viewBox="0 0 640 420" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
@@ -291,10 +303,10 @@ function RadarMap({ stage }: { stage: number }) {
         <path className="frd-road faint" d="M470 0 C430 120 450 230 560 420" />
         <g className="frd-place">
           <text x="72" y="64">
-            NORTH DISTRICT
+            {t("NORTH DISTRICT")}
           </text>
           <text x="440" y="392">
-            SOUTH DISTRICT
+            {t("SOUTH DISTRICT")}
           </text>
         </g>
         <circle className="frd-context" cx="165" cy="260" r="3.5" />
@@ -313,10 +325,12 @@ function RadarMap({ stage }: { stage: number }) {
       </svg>
       <div className="frd-map-state">
         <span>
-          {onRadar ? "On radar" : located ? "Located · not yet a signal" : "Unlocated · raw text"}
+          {t(
+            onRadar ? "On radar" : located ? "Located · not yet a signal" : "Unlocated · raw text",
+          )}
         </span>
       </div>
-      <span className="frd-map-caption">Illustrative geography · demo data</span>
+      <span className="frd-map-caption">{t("Illustrative geography · demo data")}</span>
     </div>
   );
 }
@@ -324,6 +338,7 @@ function RadarMap({ stage }: { stage: number }) {
 /* ---------- Shell ---------- */
 
 export function FlyttRadarSignalDemo() {
+  const t = useCopy();
   const [started, setStarted] = useState(false);
   const [stage, setStage] = useState(0);
   const [replayKey, setReplayKey] = useState(0);
@@ -348,23 +363,31 @@ export function FlyttRadarSignalDemo() {
     <div className="frd-shell">
       {!started && (
         <ProjectDemoLanding
-          eyebrow={`${FLYTTRADAR.itemId} / ${FLYTTRADAR.name}`}
-          title={FLYTTRADAR.name}
+          eyebrow={t(`${FLYTTRADAR.itemId} / ${FLYTTRADAR.name}`)}
+          title={t(FLYTTRADAR.name)}
           type="SIGNAL INVESTIGATION DEMO"
-          description="Follow one public-data observation from source ingestion to prioritised radar signal."
-          note="ILLUSTRATIVE DEMO DATA"
-          actionLabel="START SIGNAL TRACE →"
+          description={t(
+            "Follow one public-data observation from source ingestion to prioritised radar signal.",
+          )}
+          note={t("ILLUSTRATIVE DEMO DATA")}
+          actionLabel={t("START SIGNAL TRACE →")}
           onStart={() => setStarted(true)}
         />
       )}
 
       {started ? (
-        <section className="frd-workspace" aria-label="FlyttRadar signal investigation workspace">
+        <section
+          className="frd-workspace"
+          aria-label={t("FlyttRadar signal investigation workspace")}
+        >
           <div className="frd-toolbar">
-            <span>SIGNAL TRACE / {stages[stage]![0]}</span>
+            <span>
+              {t(t("SIGNAL TRACE /") + " ")}
+              {t(stages[stage]![0])}
+            </span>
             <div>
-              <button onClick={() => setReplayKey((key) => key + 1)}>Replay</button>
-              <button onClick={() => setStage(0)}>Reset</button>
+              <button onClick={() => setReplayKey((key) => key + 1)}>{t("Replay")}</button>
+              <button onClick={() => setStage(0)}>{t("Reset")}</button>
             </div>
           </div>
           <div className="frd-main">
@@ -374,24 +397,24 @@ export function FlyttRadarSignalDemo() {
             <article className="frd-inspector" aria-live="polite">
               <header className="frd-inspector-head">
                 <span className="frd-stage">
-                  {String(stage + 1).padStart(2, "0")} · {stages[stage]![0]}
+                  {t(String(stage + 1).padStart(2, "0"))} · {t(stages[stage]![0])}
                 </span>
-                <span className="frd-label">{current.label}</span>
+                <span className="frd-label">{t(current.label)}</span>
               </header>
-              <h2>{current.title}</h2>
+              <h2>{t(current.title)}</h2>
               <div key={`${stage}-${replayKey}`} className="frd-viz-wrap">
                 <View />
               </div>
               <footer className="frd-why">
-                <small>Why</small>
-                <p>{current.why}</p>
+                <small>{t("Why")}</small>
+                <p>{t(current.why)}</p>
               </footer>
             </article>
           </div>
 
           <nav
             className="frd-pipeline"
-            aria-label="Signal trace stages"
+            aria-label={t("Signal trace stages")}
             style={{ ["--frd-progress" as string]: `${(stage / LAST) * 100}%` }}
           >
             <div className="frd-track" aria-hidden="true">
@@ -406,8 +429,8 @@ export function FlyttRadarSignalDemo() {
                 onClick={() => go(index)}
               >
                 <span className="n">{String(index + 1).padStart(2, "0")}</span>
-                <span className="l">{label}</span>
-                <span className="h">{hint}</span>
+                <span className="l">{t(label)}</span>
+                <span className="h">{t(hint)}</span>
               </button>
             ))}
           </nav>
@@ -415,15 +438,16 @@ export function FlyttRadarSignalDemo() {
           <div className="frd-controls">
             <div className="frd-prev">
               <button disabled={stage === 0} onClick={() => go(stage - 1)}>
-                ← Previous
+                {t("← Previous")}
               </button>
             </div>
             <div className="frd-trace">
-              Trace <strong>DEMO-001</strong> · one record
+              {t(t("Trace") + " ")}
+              <strong>DEMO-001</strong> {t("· one record")}
             </div>
             <div className="frd-next">
               <button className="next" disabled={stage === LAST} onClick={() => go(stage + 1)}>
-                Next stage →
+                {t("Next stage →")}
               </button>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import type { ReactNode } from "react";
 import { Layers2, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,7 @@ export function BrowserFrame({
   children: ReactNode;
   className?: string;
 }) {
+  const t = useCopy();
   return (
     <div className={cn("overflow-hidden rounded-md border bg-surface", className)}>
       <div className="browser-frame__toolbar flex items-center gap-3 border-b bg-background px-4 py-2.5">
@@ -22,10 +24,10 @@ export function BrowserFrame({
           <span className="h-2.5 w-2.5 rounded-full bg-border" />
         </div>
         <div className="browser-frame__location label-mono flex-1 truncate rounded-xs bg-surface px-3 py-1 text-[10px] text-muted-foreground">
-          {url}
+          {t(url)}
         </div>
       </div>
-      {children}
+      {t(children)}
     </div>
   );
 }
@@ -36,64 +38,65 @@ const SLOT_STATES = ["none", "open", "new"] as const;
 
 /** Snabbprov concept UI — illustrative layout, not real data. */
 export function SnabbprovPreview() {
+  const t = useCopy();
   return (
     <figure className="sp-browser-preview">
-      <BrowserFrame url="snabbprov / bevakningar" className="sp-browser-preview__frame">
+      <BrowserFrame url="snabbprov / watchers" className="sp-browser-preview__frame">
         <div className="sp-browser-preview__viewport">
           <div className="sp-browser-preview__sidebar">
             <p className="sp-browser-preview__mark" aria-hidden="true">
               SP<span>/</span>
             </p>
-            <ul lang="sv" role="list">
-              {["Bevakningar", "Tider", "Notiser", "Konto"].map((label) => (
-                <li key={label}>{label}</li>
+            <ul role="list">
+              {["Watchers", "Times", "Notifications", "Account"].map((label) => (
+                <li key={label}>{t(label)}</li>
               ))}
             </ul>
           </div>
 
           <div className="sp-browser-preview__content">
             <header className="sp-browser-preview__heading">
-              <p className="sp-browser-preview__eyebrow">Watcher</p>
-              <h2 lang="sv">Körprov B · Ditt provområde</h2>
+              <p className="sp-browser-preview__eyebrow">{t("Watcher")}</p>
+              <h2>{t("Driving test B · Your test area")}</h2>
             </header>
 
             <ul
               className="sp-browser-preview__statuses"
               role="list"
-              aria-label="Example watcher status"
+              aria-label={t("Example watcher status")}
             >
               <li className="sp-browser-preview__status">
                 <span className="sp-browser-preview__status-dot" aria-hidden="true" />
                 <div>
-                  <strong>Polling</strong>
-                  <small lang="sv">Aktiv</small>
+                  <strong>{t("Polling")}</strong>
+                  <small>{t("Active")}</small>
                 </div>
               </li>
               <li className="sp-browser-preview__status">
                 <Layers2 className="sp-browser-preview__lock" aria-hidden="true" />
                 <div>
-                  <strong>Lock</strong>
+                  <strong>{t("Lock")}</strong>
                   <small>Redis</small>
                 </div>
               </li>
               <li className="sp-browser-preview__status">
                 <Mail aria-hidden="true" />
                 <div>
-                  <strong>Email</strong>
-                  <small>Notify</small>
+                  <strong>{t("Email")}</strong>
+                  <small>{t("Notify")}</small>
                 </div>
               </li>
             </ul>
 
             <div className="sp-browser-preview__snapshot">
               <p className="sp-browser-preview__snapshot-label">
-                <span>Snapshot / 4 weeks</span>
-                <span className="sp-browser-preview__diff">Diff vs previous</span>
+                <span>{t("Snapshot / 4 weeks")}</span>
+                <span className="sp-browser-preview__diff">{t("Diff vs previous")}</span>
               </p>
               <div
                 className="sp-browser-preview__grid"
                 role="img"
-                aria-label="Example availability grid with four weeks of illustrative states"
+                aria-label={t("Example availability grid with four weeks of illustrative states")}
               >
                 {GRID.map((state, index) => (
                   <span
@@ -106,7 +109,7 @@ export function SnabbprovPreview() {
               <ul
                 className="sp-browser-preview__legend"
                 role="list"
-                aria-label="Availability legend"
+                aria-label={t("Availability legend")}
               >
                 {(["New", "Open", "None"] as const).map((label) => (
                   <li key={label}>
@@ -115,7 +118,7 @@ export function SnabbprovPreview() {
                       data-state={label.toLowerCase()}
                       aria-hidden="true"
                     />
-                    {label}
+                    {t(label)}
                   </li>
                 ))}
               </ul>
@@ -124,7 +127,7 @@ export function SnabbprovPreview() {
         </div>
       </BrowserFrame>
       <figcaption className="sp-browser-preview__caption">
-        Concept preview · Illustrative data
+        {t("Concept preview · Illustrative data")}
       </figcaption>
     </figure>
   );

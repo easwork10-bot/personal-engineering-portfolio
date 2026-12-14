@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { Fragment, memo, useId, useState } from "react";
 import { cn } from "@/lib/utils";
 import "./ai-lab-map.css";
@@ -41,6 +42,7 @@ const supportRows = [
 
 /** Dark system map for the AI lab: agents → MCP / router → local + cloud models. */
 export function AiLabMap({ variant = "default" }: { variant?: "default" | "feature" }) {
+  const t = useCopy();
   const feature = variant === "feature";
   const [selected, select] = useState<PanelName>("OmniRoute");
   const group = feature ? "ai-lab-map__group" : "flex flex-col gap-3";
@@ -57,7 +59,7 @@ export function AiLabMap({ variant = "default" }: { variant?: "default" | "featu
         <Fragment key={name}>
           {index > 0 && <Arrow feature={feature} />}
           <div className={group}>
-            <div className={cn("label-mono", groupLabel)}>{name}</div>
+            <div className={cn("label-mono", groupLabel)}>{t(name)}</div>
             {panels.map((panel) => (
               <SystemPanel
                 key={panel.name}
@@ -79,7 +81,8 @@ export function AiLabMap({ variant = "default" }: { variant?: "default" | "featu
       >
         {supportRows.map(([label, value]) => (
           <span key={label}>
-            {label} {feature ? <span className="ai-lab-map__separator">/</span> : "/"} {value}
+            {t(label)} {t(feature ? <span className="ai-lab-map__separator">/</span> : "/")}{" "}
+            {t(value)}
           </span>
         ))}
       </div>
@@ -98,6 +101,7 @@ const SystemPanel = memo(function SystemPanel({
   onSelect: ((name: PanelName) => void) | undefined;
   selected: boolean;
 }) {
+  const t = useCopy();
   const descriptionId = useId();
   const interactive = !!onSelect;
   const router = panel.name === "OmniRoute";
@@ -105,12 +109,12 @@ const SystemPanel = memo(function SystemPanel({
   const content = (
     <>
       <span className={cn("label-mono flex justify-between", interactive && "gap-2")}>
-        <span>{panel.name}</span>
+        <span>{t(panel.name)}</span>
         {qualifier && (
           <span
             className={interactive ? "ai-lab-map__qualifier" : router ? "opacity-60" : "opacity-50"}
           >
-            {qualifier}
+            {t(qualifier)}
           </span>
         )}
       </span>
@@ -125,7 +129,7 @@ const SystemPanel = memo(function SystemPanel({
               : "mt-2 text-sm opacity-60",
         )}
       >
-        {panel.description}
+        {t(panel.description)}
       </span>
     </>
   );
@@ -134,7 +138,7 @@ const SystemPanel = memo(function SystemPanel({
     <button
       type="button"
       className="ai-lab-map__panel"
-      aria-label={panel.name}
+      aria-label={t(panel.name)}
       aria-describedby={descriptionId}
       aria-pressed={selected}
       onClick={() => onSelect(panel.name)}

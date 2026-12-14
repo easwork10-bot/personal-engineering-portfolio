@@ -1,3 +1,4 @@
+import { useCopy, useLocale } from "@/i18n/use-copy";
 import { THESIS } from "@/content/portfolio";
 import { AcademicResearchProcess } from "./AcademicResearchProcess";
 import { AcademicTerrainRelief } from "./AcademicTerrainRelief";
@@ -35,6 +36,8 @@ function MethodStripOutline() {
 }
 
 export function AcademicStudyDetails() {
+  const t = useCopy();
+  const swedish = useLocale() === "sv";
   return (
     <section
       id="study-details"
@@ -53,12 +56,14 @@ export function AcademicStudyDetails() {
           <div className="academic-study__overview">
             <div className="academic-study__copy">
               <h2 id="study-title">
-                <span>Research</span>{" "}
+                <span>{swedish ? "Forsknings" : "Research"}</span>
+                {swedish ? "" : " "}
                 <span>
-                  Methods<span className="academic-study__period">.</span>
+                  {swedish ? "metoder" : "Methods"}
+                  <span className="academic-study__period">.</span>
                 </span>
               </h2>
-              <p>{THESIS.methodsDescription}</p>
+              <p>{t(THESIS.methodsDescription)}</p>
             </div>
             <div className="academic-study__terrain">
               <AcademicTerrainRelief />
@@ -68,13 +73,13 @@ export function AcademicStudyDetails() {
           <dl className="academic-study__groups">
             {THESIS.methodGroups.map(({ label, items }) => (
               <div className="academic-study__strip" key={label}>
-                <dt>{label}</dt>
+                <dt>{t(label)}</dt>
                 <dd>
                   <MethodStripOutline />
                   <ul role="list">
                     {items.map((item, index) => (
                       <li key={item}>
-                        {item}
+                        {t(item)}
                         {index < items.length - 1 && <span aria-hidden="true">/</span>}
                       </li>
                     ))}
@@ -92,12 +97,12 @@ export function AcademicStudyDetails() {
         </div>
 
         <details className="academic-study__notes">
-          <summary>Detailed study notes</summary>
+          <summary>{t("Detailed study notes")}</summary>
           <dl>
             {THESIS.method.map(([name, detail]) => (
               <div key={name}>
-                <dt>{name}</dt>
-                <dd>{detail}</dd>
+                <dt>{t(name)}</dt>
+                <dd>{t(detail)}</dd>
               </div>
             ))}
           </dl>

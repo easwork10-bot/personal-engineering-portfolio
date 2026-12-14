@@ -1,7 +1,8 @@
+import { useCopy } from "@/i18n/use-copy";
+import { LocalizedLink } from "@/i18n/LocalizedLink";
 import { bookingFixture } from "./tourShared";
 import { SettingsView } from "./SettingsView";
 import { type Dispatch } from "react";
-import { Link } from "@tanstack/react-router";
 import { OnboardingView, WatcherForm } from "./ProductForms";
 import type { ProductTourState, TourAction } from "./productTourState";
 export function ProductPrototype({
@@ -11,6 +12,7 @@ export function ProductPrototype({
   state: ProductTourState;
   dispatch: Dispatch<TourAction>;
 }) {
+  const t = useCopy();
   const busy = s.status === "running" || s.status === "paused";
   const run = () => dispatch({ type: "run", stage: s.stage });
   const nav = [
@@ -27,25 +29,29 @@ export function ProductPrototype({
     return (
       <section className="pt-prototype">
         <div className="pt-view">
-          <h2>Signed out of the demo</h2>
+          <h2>{t("Signed out of the demo")}</h2>
           <p>
-            App session revoked · app cookies cleared. Provider state is separate and preserved.
+            {t(
+              "App session revoked · app cookies cleared. Provider state is separate and preserved.",
+            )}
           </p>
-          <button onClick={() => dispatch({ type: "restoreDemo" })}>Restore demo state</button>
-          <small>Portfolio-only reset; this does not restore a real revoked session.</small>
+          <button onClick={() => dispatch({ type: "restoreDemo" })}>
+            {t("Restore demo state")}
+          </button>
+          <small>{t("Portfolio-only reset; this does not restore a real revoked session.")}</small>
         </div>
       </section>
     );
   return (
-    <section className="pt-prototype" aria-label="Product prototype">
+    <section className="pt-prototype" aria-label={t("Product prototype")}>
       <header>
         <strong>
           SP<span>/</span>
         </strong>
-        <small>PRODUCT PROTOTYPE</small>
+        <small>{t("PRODUCT PROTOTYPE")}</small>
       </header>
       {s.identityVerified && (
-        <nav aria-label="Product navigation">
+        <nav aria-label={t("Product navigation")}>
           {nav.map(([id, label]) => (
             <button
               key={id}
@@ -53,7 +59,7 @@ export function ProductPrototype({
               aria-current={s.view === id ? "page" : undefined}
               onClick={() => dispatch({ type: "navigate", view: id })}
             >
-              {label}
+              {t(label)}
               {id === "watchers" && s.hasWatcher ? " · 1" : ""}
               {id === "times" && s.polls > 0 ? ` · ${s.slots.length}` : ""}
               {id === "notifications" && s.notification ? " · 1" : ""}
@@ -63,13 +69,13 @@ export function ProductPrototype({
       )}
       {s.view === "providerIdentity" && s.identityVerified ? (
         <div className="pt-view">
-          <h2>Connected and verified</h2>
+          <h2>{t("Connected and verified")}</h2>
           <StatusRails />
           <button
             className="sd-primary"
             onClick={() => dispatch({ type: "navigate", view: "overview" })}
           >
-            Continue to dashboard →
+            {t("Continue to dashboard →")}
           </button>
         </div>
       ) : !s.identityVerified ||
@@ -86,15 +92,17 @@ export function ProductPrototype({
         <div className="pt-view">
           {s.view === "overview" && (
             <>
-              <p className="pt-eyebrow">OVERVIEW</p>
-              <h2>Your monitoring, in one place.</h2>
+              <p className="pt-eyebrow">{t("OVERVIEW")}</p>
+              <h2>{t("Your monitoring, in one place.")}</h2>
               <StatusRails />
               <div className="pt-metrics">
                 <p>
-                  <strong>{s.hasWatcher ? 1 : 0}</strong>Active watchers
+                  <strong>{s.hasWatcher ? 1 : 0}</strong>
+                  {t("Active watchers")}
                 </p>
                 <p>
-                  <strong>{s.slots.length}</strong>Found times
+                  <strong>{s.slots.length}</strong>
+                  {t("Found times")}
                 </p>
               </div>
               {!s.hasWatcher ? (
@@ -103,65 +111,71 @@ export function ProductPrototype({
                   disabled={busy}
                   onClick={() => dispatch({ type: "run", stage: "dashboard" })}
                 >
-                  Create watcher
+                  {t("Create watcher")}
                 </button>
               ) : (
                 <button
                   disabled={busy}
                   onClick={() => dispatch({ type: "navigate", view: "watchers" })}
                 >
-                  View watcher
+                  {t("View watcher")}
                 </button>
               )}
             </>
           )}
           {s.view === "watchers" && (
             <>
-              <p className="pt-eyebrow">WATCHERS</p>
-              <h2>{s.hasWatcher ? "Your search is monitoring." : "No watchers yet."}</h2>
+              <p className="pt-eyebrow">{t("WATCHERS")}</p>
+              <h2>{t(s.hasWatcher ? "Your search is monitoring." : "No watchers yet.")}</h2>
               {s.hasWatcher ? (
                 <>
                   <div className="pt-watcher">
                     <strong>
-                      {[...new Set([s.watcher.primary, s.watcher.additional].filter(Boolean))].join(
-                        " + ",
+                      {t(
+                        [
+                          ...new Set([s.watcher.primary, s.watcher.additional].filter(Boolean)),
+                        ].join(" + "),
                       )}
                     </strong>
                     <p>
-                      {s.watcher.exam} / {s.watcher.licence}
+                      {t(s.watcher.exam)} / {s.watcher.licence}
                     </p>
                     <p>
-                      {s.watcher.dateFrom} → {s.watcher.dateTo}
+                      {t(s.watcher.dateFrom)} → {t(s.watcher.dateTo)}
                       <br />
-                      {s.watcher.timeFrom}–{s.watcher.timeTo}
+                      {t(s.watcher.timeFrom)}–{t(s.watcher.timeTo)}
                     </p>
-                    <small>MONITORING ✓ · CONFIGURATION SAVED</small>
+                    <small>{t("MONITORING ✓ · CONFIGURATION SAVED")}</small>
                     <p>
-                      Notifications:{" "}
-                      {[s.watcher.email && "Email", s.watcher.inApp && "In-app"]
-                        .filter(Boolean)
-                        .join(" + ") || "Off"}
+                      {t("Notifications:")}{" "}
+                      {t(
+                        [s.watcher.email && t("Email"), s.watcher.inApp && t("In-app")]
+                          .filter(Boolean)
+                          .join(" + ") || t("Off"),
+                      )}
                     </p>
                   </div>
                   <p>
-                    Active watchers: 1 · Found times: {s.slots.length}. The next check waits for
-                    your action.
+                    {t(t("Active watchers: 1 · Found times:") + " ")}
+                    {s.slots.length}
+                    {t(". The next check waits for your action.")}
                   </p>
                   {s.polls > 0 && (
                     <>
-                      <p>Last successful check: just now · simulated</p>
+                      <p>{t("Last successful check: just now · simulated")}</p>
                       <button
                         onClick={() => dispatch({ type: "navigate", view: "times" })}
                         disabled={busy}
                       >
-                        View times →
+                        {t("View times →")}
                       </button>
                     </>
                   )}
                   <p>
                     <small>
-                      DEMO CONTROL · advances a scheduled backend cycle. Monitoring does not require
-                      an open browser.
+                      {t(
+                        "DEMO CONTROL · advances a scheduled backend cycle. Monitoring does not require an open browser.",
+                      )}
                     </small>
                   </p>
                   {s.polls < 2 && (
@@ -175,7 +189,7 @@ export function ProductPrototype({
                         })
                       }
                     >
-                      Simulate next check
+                      {t("Simulate next check")}
                     </button>
                   )}
                 </>
@@ -185,19 +199,21 @@ export function ProductPrototype({
                   disabled={busy}
                   onClick={() => dispatch({ type: "run", stage: "dashboard" })}
                 >
-                  Create watcher
+                  {t("Create watcher")}
                 </button>
               )}
             </>
           )}
           {s.view === "times" && (
             <>
-              <p className="pt-eyebrow">TIMES · DEMO DATA</p>
-              <h2>Current successful snapshot</h2>
+              <p className="pt-eyebrow">{t("TIMES · DEMO DATA")}</p>
+              <h2>{t("Current successful snapshot")}</h2>
               <p>
-                {s.polls
-                  ? `Last successful check: demo cycle ${s.polls}`
-                  : "No successful check yet."}
+                {t(
+                  s.polls
+                    ? `Last successful check: demo cycle ${s.polls}`
+                    : "No successful check yet.",
+                )}
               </p>
               {s.slots.length ? (
                 <ul className="pt-slots">
@@ -205,17 +221,19 @@ export function ProductPrototype({
                     <li key={slot.location + slot.time}>
                       <span>
                         {slot.location}
-                        <small>{slot.date}</small>
+                        <small>{t(slot.date)}</small>
                       </span>
                       <strong>{slot.time}</strong>
                       {s.added.some(
                         (a) => a.location === slot.location && a.time === slot.time,
-                      ) && <b>ADDED +1</b>}
+                      ) && <b>{t("ADDED +1")}</b>}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p>No matching demo slots. Adjust the fixture search after resetting the tour.</p>
+                <p>
+                  {t("No matching demo slots. Adjust the fixture search after resetting the tour.")}
+                </p>
               )}
               {s.polls === 1 && (
                 <button
@@ -223,30 +241,35 @@ export function ProductPrototype({
                   disabled={busy}
                   onClick={() => dispatch({ type: "run", stage: "availability" })}
                 >
-                  Simulate next check
+                  {t("Simulate next check")}
                 </button>
               )}
               {s.polls === 2 && (
                 <div className="pt-diff">
-                  <strong>Gävle comparison</strong>
+                  <strong>{t("Gävle comparison")}</strong>
                   <p>
                     {s.slots
                       .filter((x) => x.location === "Gävle")
                       .map((slot) => (
                         <span key={slot.time}>
                           {slot.time} →{" "}
-                          {s.added.some((a) => a.time === slot.time && a.location === slot.location)
-                            ? "ADDED"
-                            : "unchanged"}
+                          {t(
+                            s.added.some(
+                              (a) => a.time === slot.time && a.location === slot.location,
+                            )
+                              ? "ADDED"
+                              : "unchanged",
+                          )}
                           <br />
                         </span>
                       ))}
                   </p>
                   <small>
-                    UNCHANGED{" "}
+                    {t("UNCHANGED")}{" "}
                     {s.slots.filter((x) => x.location === "Gävle").length -
                       s.added.filter((x) => x.location === "Gävle").length}{" "}
-                    · ADDED {s.added.filter((x) => x.location === "Gävle").length} · REMOVED{" "}
+                    {t(t("· ADDED") + " ")}
+                    {s.added.filter((x) => x.location === "Gävle").length} {t("· REMOVED")}{" "}
                     {
                       s.previousSlots.filter(
                         (old) =>
@@ -264,78 +287,84 @@ export function ProductPrototype({
               )}
               {s.stage === "newTime" && (
                 <button disabled={busy} className="sd-primary" onClick={run}>
-                  {s.added.length ? "Deliver demo notification" : "Continue · no new times"}
+                  {t(s.added.length ? "Deliver demo notification" : "Continue · no new times")}
                 </button>
               )}
             </>
           )}
           {s.view === "notifications" && (
             <>
-              <p className="pt-eyebrow">NOTIFICATIONS</p>
+              <p className="pt-eyebrow">{t("NOTIFICATIONS")}</p>
               <button disabled={busy} onClick={() => dispatch({ type: "inspectSnapshot" })}>
-                Explore snapshot diff →
+                {t("Explore snapshot diff →")}
               </button>
-              <h2>Discovery and delivery.</h2>
+              <h2>{t("Discovery and delivery.")}</h2>
               {s.notification ? (
                 <article className="pt-notification">
-                  <small>NEW DRIVING-TEST TIME</small>
+                  <small>{t("NEW DRIVING-TEST TIME")}</small>
                   <h3>
-                    {s.added[0]?.location} · {s.added[0]?.time}
+                    {t(s.added[0]?.location)} · {t(s.added[0]?.time)}
                   </h3>
-                  <p>Just now · demo cycle 2</p>
+                  <p>{t("Just now · demo cycle 2")}</p>
                   <small>
-                    {s.deliveryChannels?.email ? "Demo email accepted." : "Email disabled."}{" "}
-                    {s.deliveryChannels?.inApp
-                      ? "In-app enabled at delivery."
-                      : "In-app disabled; showing durable event history."}{" "}
-                    No real message was sent.
+                    {t(s.deliveryChannels?.email ? "Demo email accepted." : "Email disabled.")}{" "}
+                    {t(
+                      s.deliveryChannels?.inApp
+                        ? "In-app enabled at delivery."
+                        : "In-app disabled; showing durable event history.",
+                    )}{" "}
+                    {t("No real message was sent.")}
                   </small>
                 </article>
               ) : (
-                <p>No new-time notification yet.</p>
+                <p>{t("No new-time notification yet.")}</p>
               )}
               <p>
-                A found time is current state. A notification records discovery; delivery has its
-                own retry state.
+                {t(
+                  "A found time is current state. A notification records discovery; delivery has its own retry state.",
+                )}
               </p>
               <button
                 disabled={busy}
                 onClick={() => dispatch({ type: "navigate", view: "bookings" })}
               >
-                Open bookings
+                {t("Open bookings")}
               </button>
             </>
           )}
           {s.view === "bookings" && (
             <>
-              <p className="pt-eyebrow">CURRENT BOOKINGS · DEMO DATA</p>
-              <h2>Current bookings</h2>
+              <p className="pt-eyebrow">{t("CURRENT BOOKINGS · DEMO DATA")}</p>
+              <h2>{t("Current bookings")}</h2>
               {s.bookingLoaded && !(busy && s.operation === "bookings" && !s.replayOnly) ? (
                 <article className="pt-booking">
                   <strong>
-                    {bookingFixture.exam} · {bookingFixture.location}
+                    {t(bookingFixture.exam)} · {bookingFixture.location}
                   </strong>
                   <p>
-                    {bookingFixture.dateLabel} · {bookingFixture.time}
+                    {t(bookingFixture.dateLabel)} · {bookingFixture.time}
                   </p>
-                  <p>Booked · Last synced: simulated</p>
-                  <small>READ-ONLY PROVIDER SNAPSHOT</small>
+                  <p>{t("Booked · Last synced: simulated")}</p>
+                  <small>{t("READ-ONLY PROVIDER SNAPSHOT")}</small>
                 </article>
               ) : (
-                <p role="status">Loading saved state...</p>
+                <p role="status">{t("Loading saved state...")}</p>
               )}
-              <p>Opening Bookings reads saved application state. Trafikverket stays quiet.</p>
+              <p>
+                {t("Opening Bookings reads saved application state. Trafikverket stays quiet.")}
+              </p>
               <button
                 disabled={busy || !s.bookingLoaded}
                 onClick={() => dispatch({ type: "explainBookingSync" })}
               >
-                How is this kept current?
+                {t("How is this kept current?")}
               </button>
               <p>
-                Watchers describe what to monitor. Bookings show the latest successful known
-                provider booking state. They do not change your watcher preferences.
+                {t(
+                  "Watchers describe what to monitor. Bookings show the latest successful known provider booking state. They do not change your watcher preferences.",
+                )}
               </p>
-              <small>No booking, cancellation or rescheduling actions.</small>
+              <small>{t("No booking, cancellation or rescheduling actions.")}</small>
             </>
           )}
           {s.view === "settings" && <SettingsView state={s} dispatch={dispatch} />}
@@ -345,22 +374,23 @@ export function ProductPrototype({
               disabled={busy}
               onClick={() => dispatch({ type: "run", stage: "complete" })}
             >
-              Finish product tour
+              {t("Finish product tour")}
             </button>
           )}
         </div>
       )}
       {busy && (
         <p className="pt-busy">
-          {s.status === "paused" ? "Paused" : "System processing"} · {s.steps[s.index]?.label}
+          {t(s.status === "paused" ? "Paused" : "System processing")} · {t(s.steps[s.index]?.label)}
         </p>
       )}
       {s.complete && (
         <footer className="pt-complete">
-          <h2>Snabbprov Product Tour complete</h2>
+          <h2>{t("Snabbprov Product Tour complete")}</h2>
           <p>
-            You have followed the system from account creation to background monitoring and
-            notification delivery.
+            {t(
+              "You have followed the system from account creation to background monitoring and notification delivery.",
+            )}
           </p>
           <dl className="pt-final-state">
             {[
@@ -373,31 +403,32 @@ export function ProductPrototype({
               ["Bookings", s.bookingLoaded ? "SAVED SNAPSHOT" : "NOT READ"],
             ].map(([label, value]) => (
               <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
+                <dt>{t(label)}</dt>
+                <dd>{t(value)}</dd>
               </div>
             ))}
           </dl>
-          <Link to="/work">Back to Work</Link>
+          <LocalizedLink to="/work">{t("Back to Work")}</LocalizedLink>
         </footer>
       )}
     </section>
   );
 }
 export function StatusRails() {
+  const t = useCopy();
   return (
     <div className="pt-status-rails">
       <p>
-        <small>APP SESSION</small>
-        <strong>ACTIVE ✓</strong>
+        <small>{t("APP SESSION")}</small>
+        <strong>{t("ACTIVE ✓")}</strong>
       </p>
       <p>
-        <small>PROVIDER SESSION</small>
-        <strong>ACTIVE ✓</strong>
+        <small>{t("PROVIDER SESSION")}</small>
+        <strong>{t("ACTIVE ✓")}</strong>
       </p>
       <p>
-        <small>IDENTITY</small>
-        <strong>VERIFIED ✓</strong>
+        <small>{t("IDENTITY")}</small>
+        <strong>{t("VERIFIED ✓")}</strong>
       </p>
     </div>
   );

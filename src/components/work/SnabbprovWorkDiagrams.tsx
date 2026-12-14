@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId } from "react";
 import { IsometricTile } from "@/components/geometry/IsometricTile";
 import { SNABBPROV } from "@/content/portfolio";
@@ -24,16 +25,17 @@ function SignalChart() {
 }
 
 export function SnabbprovWorkFlow() {
+  const t = useCopy();
   return (
-    <section className="sp-work-flow" aria-label="Snabbprov workflow">
+    <section className="sp-work-flow" aria-label={t("Snabbprov workflow")}>
       <p className="sp-work-flow__label">
-        <span aria-hidden="true">/</span> Flow
+        <span aria-hidden="true">/</span> {t("Flow")}
       </p>
       <ol className="sp-work-flow__steps" role="list">
         {SNABBPROV.exhibit.workflow.map((step) => (
           <li key={step}>
             <span className="sp-work-flow__marker" aria-hidden="true" />
-            <span>{step}</span>
+            <span>{t(step)}</span>
           </li>
         ))}
       </ol>

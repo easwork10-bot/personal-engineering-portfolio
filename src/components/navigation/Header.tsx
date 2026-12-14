@@ -1,15 +1,20 @@
-import { Link, useRouter, useRouterState } from "@tanstack/react-router";
+import { useCopy } from "@/i18n/use-copy";
+import { LocalizedLink } from "@/i18n/LocalizedLink";
+import { useRouter, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PERSON } from "@/content/portfolio";
+import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
+import { unlocalizedPath } from "@/i18n/locale";
 import { HOME_SECTIONS, getActiveHomeSection, type HomeSection } from "./home-navigation";
 import { HeaderPanelGeometry } from "./HeaderPanelGeometry";
 import { NAV, getCurrentPortfolioLink } from "./portfolio-navigation";
 import "./header.css";
 
 export function Header() {
+  const t = useCopy();
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [homeSection, setHomeSection] = useState<HomeSection | null>(null);
@@ -20,7 +25,7 @@ export function Header() {
   const pathname = useRouterState({
     select: (state) => (state.resolvedLocation ?? state.location).pathname,
   });
-  const currentLink = getCurrentPortfolioLink(pathname, homeSection);
+  const currentLink = getCurrentPortfolioLink(unlocalizedPath(pathname), homeSection);
 
   useEffect(
     () =>
@@ -32,7 +37,7 @@ export function Header() {
   );
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (unlocalizedPath(pathname) !== "/") return;
 
     const main = document.querySelector("main");
     const sections = HOME_SECTIONS.map(([path, selector]) => ({
@@ -122,24 +127,24 @@ export function Header() {
       <div className="site-header-inner">
         <HeaderPanelGeometry />
         <div className="site-brand-group">
-          <Link
+          <LocalizedLink
             to="/"
-            aria-label={`${PERSON.name} — Home`}
+            aria-label={t("{name} — Home", { name: PERSON.name })}
             className="site-brand"
             onClick={() => setOpen(false)}
           >
-            {`${PERSON.short}/`}
-          </Link>
-          <span className="site-portfolio-identity">Software Portfolio</span>
+            {t(`${PERSON.short}/`)}
+          </LocalizedLink>
+          <span className="site-portfolio-identity">{t("Software Portfolio")}</span>
         </div>
 
         <nav
-          aria-label="Main navigation"
+          aria-label={t("Main navigation")}
           className="site-desktop-nav"
           onMouseLeave={() => setHovered(null)}
         >
           {NAV.map((item) => (
-            <Link
+            <LocalizedLink
               key={item.label}
               to={item.to}
               onMouseEnter={() => setHovered(item.label)}
@@ -151,7 +156,7 @@ export function Header() {
                 {item.sectionId}
                 <span className="site-nav-separator"> /</span>
               </span>
-              <span className="site-nav-label">{item.label}</span>
+              <span className="site-nav-label">{t(item.label)}</span>
               {hovered === item.label && (
                 <motion.span
                   {...(reduce ? {} : { layoutId: "nav-indicator" })}
@@ -161,15 +166,16 @@ export function Header() {
                   }
                 />
               )}
-            </Link>
+            </LocalizedLink>
           ))}
         </nav>
 
         <div className="site-header-meta">
           <div className="site-identity">
             <span>{PERSON.name}</span>
-            <span>Software Engineer</span>
+            <span>{t("Software Engineer")}</span>
           </div>
+          <LanguageSwitcher />
         </div>
 
         <Button
@@ -181,7 +187,7 @@ export function Header() {
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls="mobile-navigation"
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={t(open ? "Close menu" : "Open menu")}
         >
           {open ? <X /> : <Menu />}
         </Button>
@@ -197,9 +203,9 @@ export function Header() {
             id="mobile-navigation"
             className="site-mobile-panel"
           >
-            <nav aria-label="Mobile navigation" className="site-mobile-nav container-edit">
+            <nav aria-label={t("Mobile navigation")} className="site-mobile-nav container-edit">
               {NAV.map((item) => (
-                <Link
+                <LocalizedLink
                   key={item.label}
                   to={item.to}
                   onClick={() => setOpen(false)}
@@ -208,12 +214,13 @@ export function Header() {
                   className="site-mobile-link"
                 >
                   <span className="site-mobile-number">{item.sectionId}</span>
-                  <span className="site-mobile-label">{item.label}</span>
+                  <span className="site-mobile-label">{t(item.label)}</span>
                   <span aria-hidden="true" className="site-mobile-arrow">
                     →
                   </span>
-                </Link>
+                </LocalizedLink>
               ))}
+              <LanguageSwitcher />
             </nav>
           </motion.div>
         )}

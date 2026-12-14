@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { SnabbprovDelivery, SnabbprovPlatformCrew } from "./SnabbprovCrew";
 import { SnabbprovPlatform } from "./SnabbprovPlatform";
@@ -40,6 +41,7 @@ const x = (value: number) => `${(100 * value) / artwork.width}%`;
 const y = (value: number) => `${(100 * value) / artwork.height}%`;
 
 function SlotCallout({ compact = false }: { compact?: boolean }) {
+  const t = useCopy();
   return (
     <g
       className={compact ? "snabbprov-callout-compact" : "snabbprov-callout-wide"}
@@ -71,10 +73,10 @@ function SlotCallout({ compact = false }: { compact?: boolean }) {
           strokeWidth="1.8"
         />
         <text x="16" y="25" fill="var(--snabbprov-signal)" fontSize="15" fontWeight="500">
-          SLOT 07
+          {t("SLOT 07")}
         </text>
         <text x="16" y="51" fill="#221c20" fontSize="23" fontWeight="600">
-          FOUND
+          {t("FOUND")}
         </text>
       </g>
     </g>
@@ -82,6 +84,7 @@ function SlotCallout({ compact = false }: { compact?: boolean }) {
 }
 
 export function SnabbprovIllustration() {
+  const t = useCopy();
   const id = useId();
   const stage = useRef<HTMLDivElement>(null);
   const pointerType = useRef("");
@@ -114,7 +117,7 @@ export function SnabbprovIllustration() {
     }
 
     setDiscovered(true);
-    setAnnouncement(`${worker.label}: ${line}`);
+    setAnnouncement(`${t(worker.label)}: ${t(line)}`);
     return { workerId: worker.id, line };
   }
 
@@ -152,7 +155,9 @@ export function SnabbprovIllustration() {
         <svg
           viewBox={`0 0 ${artwork.width} ${artwork.height}`}
           role="img"
-          aria-label="Snabbprov concept illustration. A crew locates booking slot 07 on an isometric platform, with a service van and receiving station below."
+          aria-label={t(
+            "Snabbprov concept illustration. A crew locates booking slot 07 on an isometric platform, with a service van and receiving station below.",
+          )}
           focusable="false"
         >
           <path d="M13 416 530 151l324 160-505 223Z" fill="#e8e3df" opacity="0.28" />
@@ -182,7 +187,7 @@ export function SnabbprovIllustration() {
               type="button"
               className="snabbprov-worker-target"
               data-snabbprov-worker={worker.id}
-              aria-label={worker.label}
+              aria-label={t(worker.label)}
               aria-describedby={`${id}-${worker.id}`}
               aria-expanded={current?.workerId === worker.id}
               style={{
@@ -234,7 +239,7 @@ export function SnabbprovIllustration() {
               }}
             />
             <span id={`${id}-${worker.id}`} hidden>
-              {worker.lines[0]}
+              {t(worker.lines[0])}
             </span>
             {current?.workerId === worker.id && (
               <span
@@ -248,7 +253,7 @@ export function SnabbprovIllustration() {
                   } as CSSProperties
                 }
               >
-                <span key={current.line}>{current.line}</span>
+                <span key={current.line}>{t(current.line)}</span>
               </span>
             )}
           </div>
@@ -259,15 +264,15 @@ export function SnabbprovIllustration() {
             aria-hidden="true"
             style={{ left: x(hintWorker.head[0] - 25), top: y(hintWorker.head[1] + 33) }}
           >
-            <span>Say hello</span>
-            <span>Tap to chat</span>
+            <span>{t("Say hello")}</span>
+            <span>{t("Tap to chat")}</span>
           </span>
         )}
         <span className="sr-only" role="status">
-          {announcement}
+          {t(announcement)}
         </span>
       </div>
-      <figcaption className="label-mono">Availability · Delivery · Receiving</figcaption>
+      <figcaption className="label-mono">{t("Availability · Delivery · Receiving")}</figcaption>
     </figure>
   );
 }

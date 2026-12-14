@@ -1,5 +1,6 @@
+import { useCopy } from "@/i18n/use-copy";
+import { LocalizedLink } from "@/i18n/LocalizedLink";
 import { AmbientGeometry } from "@/components/geometry/AmbientGeometry";
-import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { PERSON, SECTIONS } from "@/content/portfolio";
@@ -8,6 +9,7 @@ import "./hero.css";
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function Hero() {
+  const t = useCopy();
   const reduce = useReducedMotion();
   const [hydrated, setHydrated] = useState(false);
   const [first, last] = PERSON.name.split(" ");
@@ -24,10 +26,11 @@ export function Hero() {
       <div className="hero-content">
         <div className="hero-meta label-mono">
           <span className="hero-meta-edition">
-            <span className="text-primary">{SECTIONS.root.sectionId}</span> / Portfolio / 2026
+            <span className="text-primary">{SECTIONS.root.sectionId}</span>{" "}
+            {t("/ Portfolio / 2026")}
           </span>
           <span className="hero-meta-index">
-            Index — Work — Academic — Lab — Experience — About
+            {t("Index — Work — Academic — Lab — Experience — About")}
           </span>
         </div>
 
@@ -37,10 +40,10 @@ export function Hero() {
           transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}
           className="hero-title display-xl"
         >
-          {first}
+          {t(first)}
           <span className="text-primary">/</span>
           <br />
-          <span className="text-muted-foreground">{last}</span>
+          <span className="text-muted-foreground">{t(last)}</span>
         </motion.h1>
 
         <div className="hero-divider" aria-hidden="true">
@@ -48,14 +51,16 @@ export function Hero() {
         </div>
 
         <div className="hero-summary">
-          <p className="hero-intro font-display">{PERSON.introduction}</p>
+          <p className="hero-intro font-display">{t(PERSON.introduction)}</p>
           <div className="hero-actions">
-            <Link to="/work" className="hero-cta hero-cta-primary label-mono">
-              Explore work <span aria-hidden="true">→</span>
-            </Link>
-            <Link to="/lab" className="hero-cta hero-cta-secondary label-mono">
-              Enter the lab <span aria-hidden="true">→</span>
-            </Link>
+            <LocalizedLink to="/work" className="hero-cta hero-cta-primary label-mono">
+              {t(t("Explore work") + " ")}
+              <span aria-hidden="true">→</span>
+            </LocalizedLink>
+            <LocalizedLink to="/lab" className="hero-cta hero-cta-secondary label-mono">
+              {t(t("Enter the lab") + " ")}
+              <span aria-hidden="true">→</span>
+            </LocalizedLink>
           </div>
           <dl className="hero-facts label-mono">
             {[
@@ -64,8 +69,8 @@ export function Hero() {
               ["Focus", "Software · AI · GIS · Infra"],
             ].map(([k, v]) => (
               <div key={k}>
-                <dt className="text-muted-foreground">{k}</dt>
-                <dd className="mt-0.5">{v}</dd>
+                <dt className="text-muted-foreground">{t(k)}</dt>
+                <dd className="mt-0.5">{t(v)}</dd>
               </div>
             ))}
           </dl>

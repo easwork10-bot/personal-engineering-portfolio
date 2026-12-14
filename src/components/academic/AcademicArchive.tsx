@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { ACADEMIC_ARCHIVE } from "@/content/portfolio";
 import { AcademicArchiveIllustration } from "./AcademicArchiveIllustration";
 import { AcademicArchiveTerrain } from "./AcademicArchiveTerrain";
@@ -6,6 +7,7 @@ import "./academic-archive.css";
 const projectCount = ACADEMIC_ARCHIVE.reduce((count, { projects }) => count + projects.length, 0);
 
 export function AcademicArchive() {
+  const t = useCopy();
   return (
     <section id="academic-archive" className="academic-archive" aria-labelledby="archive-title">
       <AcademicArchiveTerrain />
@@ -45,15 +47,17 @@ export function AcademicArchive() {
         <header className="academic-archive__intro">
           <div>
             <h2 id="archive-title" className="academic-archive__title">
-              Academic Archive<span>.</span>
+              {t("Academic Archive")}
+              <span>.</span>
             </h2>
             <p className="academic-archive__lede">
-              Coursework, research, and academic software projects across software engineering,
-              geospatial systems, and data analysis.
+              {t(
+                "Coursework, research, and academic software projects across software engineering, geospatial systems, and data analysis.",
+              )}
             </p>
           </div>
           <p className="academic-archive__designation">
-            University projects &amp; academic software
+            {t("University projects & academic software")}
           </p>
         </header>
 
@@ -79,9 +83,9 @@ export function AcademicArchive() {
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 id={`archive-${category}`}>
-                <span>Academic.</span> {title}
+                <span>{t("Academic.")}</span> {t(title)}
               </h3>
-              <p>{description}</p>
+              <p>{t(description)}</p>
             </div>
             <div className="academic-archive__artwork" aria-hidden="true">
               <AcademicArchiveIllustration category={category} />
@@ -91,10 +95,12 @@ export function AcademicArchive() {
                 <li className="academic-archive__project" key={project.itemId}>
                   <span className="academic-archive__id">{project.itemId}</span>
                   <div className="academic-archive__project-copy">
-                    <h4>{project.name}</h4>
-                    <p>{project.description}</p>
+                    <h4>{t(project.name)}</h4>
+                    <p>{t(project.description)}</p>
                   </div>
-                  <p className="academic-archive__stack">{project.stack.join(" / ")}</p>
+                  <p className="academic-archive__stack">
+                    {t(project.stack.map((technology) => t(technology)).join(" / "))}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -103,10 +109,12 @@ export function AcademicArchive() {
 
         <div className="academic-archive__finish">
           <span className="academic-archive__stamp" aria-hidden="true">
-            Academic archive
+            {t("Academic archive")}
           </span>
           <span className="academic-archive__trace" aria-hidden="true" />
-          <span className="academic-archive__count">{projectCount} projects</span>
+          <span className="academic-archive__count">
+            {projectCount} {t("projects")}
+          </span>
         </div>
       </div>
     </section>

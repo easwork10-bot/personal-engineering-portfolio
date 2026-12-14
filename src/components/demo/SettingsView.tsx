@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useState, type Dispatch } from "react";
 import type { ProductTourState, TourAction } from "./productTourState";
 export function SettingsView({
@@ -7,6 +8,7 @@ export function SettingsView({
   state: ProductTourState;
   dispatch: Dispatch<TourAction>;
 }) {
+  const t = useCopy();
   const [tab, setTab] = useState("Profile");
   const [confirm, setConfirm] = useState(false);
   const busy = s.status === "running" || s.status === "paused";
@@ -14,26 +16,27 @@ export function SettingsView({
     dispatch({ type: "settingsAction", action });
   return (
     <>
-      <p className="pt-eyebrow">SETTINGS · SIMULATED STATE</p>
-      <h2>Profile & security</h2>
-      <nav aria-label="Settings sections">
-        {["Profile", "Security", "Notifications", "Trafikverket", "Account"].map((t) => (
+      <p className="pt-eyebrow">{t("SETTINGS · SIMULATED STATE")}</p>
+      <h2>{t("Profile & security")}</h2>
+      <nav aria-label={t("Settings sections")}>
+        {["Profile", "Security", "Notifications", "Trafikverket", "Account"].map((name) => (
           <button
-            key={t}
+            key={name}
             disabled={busy}
-            aria-pressed={tab === t}
+            aria-pressed={tab === name}
             onClick={() => {
-              setTab(t);
+              setTab(name);
               setConfirm(false);
             }}
           >
-            {t}
+            {t(name)}
           </button>
         ))}
       </nav>
       <p>
-        Account active · Email {s.verifiedEmail ? "verified" : "unverified"} · Watcher{" "}
-        {s.hasWatcher ? "monitoring" : "not created"}
+        {t(t("Account active · Email") + " ")}
+        {t(s.verifiedEmail ? "verified" : "unverified")} {t("· Watcher")}{" "}
+        {t(s.hasWatcher ? "monitoring" : "not created")}
       </p>
       {tab === "Profile" && (
         <>
@@ -53,32 +56,33 @@ export function SettingsView({
           >
             <fieldset disabled={busy}>
               <label>
-                First name
+                {t("First name")}
                 <input name="first" defaultValue={s.account.firstName} required maxLength={80} />
               </label>
               <label>
-                Last name
+                {t("Last name")}
                 <input name="last" defaultValue={s.account.lastName} required maxLength={80} />
               </label>
-              <button>Save profile</button>
+              <button>{t("Save profile")}</button>
             </fieldset>
           </form>
           <p>
-            Login email: {s.account.email}
+            {t(t("Login email:") + " ")}
+            {s.account.email}
             <br />
-            Personal identity: Saved securely ✓
+            {t("Personal identity: Saved securely ✓")}
           </p>
           <details>
-            <summary>Email and identity changes</summary>
+            <summary>{t("Email and identity changes")}</summary>
             <p>
-              Login and notification email have separate request/confirm flows with current-password
-              verification and a code sent to the new address. This tour keeps the fictional
-              addresses fixed.
+              {t(
+                "Login and notification email have separate request/confirm flows with current-password verification and a code sent to the new address. This tour keeps the fictional addresses fixed.",
+              )}
             </p>
             <p>
-              Changing canonical identity resets verification and invalidates provider availability
-              and booking context. The backend immediately tries verification against the existing
-              provider session; success may restore VERIFIED. No identity value is displayed here.
+              {t(
+                "Changing canonical identity resets verification and invalidates provider availability and booking context. The backend immediately tries verification against the existing provider session; success may restore VERIFIED. No identity value is displayed here.",
+              )}
             </p>
           </details>
         </>
@@ -87,46 +91,51 @@ export function SettingsView({
         <>
           <div className="pt-status-rails">
             <p>
-              <small>APP SESSION</small>
-              <strong>ACTIVE ✓</strong>
+              <small>{t("APP SESSION")}</small>
+              <strong>{t("ACTIVE ✓")}</strong>
             </p>
             <p>
-              <small>TRAFIKVERKET SESSION</small>
-              <strong>{s.providerConnected ? "ACTIVE ✓" : "MISSING"}</strong>
+              <small>{t("TRAFIKVERKET SESSION")}</small>
+              <strong>{t(s.providerConnected ? "ACTIVE ✓" : "MISSING")}</strong>
             </p>
             <p>
-              <small>IDENTITY</small>
-              <strong>{s.identityVerified ? "VERIFIED ✓" : "UNVERIFIED"}</strong>
+              <small>{t("IDENTITY")}</small>
+              <strong>{t(s.identityVerified ? "VERIFIED ✓" : "UNVERIFIED")}</strong>
             </p>
           </div>
           <button disabled={busy} onClick={() => run("session")}>
-            Inspect app session
+            {t("Inspect app session")}
           </button>
           <button disabled={busy} onClick={() => run("refresh")}>
-            Simulate access expiry
+            {t("Simulate access expiry")}
           </button>
           <details>
-            <summary>Change password</summary>
+            <summary>{t("Change password")}</summary>
             <p>
-              Current password: supplied by simulation
+              {t("Current password: supplied by simulation")}
               <br />
-              New password: supplied by simulation
+              {t("New password: supplied by simulation")}
             </p>
             <p>
-              No secret input is collected. This illustrates verifying the current password,
-              replacing it securely, revoking prior app sessions and issuing a fresh session.
+              {t(
+                "No secret input is collected. This illustrates verifying the current password, replacing it securely, revoking prior app sessions and issuing a fresh session.",
+              )}
             </p>
             <button disabled={busy} onClick={() => run("password")}>
-              Simulate password change
+              {t("Simulate password change")}
             </button>
-            <p>Completed demo changes: {s.passwordChanges}</p>
+            <p>
+              {t(t("Completed demo changes:") + " ")}
+              {s.passwordChanges}
+            </p>
           </details>
         </>
       )}
       {tab === "Notifications" && (
         <>
           <p>
-            Selected watcher · {s.watcher.primary} · {s.watcher.licence}
+            {t(t("Selected watcher ·") + " ")}
+            {t(s.watcher.primary)} · {s.watcher.licence}
           </p>
           <form
             key={`${s.watcher.email}-${s.watcher.inApp}-${JSON.stringify(s.quietHours)}`}
@@ -149,18 +158,18 @@ export function SettingsView({
             <fieldset disabled={busy || !s.hasWatcher}>
               <label className="pt-check">
                 <input type="checkbox" name="email" defaultChecked={s.watcher.email} />
-                Email
+                {t("Email")}
               </label>
               <label className="pt-check">
                 <input type="checkbox" name="inApp" defaultChecked={s.watcher.inApp} />
-                In-app
+                {t("In-app")}
               </label>
               <label className="pt-check">
                 <input type="checkbox" name="quiet" defaultChecked={!!s.quietHours} />
-                Email quiet hours · Europe/Stockholm
+                {t("Email quiet hours · Europe/Stockholm")}
               </label>
               <label>
-                Quiet hours start
+                {t("Quiet hours start")}
                 <input
                   type="time"
                   name="start"
@@ -169,7 +178,7 @@ export function SettingsView({
                 />
               </label>
               <label>
-                Quiet hours end
+                {t("Quiet hours end")}
                 <input
                   type="time"
                   name="end"
@@ -177,40 +186,42 @@ export function SettingsView({
                   required
                 />
               </label>
-              <button>Save notification preferences</button>
+              <button>{t("Save notification preferences")}</button>
             </fieldset>
           </form>
-          {!s.hasWatcher && <p>Create a watcher before editing its preferences.</p>}
-          {s.error && <p role="alert">{s.error}</p>}
+          {!s.hasWatcher && <p>{t("Create a watcher before editing its preferences.")}</p>}
+          {s.error && <p role="alert">{t(s.error)}</p>}
           <p>
-            Preference: should this channel be used? Delivery: was a particular notification queued,
-            sent or retried? Saving preferences does not rewrite earlier delivery history.
+            {t(
+              "Preference: should this channel be used? Delivery: was a particular notification queued, sent or retried? Saving preferences does not rewrite earlier delivery history.",
+            )}
           </p>
         </>
       )}
       {tab === "Trafikverket" && (
         <>
           <p>
-            Connection: Connected ✓<br />
-            Session: ACTIVE
+            {t("Connection: Connected ✓")}
             <br />
-            Identity: VERIFIED
+            {t("Session: ACTIVE")}
             <br />
-            Last health state: ACTIVE · simulated
+            {t("Identity: VERIFIED")}
+            <br />
+            {t("Last health state: ACTIVE · simulated")}
           </p>
           <details>
-            <summary>Reconnect</summary>
+            <summary>{t("Reconnect")}</summary>
             <p>
-              A healthy session normally blocks a new QR attempt. This demo illustrates an
-              explicitly authorized replacement after an identity change or mismatch. Existing
-              durable state survives until successful replacement.
+              {t(
+                "A healthy session normally blocks a new QR attempt. This demo illustrates an explicitly authorized replacement after an identity change or mismatch. Existing durable state survives until successful replacement.",
+              )}
             </p>
             <button disabled={busy} onClick={() => run("reconnect")}>
-              Simulate authorized reconnect
+              {t("Simulate authorized reconnect")}
             </button>
           </details>
           <details>
-            <summary>View session model</summary>
+            <summary>{t("View session model")}</summary>
             <p>GET /api/traffic/session-status</p>
             <dl>
               {Object.entries({
@@ -222,46 +233,47 @@ export function SettingsView({
                 UNKNOWN: "Insufficient information to classify confidently.",
               }).map(([key, value]) => (
                 <div key={key}>
-                  <dt>{key}</dt>
-                  <dd>{value}</dd>
+                  <dt>{t(key)}</dt>
+                  <dd>{t(value)}</dd>
                 </div>
               ))}
             </dl>
-            <p>An ACTIVE session can have a MISMATCH identity. That is different from EXPIRED.</p>
+            <p>
+              {t("An ACTIVE session can have a MISMATCH identity. That is different from EXPIRED.")}
+            </p>
           </details>
         </>
       )}
       {tab === "Account" && (
         <>
-          <p>Verified fictional account. All changes stay in this tour.</p>
+          <p>{t("Verified fictional account. All changes stay in this tour.")}</p>
           {!confirm ? (
             <button disabled={busy} onClick={() => setConfirm(true)}>
-              Sign out of demo
+              {t("Sign out of demo")}
             </button>
           ) : (
             <div>
-              <p>End the simulated app session? You can restore this demo afterward.</p>
+              <p>{t("End the simulated app session? You can restore this demo afterward.")}</p>
               <button disabled={busy} onClick={() => run("logout")}>
-                Confirm demo sign out
+                {t("Confirm demo sign out")}
               </button>
               <button disabled={busy} onClick={() => setConfirm(false)}>
-                Keep exploring
+                {t("Keep exploring")}
               </button>
             </div>
           )}
           <details>
-            <summary>Other supported account controls</summary>
+            <summary>{t("Other supported account controls")}</summary>
             <p>
-              The source supports revoking other/all app sessions and deleting your account.
-              Deletion requires the current password and an explicit confirmation phrase; the final
-              administrator is protected. These destructive actions are documented here, not
-              executed by this tour.
+              {t(
+                "The source supports revoking other/all app sessions and deleting your account. Deletion requires the current password and an explicit confirmation phrase; the final administrator is protected. These destructive actions are documented here, not executed by this tour.",
+              )}
             </p>
           </details>
         </>
       )}
       {s.operation === "settings" && s.status === "complete" && s.settingsAction !== "overview" && (
-        <p role="status">Demo action completed ✓</p>
+        <p role="status">{t("Demo action completed ✓")}</p>
       )}
     </>
   );

@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useEffect, useId, useRef, useState } from "react";
 
 type SlabMaterial = {
@@ -55,6 +56,7 @@ function IsometricSlab({
   describedBy: string;
   onActivate: () => void;
 }) {
+  const t = useCopy();
   const rise = Math.round(radius * 0.49);
   const left = `${x - radius},${y}`;
   const right = `${x + radius},${y}`;
@@ -67,7 +69,7 @@ function IsometricSlab({
       className="academic-experience-slab"
       strokeLinejoin="round"
       role="button"
-      aria-label={label}
+      aria-label={t(label)}
       aria-describedby={describedBy}
       tabIndex={0}
       onClick={onActivate}
@@ -106,6 +108,7 @@ function IsometricSlab({
 }
 
 export function AcademicExperiencePlates() {
+  const t = useCopy();
   const group = useRef<SVGGElement>(null);
   const resetTimers = useRef(new Map<SlabName, ReturnType<typeof setTimeout>>());
   const [colors, setColors] = useState<Partial<Record<SlabName, number>>>({});
@@ -169,8 +172,9 @@ export function AcademicExperiencePlates() {
   return (
     <g ref={group}>
       <desc id={instructions}>
-        Activate to cycle its color. The original color returns after 30 seconds or when the slabs
-        leave view.
+        {t(
+          "Activate to cycle its color. The original color returns after 30 seconds or when the slabs leave view.",
+        )}
       </desc>
       <defs>
         <radialGradient id={reflection}>

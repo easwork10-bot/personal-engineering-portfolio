@@ -1,27 +1,29 @@
+import { useCopy } from "@/i18n/use-copy";
 export function EmailPacketContents({ kind }: { kind: string }) {
+  const t = useCopy();
   const masked = '{ "code": "••••••" }';
   if (kind === "digits")
     return (
       <div className="rj-transform">
-        <div className="rj-digits" aria-label="Illustrative demo digits">
+        <div className="rj-digits" aria-label={t("Illustrative demo digits")}>
           {"123456".split("").map((digit, i) => (
-            <span key={i}>{digit}</span>
+            <span key={i}>{t(digit)}</span>
           ))}
         </div>
-        <span>↓ combine into one string</span>
+        <span>{t("↓ combine into one string")}</span>
         <strong>code: ••••••</strong>
-        <small>Fixed demo input · not a real one-time code</small>
+        <small>{t("Fixed demo input · not a real one-time code")}</small>
       </div>
     );
   if (kind === "email-gates")
     return (
       <div className="rj-transform">
         <span>
-          requireAuth<strong>SESSION CONTEXT ✓</strong>
+          requireAuth<strong>{t("SESSION CONTEXT ✓")}</strong>
         </span>
         <span>↓</span>
         <span>
-          emailVerificationLimiter<strong>5 / 15 min / user</strong>
+          emailVerificationLimiter<strong>{t("5 / 15 min / user")}</strong>
         </span>
         <span>↓ registrationEmailVerificationSchema</span>
       </div>
@@ -31,11 +33,11 @@ export function EmailPacketContents({ kind }: { kind: string }) {
       <dl className="rj-fields">
         <div>
           <dt>code: ••••••</dt>
-          <dd>string → trim → exactly 6 digits ✓</dd>
+          <dd>{t("string → trim → exactly 6 digits ✓")}</dd>
         </div>
         <div>
-          <dt>Account context</dt>
-          <dd>Provided by authenticated session ✓</dd>
+          <dt>{t("Account context")}</dt>
+          <dd>{t("Provided by authenticated session ✓")}</dd>
         </div>
       </dl>
     );
@@ -54,37 +56,40 @@ export function EmailPacketContents({ kind }: { kind: string }) {
         <dl className="rj-fields">
           <div>
             <dt>code_hash</dt>
-            <dd>████████████ · abstract hash</dd>
+            <dd>{t("████████████ · abstract hash")}</dd>
           </div>
           <div>
             <dt>used_at</dt>
-            <dd>NULL · unused</dd>
+            <dd>{t("NULL · unused")}</dd>
           </div>
           <div>
             <dt>expires_at</dt>
-            <dd>Later than NOW() ✓</dd>
+            <dd>{t("Later than NOW() ✓")}</dd>
           </div>
         </dl>
-        <p>Newest matching record → FOR UPDATE</p>
-        <small>Stored at issuance with bcrypt (12 rounds); expires after 15 minutes.</small>
+        <p>{t("Newest matching record → FOR UPDATE")}</p>
+        <small>{t("Stored at issuance with bcrypt (12 rounds); expires after 15 minutes.")}</small>
       </>
     );
   if (kind === "email-compare")
     return (
       <div className="rj-transform">
         <span>
-          SUBMITTED CODE<strong>••••••</strong>
+          {t("SUBMITTED CODE")}
+          <strong>••••••</strong>
         </span>
         <span>
-          STORED code_hash<strong>████████████</strong>
+          {t("STORED code_hash")}
+          <strong>████████████</strong>
         </span>
         <span>↓ bcrypt.compare(submittedCode, code_hash)</span>
-        <strong>MATCH ✓</strong>
+        <strong>{t("MATCH ✓")}</strong>
         <details>
-          <summary>One-time code protection</summary>
+          <summary>{t("One-time code protection")}</summary>
           <p>
-            Incorrect, expired or used codes are rejected. Rate limits protect repeated attempts.
-            The pending row is locked while comparing; plaintext codes are never stored durably.
+            {t(
+              "Incorrect, expired or used codes are rejected. Rate limits protect repeated attempts. The pending row is locked while comparing; plaintext codes are never stored durably.",
+            )}
           </p>
         </details>
       </div>
@@ -92,19 +97,19 @@ export function EmailPacketContents({ kind }: { kind: string }) {
   if (kind === "email-database")
     return (
       <>
-        <p>BEGIN → row locked → MATCH ✓</p>
+        <p>{t("BEGIN → row locked → MATCH ✓")}</p>
         <dl className="rj-fields">
           <div>
             <dt>users.email_verified_at</dt>
-            <dd>NULL → timestamp ✓</dd>
+            <dd>{t("NULL → timestamp ✓")}</dd>
           </div>
           <div>
             <dt>account_verifications.used_at</dt>
-            <dd>NULL → timestamp ✓</dd>
+            <dd>{t("NULL → timestamp ✓")}</dd>
           </div>
         </dl>
-        <strong>COMMIT · VERIFIED</strong>
-        <p>The code is consumed and cannot verify twice.</p>
+        <strong>{t("COMMIT · VERIFIED")}</strong>
+        <p>{t("The code is consumed and cannot verify twice.")}</p>
       </>
     );
   if (kind === "email-response")
@@ -125,11 +130,12 @@ export function EmailPacketContents({ kind }: { kind: string }) {
     return (
       <div className="rj-transform">
         <span>
-          EMAIL<strong>UNVERIFIED → VERIFIED ✓</strong>
+          {t("EMAIL")}
+          <strong>{t("UNVERIFIED → VERIFIED ✓")}</strong>
         </span>
-        <span>← Back to Product Prototype</span>
-        <strong>IDENTITY</strong>
-        <small>Ready for the next action · no identity request started</small>
+        <span>{t("← Back to Product Prototype")}</span>
+        <strong>{t("IDENTITY")}</strong>
+        <small>{t("Ready for the next action · no identity request started")}</small>
       </div>
     );
   return (
@@ -141,8 +147,8 @@ export function EmailPacketContents({ kind }: { kind: string }) {
           Content-Type: application/json
         </p>
       )}
-      <pre>{masked}</pre>
-      <small>Session-owned context · no email or user ID in the body</small>
+      <pre>{t(masked)}</pre>
+      <small>{t("Session-owned context · no email or user ID in the body")}</small>
     </>
   );
 }

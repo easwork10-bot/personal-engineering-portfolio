@@ -3,8 +3,10 @@ import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { InfrastructureFeature } from "./InfrastructureFeature";
 
-vi.mock("@tanstack/react-router", () => ({
-  Link: ({ to, children }: { to: string; children: ReactNode }) => <a href={to}>{children}</a>,
+vi.mock("@/i18n/LocalizedLink", () => ({
+  LocalizedLink: ({ to, children }: { to: string; children: ReactNode }) => (
+    <a href={to}>{children}</a>
+  ),
 }));
 
 describe("homepage service map", () => {

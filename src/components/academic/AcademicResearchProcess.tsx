@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId } from "react";
 import { THESIS } from "@/content/portfolio";
 import "./academic-research-process.css";
@@ -57,13 +58,14 @@ function ResearchProgressPath() {
 }
 
 export function AcademicResearchProcess() {
+  const t = useCopy();
   return (
     <section
       className="academic-research-process"
       aria-labelledby="academic-research-process-title"
     >
       <div className="academic-research-process__head">
-        <h2 id="academic-research-process-title">Research process</h2>
+        <h2 id="academic-research-process-title">{t("Research process")}</h2>
         <span className="academic-research-process__rule" aria-hidden="true" />
       </div>
       <ol className="academic-research-process__steps" role="list">
@@ -73,8 +75,8 @@ export function AcademicResearchProcess() {
               {String(index + 1).padStart(2, "0")}
             </span>
             <div>
-              <h3>{title}</h3>
-              <p>{description}</p>
+              <h3>{t(title)}</h3>
+              <p>{t(description)}</p>
             </div>
           </li>
         ))}

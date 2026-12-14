@@ -184,6 +184,10 @@
   display: block;
 }
 
+.lab-showcase__overview:lang(sv) > div:last-child dd {
+  white-space: normal;
+}
+
 .lab-showcase__notes {
   margin-block-start: 0.85rem;
   color: rgb(245 231 214 / 78%);
@@ -200,6 +204,10 @@
 }
 
 @media (max-width: 36rem) {
+  .lab-showcase__overview:lang(sv) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .lab-showcase__overview > div {
     --overview-inset: 1.13rem;
   }
@@ -210,6 +218,16 @@
 
   .lab-showcase__overview > div:nth-child(2)::before {
     box-shadow: 0.31rem 0 var(--lab-signal);
+  }
+
+  .lab-showcase__overview:lang(sv) > div {
+    --overview-inset: 0.88rem;
+    padding-inline-end: 0.22rem;
+    overflow-wrap: normal;
+  }
+
+  .lab-showcase__overview:lang(sv) > div:nth-child(2) {
+    --overview-inset: 1.17rem;
   }
 }
 

@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { useCopy } from "@/i18n/use-copy";
+import { LocalizedLink } from "@/i18n/LocalizedLink";
 import { ArrowUpRight, X } from "lucide-react";
 import { useRef } from "react";
 import { SnabbprovPreview } from "@/components/previews/BrowserPreview";
@@ -8,6 +9,7 @@ import { SnabbprovWorkBackdrop, SnabbprovWorkFlow } from "./SnabbprovWorkDiagram
 import "./snabbprov-work.css";
 
 export function SnabbprovWorkShowcase() {
+  const t = useCopy();
   const techStack = useRef<HTMLDialogElement>(null);
   const { name, itemId, category, exhibit } = SNABBPROV;
 
@@ -18,20 +20,21 @@ export function SnabbprovWorkShowcase() {
         <div className="sp-work__layout">
           <header className="sp-work__intro">
             <p className="sp-work__eyebrow">
-              <span>{itemId}</span>
+              <span>{t(itemId)}</span>
               <span aria-hidden="true" />
-              {category}
+              {t(category)}
             </p>
             <h1 id="snabbprov-work-title">
-              {name}
+              {t(name)}
               <span aria-hidden="true">.</span>
             </h1>
-            <p className="sp-work__subtitle">{exhibit.subtitle}</p>
-            <p className="sp-work__description">{exhibit.description}</p>
+            <p className="sp-work__subtitle">{t(exhibit.subtitle)}</p>
+            <p className="sp-work__description">{t(exhibit.description)}</p>
             <div className="sp-work__actions">
-              <Link to="/work/snabbprov/demo" className="sp-work__cta sp-work__cta--demo">
-                View demo <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
+              <LocalizedLink to="/work/snabbprov/demo" className="sp-work__cta sp-work__cta--demo">
+                {t(t("View demo") + " ")}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </LocalizedLink>
               <button
                 type="button"
                 className="sp-work__cta"
@@ -39,7 +42,7 @@ export function SnabbprovWorkShowcase() {
                 aria-controls="snabbprov-tech-stack"
                 onClick={() => techStack.current?.showModal()}
               >
-                Tech stack
+                {t("Tech stack")}
               </button>
             </div>
           </header>
@@ -48,13 +51,13 @@ export function SnabbprovWorkShowcase() {
             <SnabbprovPreview />
           </div>
 
-          <aside className="sp-work__data" aria-label="Provider and data architecture">
+          <aside className="sp-work__data" aria-label={t("Provider and data architecture")}>
             <SnabbprovDataCards />
           </aside>
 
           <aside
             className="sp-work__integrations"
-            aria-label="Integration and infrastructure architecture"
+            aria-label={t("Integration and infrastructure architecture")}
           >
             <SnabbprovIntegrationCards />
           </aside>
@@ -70,24 +73,24 @@ export function SnabbprovWorkShowcase() {
         aria-labelledby="snabbprov-tech-stack-title"
       >
         <header className="sp-work__stack-header">
-          <h2 id="snabbprov-tech-stack-title">Snabbprov tech stack</h2>
+          <h2 id="snabbprov-tech-stack-title">{t("Snabbprov tech stack")}</h2>
           <form method="dialog">
-            <button type="submit" aria-label="Close tech stack">
+            <button type="submit" aria-label={t("Close tech stack")}>
               <X size={22} aria-hidden="true" />
             </button>
           </form>
         </header>
-        <p className="sp-work__stack-description">{SNABBPROV.description}</p>
-        <ul className="sp-work__stack-list" aria-label="Technologies" role="list">
+        <p className="sp-work__stack-description">{t(SNABBPROV.description)}</p>
+        <ul className="sp-work__stack-list" aria-label={t("Technologies")} role="list">
           {SNABBPROV.stack.map((technology) => (
-            <li key={technology}>{technology}</li>
+            <li key={technology}>{t(technology)}</li>
           ))}
         </ul>
         <dl className="sp-work__implementation">
           {SNABBPROV.areas.map(([title, description]) => (
             <div key={title}>
-              <dt>{title}</dt>
-              <dd>{description}</dd>
+              <dt>{t(title)}</dt>
+              <dd>{t(description)}</dd>
             </div>
           ))}
         </dl>

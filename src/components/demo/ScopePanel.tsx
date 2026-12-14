@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { LocalizedLink } from "@/i18n/LocalizedLink";
 import { experimentState } from "./scopeScenario";
 import type { NodeId } from "./scenario";
 type Props = { index: number; onInspect: (id: NodeId) => void };
@@ -62,7 +62,7 @@ export function ScopeProduct({
             <button onClick={onExplore ?? (() => onInspect("decision"))}>
               Explore architecture
             </button>
-            <Link to="/work">Back to Work</Link>
+            <LocalizedLink to="/work">Back to Work</LocalizedLink>
           </div>
         </>
       ) : (

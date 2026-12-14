@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId } from "react";
 
 type Point = readonly [x: number, y: number];
@@ -909,6 +910,7 @@ function Antenna({ id }: { id: string }) {
 }
 
 export function InfrastructureLabHouse() {
+  const t = useCopy();
   const id = useId();
   return (
     <svg
@@ -920,10 +922,11 @@ export function InfrastructureLabHouse() {
       focusable="false"
       pointerEvents="none"
     >
-      <title id={`${id}-title`}>Personal Infrastructure Lab architectural cutaway</title>
+      <title id={`${id}-title`}>{t("Personal Infrastructure Lab architectural cutaway")}</title>
       <desc id={`${id}-description`}>
-        An illustrated server house with a satellite dish, racks, Docker and Linux emblems, raised
-        steps and red foliage against a hatched sun.
+        {t(
+          "An illustrated server house with a satellite dish, racks, Docker and Linux emblems, raised steps and red foliage against a hatched sun.",
+        )}
       </desc>
       <Materials id={id} />
       <circle cx="655" cy="175" r="142" fill={paint(id, "sun")} />

@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId, type ReactNode } from "react";
 import { INFRA_LAB, type InfrastructureLayer } from "@/content/portfolio";
 
@@ -77,6 +78,7 @@ function ServiceCabinet({
   onSelect: (layer: InfrastructureLayer) => void;
   children: ReactNode;
 }) {
+  const t = useCopy();
   const { front, side, top, outline, litEdge } = cabinetColors[tone];
 
   return (
@@ -87,7 +89,7 @@ function ServiceCabinet({
       transform={`translate(${x} ${y}) scale(${size})`}
       role="button"
       tabIndex={0}
-      aria-label={label}
+      aria-label={t(label)}
       aria-pressed={selected}
       onClick={() => onSelect(layer)}
       onKeyDown={(event) => {
@@ -129,7 +131,7 @@ function ServiceCabinet({
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        {children}
+        {t(children)}
       </g>
     </g>
   );
@@ -445,6 +447,7 @@ export function InfrastructureIllustration({
   showSelectionDetail: boolean;
   onSelect: (layer: InfrastructureLayer) => void;
 }) {
+  const t = useCopy();
   const id = useId();
   const panel = `${id}-infra-plane`;
   const flow = `${id}-infra-flow`;
@@ -456,7 +459,7 @@ export function InfrastructureIllustration({
       className="infra-illustration"
       viewBox="0 0 1060 535"
       role="group"
-      aria-label="Infrastructure diagram"
+      aria-label={t("Infrastructure diagram")}
       focusable="false"
     >
       <defs>
@@ -501,7 +504,7 @@ export function InfrastructureIllustration({
             key={k}
             {...placement}
             layer={k}
-            label={`${String(index + 1).padStart(2, "0")} / ${k} — ${v}`}
+            label={t(`${String(index + 1).padStart(2, "0")} / ${t(k)} — ${t(v)}`)}
             selected={selectedLayer === k}
             showSelectionDetail={showSelectionDetail}
             onSelect={onSelect}

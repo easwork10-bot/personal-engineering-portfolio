@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId } from "react";
 import "./lab-architecture.css";
 
@@ -180,6 +181,7 @@ function Slab({
   placement: SlabPlacement;
   compact: boolean;
 }) {
+  const t = useCopy();
   const { id, left, top, width, height, slant } = placement;
   const { title, caption, description } = labels[id];
   const foundation = id === "foundation";
@@ -213,7 +215,7 @@ function Slab({
       data-lab-node={id}
       role="group"
       tabIndex={0}
-      aria-label={`${title}. ${description}.`}
+      aria-label={t(`${t(title)}. ${t(description)}.`)}
     >
       <polygon points={shadowFace} fill="#02070b" opacity=".46" transform="translate(3 5)" />
       <polygon points={shadowFace} fill="#1a1c20" stroke={outline} strokeWidth="2.5" />
@@ -240,7 +242,7 @@ function Slab({
         fontSize={titleSize}
         textAnchor="middle"
       >
-        {title}
+        {t(title)}
       </text>
       {caption && (
         <text
@@ -250,7 +252,7 @@ function Slab({
           fontSize={compact ? 14 : foundation ? 21 : 18}
           textAnchor="middle"
         >
-          {caption}
+          {t(caption)}
         </text>
       )}
       <polygon className="lab-architecture__focus" points={topFace} />
@@ -275,6 +277,7 @@ function Router({
   placement: Box;
   compact: boolean;
 }) {
+  const t = useCopy();
   const { left, top, width, height } = placement;
   const right = left + width;
   const bottom = top + height;
@@ -292,7 +295,7 @@ function Router({
       data-lab-node="router"
       role="group"
       tabIndex={0}
-      aria-label="OmniRoute. OpenAI-compatible API for local and cloud routing."
+      aria-label={t("OmniRoute. OpenAI-compatible API for local and cloud routing.")}
     >
       <path
         d={`${face}${side}${underside}`}
@@ -332,9 +335,9 @@ function Router({
         fontSize={compact ? 15 : 20}
         textAnchor="middle"
       >
-        <tspan x={center}>OpenAI-compatible API</tspan>
+        <tspan x={center}>{t("OpenAI-compatible API")}</tspan>
         <tspan x={center} dy={compact ? 17 : 22}>
-          (local / cloud routing)
+          {t("(local / cloud routing)")}
         </tspan>
       </text>
       <path className="lab-architecture__focus" d={face} />
@@ -364,6 +367,7 @@ function Cable({ connection, compact }: { connection: Connection; compact: boole
 }
 
 function ArchitectureArt({ compact = false }: { compact?: boolean }) {
+  const t = useCopy();
   const id = useId();
   const layout = compact ? compactLayout : wideLayout;
 
@@ -375,10 +379,11 @@ function ArchitectureArt({ compact = false }: { compact?: boolean }) {
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-description`}
     >
-      <title id={`${id}-title`}>AI lab architecture</title>
+      <title id={`${id}-title`}>{t("AI lab architecture")}</title>
       <desc id={`${id}-description`}>
-        Coding agents connect to OmniRoute, which routes requests to local and cloud models. MCP
-        integrations and permission controls sit above a Docker Compose foundation.
+        {t(
+          "Coding agents connect to OmniRoute, which routes requests to local and cloud models. MCP integrations and permission controls sit above a Docker Compose foundation.",
+        )}
       </desc>
       <ArtMaterials id={id} />
       <g aria-hidden="true">

@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 const ink = "#3c3435";
 const mutedInk = "#8a7c7e";
 const paper = "#fbf8f6";
@@ -188,6 +189,7 @@ function DeliveryBox({
 }
 
 function ReceivingRack() {
+  const t = useCopy();
   return (
     <g>
       <path d="M818 505L823 356L830 349L984 349L996 358L997 506Z" fill="#e8dcda" stroke="none" />
@@ -224,7 +226,7 @@ function ReceivingRack() {
         fill={ink}
         stroke="none"
       >
-        RECEIVING
+        {t("RECEIVING")}
       </text>
       <path d="M800 502H1023M986 498H1010" fill="none" stroke={mutedInk} strokeWidth="1" />
     </g>

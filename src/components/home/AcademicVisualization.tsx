@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId, useState, type PointerEvent } from "react";
 import { AcademicSymbolicMarks } from "./AcademicSymbolicMarks";
 import { observations, symbolicObservations, type Observation } from "./academic-observations";
@@ -508,6 +509,7 @@ function SpatialGuides({ id }: { id: string }) {
 }
 
 function DiagramCallouts({ selected, hovered }: { selected: Layer | null; hovered: Layer | null }) {
+  const t = useCopy();
   return (
     <g>
       <g fill={red}>
@@ -551,7 +553,7 @@ function DiagramCallouts({ selected, hovered }: { selected: Layer | null; hovere
             fontSize="15"
             fontWeight="600"
           >
-            {label}
+            {t(label)}
           </text>
         </g>
       ))}
@@ -564,6 +566,7 @@ function DiagramCallouts({ selected, hovered }: { selected: Layer | null; hovere
 }
 
 export function AcademicVisualization() {
+  const t = useCopy();
   const id = useId();
   const [selected, setSelected] = useState<Layer | null>(null);
   const [hovered, setHovered] = useState<Layer | null>(null);
@@ -615,14 +618,11 @@ export function AcademicVisualization() {
         aria-describedby={`${id}-description`}
         focusable="false"
       >
-        <title id={`${id}-title`}>Three ways to visualize coordinate uncertainty</title>
+        <title id={`${id}-title`}>{t("Three ways to visualize coordinate uncertainty")}</title>
         <desc id={`${id}-description`}>
-          The top plane shows XY displacement arrows with a dot at each starting position. Red means
-          positive X displacement and navy means negative X displacement. Four of the same
-          observations appear on the middle plane. Filled blue dots mark original XY positions and
-          red rings mark transformed positions. Dotted guides link original positions to signed Z
-          deviations from a fixed zero reference beginning at the plane origin. The bottom plane
-          shows spatial vectors. All values are schematic.
+          {t(
+            "The top plane shows XY displacement arrows with a dot at each starting position. Red means positive X displacement and navy means negative X displacement. Four of the same observations appear on the middle plane. Filled blue dots mark original XY positions and red rings mark transformed positions. Dotted guides link original positions to signed Z deviations from a fixed zero reference beginning at the plane origin. The bottom plane shows spatial vectors. All values are schematic.",
+          )}
         </desc>
         <DiagramDefs id={id} />
         <SpatialGuides id={id} />
@@ -667,7 +667,7 @@ export function AcademicVisualization() {
             top: `${(100 * (y + 16)) / diagramHeight}%`,
             width: `${(100 * width) / diagramWidth}%`,
           }}
-          aria-label={label}
+          aria-label={t(label)}
           aria-pressed={selected === layer}
           onClick={() => toggle(layer)}
           onPointerEnter={(event) => preview(layer, event)}
@@ -693,7 +693,7 @@ export function AcademicVisualization() {
                 width: `${(100 * (Math.abs(endX - x) + 13)) / diagramWidth}%`,
                 height: `${(100 * (Math.abs(endY - y) + 13)) / diagramHeight}%`,
               }}
-              aria-label={`Observation ${id}, ${sign} Z deviation`}
+              aria-label={t("Observation {id}, {sign} Z deviation", { id, sign: t(sign) })}
               aria-pressed={pinnedObservation === id}
               onPointerEnter={(event) => {
                 if (event.pointerType === "mouse") setHoveredObservation(id);

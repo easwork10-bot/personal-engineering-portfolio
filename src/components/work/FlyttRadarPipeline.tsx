@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { FLYTTRADAR_MURAL } from "@/content/portfolio";
 import "./flyttradar-pipeline.css";
 
@@ -54,6 +55,7 @@ function DraftArrows() {
 }
 
 export function FlyttRadarPipeline() {
+  const t = useCopy();
   return (
     <section
       id="flyttradar-pipeline"
@@ -62,15 +64,15 @@ export function FlyttRadarPipeline() {
       tabIndex={-1}
     >
       <header className="fr-pipeline__heading">
-        <h3 id="flyttradar-pipeline-title">Engineering sketch / signal pipeline</h3>
-        <span>Illustrative sources</span>
+        <h3 id="flyttradar-pipeline-title">{t("Engineering sketch / signal pipeline")}</h3>
+        <span>{t("Illustrative sources")}</span>
       </header>
-      <ol className="fr-pipeline__stages" role="list" aria-label="Architecture stages">
+      <ol className="fr-pipeline__stages" role="list" aria-label={t("Architecture stages")}>
         {FLYTTRADAR_MURAL.stages.map(({ title, lines }, index) => {
           const list = index === 0 || index === 1 || index === 4;
           return (
             <li key={title} className="fr-pipeline__stage">
-              <h4>{title}</h4>
+              <h4>{t(title)}</h4>
               <div className="fr-pipeline__stage-body">
                 {index === 2 && <ModelNodes />}
                 {index === 3 && <FlyttRadarDatabaseGlyph className="fr-pipeline__icon" />}
@@ -83,14 +85,14 @@ export function FlyttRadarPipeline() {
                           label === "FlyttScore" ? "fr-pipeline__node--featured" : undefined
                         }
                       >
-                        {label}
+                        {t(label)}
                       </li>
                     ))}
                   </ul>
                 ) : (
                   <p>
                     {lines.map((label) => (
-                      <span key={label}>{label}</span>
+                      <span key={label}>{t(label)}</span>
                     ))}
                   </p>
                 )}
@@ -99,10 +101,10 @@ export function FlyttRadarPipeline() {
           );
         })}
       </ol>
-      <ol className="fr-pipeline__processing" role="list" aria-label="Processing steps">
+      <ol className="fr-pipeline__processing" role="list" aria-label={t("Processing steps")}>
         {FLYTTRADAR_MURAL.lifecycle.map((step) => (
           <li key={step} data-step={step}>
-            {step}
+            {t(step)}
           </li>
         ))}
       </ol>

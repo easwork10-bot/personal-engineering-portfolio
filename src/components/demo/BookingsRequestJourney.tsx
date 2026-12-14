@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { bookingFixture } from "./tourShared";
 import { useState, type CSSProperties } from "react";
 import { JourneyRail, DataPacket } from "./AccountRequestJourney";
@@ -17,6 +18,7 @@ export function BookingJourney({
   onPause: () => void;
   onReplay: () => void;
 }) {
+  const t = useCopy();
   const sync = state.operation === "bookingSync";
   const stages = sync ? bookingSyncJourney : bookingReadJourney;
   const labels = sync ? bookingSyncRail : bookingReadRail;
@@ -39,16 +41,18 @@ export function BookingJourney({
     >
       <div className="rj-heading">
         <span>
-          {sync ? "CURRENT BOOKINGS / BACKGROUND SYNC" : "CURRENT BOOKINGS / APPLICATION READ"}
+          {t(sync ? "CURRENT BOOKINGS / BACKGROUND SYNC" : "CURRENT BOOKINGS / APPLICATION READ")}
         </span>
         <span>
           {state.index + 1} / {stages.length}
         </span>
       </div>
       <p className="rj-completed">
-        {sync
-          ? "Optional explainer · saved booking remains visible"
-          : "Provider: quiet · no external request on navigation"}
+        {t(
+          sync
+            ? "Optional explainer · saved booking remains visible"
+            : "Provider: quiet · no external request on navigation",
+        )}
       </p>
       <JourneyRail
         labels={labels}
@@ -61,35 +65,38 @@ export function BookingJourney({
       </div>
       <div className="rj-focus">
         <div className="rj-focus-label">
-          <span>{inspecting ? "INSPECTING" : "CURRENT TRANSFORMATION"}</span>
-          <span>{state.status.toUpperCase()}</span>
+          <span>{t(inspecting ? "INSPECTING" : "CURRENT TRANSFORMATION")}</span>
+          <span>{t(state.status.toUpperCase())}</span>
         </div>
         <div className="rj-station-tabs">
           {stages.map(
             (s, i) =>
               s.rail === stage.rail && (
                 <button key={s.kind} aria-pressed={i === index} onClick={() => inspect(i)}>
-                  {s.title}
+                  {t(s.title)}
                 </button>
               ),
           )}
         </div>
         <DataPacket
-          title={stage.title}
-          label="CURRENT BOOKINGS"
-          caption={
+          title={t(stage.title)}
+          label={t("CURRENT BOOKINGS")}
+          caption={t(
             sync
               ? "→ BACKGROUND WORK"
               : stage.rail >= 5
                 ? "← SAVED STATE RESPONSE"
-                : "→ APPLICATION READ"
-          }
+                : "→ APPLICATION READ",
+          )}
         >
           <div className="rj-transform">
-            <strong>{stage.transformation}</strong>
+            <strong>{t(stage.transformation)}</strong>
           </div>
           {["request", "boundary", "auth"].includes(stage.kind) && (
-            <pre>GET /api/traffic/current-bookings{"\n"}App session · authenticated user</pre>
+            <pre>
+              GET /api/traffic/current-bookings{"\n"}
+              {t("App session · authenticated user")}
+            </pre>
           )}
           {stage.kind === "read" && (
             <pre>
@@ -102,7 +109,7 @@ export function BookingJourney({
             <dl className="rj-fields">
               <div>
                 <dt>examinationName</dt>
-                <dd>{bookingFixture.exam}</dd>
+                <dd>{t(bookingFixture.exam)}</dd>
               </div>
               <div>
                 <dt>locationName</dt>
@@ -114,16 +121,16 @@ export function BookingJourney({
               </div>
               <div>
                 <dt>Data</dt>
-                <dd>DEMO DATA</dd>
+                <dd>{t("DEMO DATA")}</dd>
               </div>
             </dl>
           )}
           {stage.kind === "user-sync" && (
             <div className="rj-transform">
-              <span>Watcher 1 · Watcher 2 · Watcher 3</span>
-              <span>↓ same user</span>
-              <strong>ONE booking-sync responsibility</strong>
-              <small>Illustrative grouping, not three real saved watchers</small>
+              <span>{t("Watcher 1 · Watcher 2 · Watcher 3")}</span>
+              <span>{t("↓ same user")}</span>
+              <strong>{t("ONE booking-sync responsibility")}</strong>
+              <small>{t("Illustrative grouping, not three real saved watchers")}</small>
             </div>
           )}
           {stage.kind === "provider-request" && (
@@ -143,22 +150,22 @@ export function BookingJourney({
           {stage.kind === "preserve" && (
             <dl className="rj-fields">
               <div>
-                <dt>Successful provider read</dt>
-                <dd>Replace snapshot ✓</dd>
+                <dt>{t("Successful provider read")}</dt>
+                <dd>{t("Replace snapshot ✓")}</dd>
               </div>
               <div>
-                <dt>Failed provider read</dt>
-                <dd>Keep previous snapshot ✓</dd>
+                <dt>{t("Failed provider read")}</dt>
+                <dd>{t("Keep previous snapshot ✓")}</dd>
               </div>
             </dl>
           )}
         </DataPacket>
         <div className="rj-controls">
           <button disabled={index === 0} onClick={() => inspect(index - 1)}>
-            ← Previous detail
+            {t("← Previous detail")}
           </button>
           <button disabled={index === stages.length - 1} onClick={() => inspect(index + 1)}>
-            Next detail →
+            {t("Next detail →")}
           </button>
           <button
             onClick={() => {
@@ -166,22 +173,23 @@ export function BookingJourney({
               onReplay();
             }}
           >
-            Replay {sync ? "booking sync" : "bookings read"}
+            {t(t("Replay") + " ")}
+            {t(sync ? "booking sync" : "bookings read")}
           </button>
         </div>
       </div>
       <div className="rj-explanation" aria-live="polite">
         <div>
-          <small>CURRENT STATION</small>
-          <p>{stage.title}</p>
+          <small>{t("CURRENT STATION")}</small>
+          <p>{t(stage.title)}</p>
         </div>
         <div>
-          <small>TRANSFORMATION</small>
-          <p>{stage.transformation}</p>
+          <small>{t("TRANSFORMATION")}</small>
+          <p>{t(stage.transformation)}</p>
         </div>
         <div>
-          <small>WHY</small>
-          <p>{stage.why}</p>
+          <small>{t("WHY")}</small>
+          <p>{t(stage.why)}</p>
         </div>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/use-copy";
 import { useId } from "react";
 import { FLYTTRADAR_MURAL as content } from "@/content/portfolio";
 import { FlyttRadarDatabaseGlyph } from "./FlyttRadarPipeline";
@@ -40,13 +41,14 @@ function ScoreChart() {
 }
 
 export function FlyttRadarScoreRail() {
+  const t = useCopy();
   return (
-    <aside className="fr-work-score-rail" aria-label="FlyttRadar score and storage">
+    <aside className="fr-work-score-rail" aria-label={t("FlyttRadar score and storage")}>
       <div className="fr-work-score-rail__guide">
         <p>
-          Signals from
+          {t("Signals from")}
           <br />
-          real world data.
+          {t("real world data.")}
         </p>
         <svg viewBox="0 0 192 93" aria-hidden="true" focusable="false" fill="none">
           <path d="M161 12c21 7 31 26 24 48 M8 61c-7 12 2 24 16 28m-6-5 6 5-8 3" />
@@ -55,23 +57,23 @@ export function FlyttRadarScoreRail() {
       <div className="fr-work-score-rail__score">
         <ScoreChart />
         <h3>FlyttScore</h3>
-        <dl aria-label="Illustrative FlyttScore breakdown">
+        <dl aria-label={t("Illustrative FlyttScore breakdown")}>
           {content.scores.map(([label, value]) => (
             <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+              <dt>{t(label)}</dt>
+              <dd>{t(value)}</dd>
             </div>
           ))}
         </dl>
-        <small>Illustrative score</small>
+        <small>{t("Illustrative score")}</small>
       </div>
       <div className="fr-work-score-rail__storage">
         <FlyttRadarDatabaseGlyph className="fr-work-score-rail__storage-icon" />
         <div>
-          <h3>{content.database.name}</h3>
+          <h3>{t(content.database.name)}</h3>
           <p>
             {content.database.storage.map((detail) => (
-              <span key={detail}>{detail}</span>
+              <span key={detail}>{t(detail)}</span>
             ))}
           </p>
         </div>
@@ -81,12 +83,13 @@ export function FlyttRadarScoreRail() {
 }
 
 function RegionalMap() {
+  const t = useCopy();
   return (
     <figure className="fr-work-geo-rail__region">
       <svg
         viewBox="0 0 207 127"
         role="img"
-        aria-label="Schematic regional markers for Bollnäs, Gävle and Söderhamn"
+        aria-label={t("Schematic regional markers for Bollnäs, Gävle and Söderhamn")}
       >
         <path
           d="m59 4 13 7-2 9-7 12-3 10-8 11 1 8-8 7-4 12-7 3-7 10-2 9-7 20-14-5 3-8 1-12-3-9 7-10 6-9 2-12 7-13 6-9 2-10 8-9 2-9Z"
@@ -119,20 +122,21 @@ function RegionalMap() {
           </text>
         </g>
       </svg>
-      <figcaption>Schematic locations</figcaption>
+      <figcaption>{t("Schematic locations")}</figcaption>
     </figure>
   );
 }
 
 function SignalTrend() {
+  const t = useCopy();
   const hatch = useId();
   const trendLine = `M${trendPoints.map((point) => point.join(" ")).join("L")}`;
 
   return (
     <figure className="fr-work-geo-rail__trend">
       <figcaption>
-        <span>Signal trend</span>
-        <small>Illustrative</small>
+        <span>{t("Signal trend")}</span>
+        <small>{t("Illustrative")}</small>
       </figcaption>
       <svg viewBox="0 0 254 69" aria-hidden="true" focusable="false">
         <defs>
@@ -158,17 +162,18 @@ function SignalTrend() {
 }
 
 export function FlyttRadarGeoRail() {
+  const t = useCopy();
   return (
-    <aside className="fr-work-geo-rail" aria-label="FlyttRadar geospatial concepts">
+    <aside className="fr-work-geo-rail" aria-label={t("FlyttRadar geospatial concepts")}>
       <RegionalMap />
       <div className="fr-work-geo-rail__analysis">
         <div className="fr-work-geo-rail__analysis-header">
-          <h3>Geospatial analysis</h3>
-          <small>Concepts</small>
+          <h3>{t("Geospatial analysis")}</h3>
+          <small>{t("Concepts")}</small>
         </div>
-        <ul aria-label="Illustrative geospatial analysis concepts" role="list">
+        <ul aria-label={t("Illustrative geospatial analysis concepts")} role="list">
           {content.geo.map((concept) => (
-            <li key={concept}>{concept}</li>
+            <li key={concept}>{t(concept)}</li>
           ))}
         </ul>
       </div>

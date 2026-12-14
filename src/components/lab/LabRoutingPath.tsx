@@ -1,3 +1,4 @@
+import { useCopy, useLocale } from "@/i18n/use-copy";
 import type { CSSProperties } from "react";
 import { AI_LAB } from "@/content/portfolio";
 import "./lab-routing-path.css";
@@ -16,6 +17,16 @@ const stages = [
   { area: 5, line: "", node: [1009, 55], label: [974, 77], compactX: 19 },
   { area: 6, line: "Secret", node: [1186, 20], label: [1152, 56], compactX: 35 },
   { area: 8, line: "Multi-agent", node: [1375, 41], label: [1327, 63], compactX: 21 },
+] as const;
+
+const swedishStageLines = [
+  ["Routning till", "lokala och moln-LLM:er"],
+  ["Kodagenter"],
+  ["MCP-", "integrationer"],
+  ["OpenAI-", "kompatibla API:er"],
+  ["Behörigheter"],
+  ["Hantering av", "hemligheter"],
+  ["Experiment med", "flera agenter"],
 ] as const;
 
 const horizontalSegments: readonly Segment[] = [
@@ -83,14 +94,25 @@ function RoutingTrace({ vertical = false }: { vertical?: boolean }) {
 }
 
 export function LabRoutingPath() {
+  const t = useCopy();
+  const swedish = useLocale() === "sv";
   return (
     <div className="lab-routing-path">
       <div className="lab-routing-path__layout">
         <RoutingTrace />
         <RoutingTrace vertical />
-        <ol className="lab-routing-path__stages" role="list" aria-label="AI lab routing pathway">
+        <ol
+          className="lab-routing-path__stages"
+          role="list"
+          aria-label={t("AI lab routing pathway")}
+        >
           {stages.map(({ area, line, label: [x, y] }, index) => {
             const title = AI_LAB.areas[area] ?? "";
+            const [first, second] = swedish
+              ? swedishStageLines[index]!
+              : line
+                ? [title.slice(0, line.length), title.slice(line.length)]
+                : [title];
 
             return (
               <li
@@ -104,14 +126,8 @@ export function LabRoutingPath() {
                   } as CSSProperties
                 }
               >
-                {line ? (
-                  <>
-                    {title.slice(0, line.length)}
-                    <span>{title.slice(line.length)}</span>
-                  </>
-                ) : (
-                  title
-                )}
+                {t(first)}
+                {second && <span>{second}</span>}
               </li>
             );
           })}

@@ -9,222 +9,233 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as AcademicRouteImport } from './routes/academic'
-import { Route as ExperienceRouteImport } from './routes/experience'
-import { Route as LabRouteImport } from './routes/lab'
-import { Route as WorkRouteImport } from './routes/work'
-import { Route as WorkFlyttradarDemoRouteImport } from './routes/work_.flyttradar.demo'
-import { Route as WorkSnabbprovDemoRouteImport } from './routes/work_.snabbprov.demo'
-import { Route as WorkSnabbprovDemoQrRouteImport } from './routes/work_.snabbprov.demo_.qr'
+import { Route as Char123LanguageChar125RouteImport } from './routes/{-$language}'
+import { Route as Char123LanguageChar125AboutRouteImport } from './routes/{-$language}_.about'
+import { Route as Char123LanguageChar125AcademicRouteImport } from './routes/{-$language}_.academic'
+import { Route as Char123LanguageChar125ExperienceRouteImport } from './routes/{-$language}_.experience'
+import { Route as Char123LanguageChar125LabRouteImport } from './routes/{-$language}_.lab'
+import { Route as Char123LanguageChar125WorkRouteImport } from './routes/{-$language}_.work'
+import { Route as Char123LanguageChar125WorkFlyttradarDemoRouteImport } from './routes/{-$language}_.work_.flyttradar.demo'
+import { Route as Char123LanguageChar125WorkSnabbprovDemoRouteImport } from './routes/{-$language}_.work_.snabbprov.demo'
+import { Route as Char123LanguageChar125WorkSnabbprovDemoQrRouteImport } from './routes/{-$language}_.work_.snabbprov.demo_.qr'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const Char123LanguageChar125Route = Char123LanguageChar125RouteImport.update({
+  id: '/{-$language}',
+  path: '/{-$language}',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AcademicRoute = AcademicRouteImport.update({
-  id: '/academic',
-  path: '/academic',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExperienceRoute = ExperienceRouteImport.update({
-  id: '/experience',
-  path: '/experience',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LabRoute = LabRouteImport.update({
-  id: '/lab',
-  path: '/lab',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkRoute = WorkRouteImport.update({
-  id: '/work',
-  path: '/work',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkFlyttradarDemoRoute = WorkFlyttradarDemoRouteImport.update({
-  id: '/work_/flyttradar/demo',
-  path: '/work/flyttradar/demo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkSnabbprovDemoRoute = WorkSnabbprovDemoRouteImport.update({
-  id: '/work_/snabbprov/demo',
-  path: '/work/snabbprov/demo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkSnabbprovDemoQrRoute = WorkSnabbprovDemoQrRouteImport.update({
-  id: '/work_/snabbprov/demo_/qr',
-  path: '/work/snabbprov/demo/qr',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const Char123LanguageChar125AboutRoute =
+  Char123LanguageChar125AboutRouteImport.update({
+    id: '/{-$language}_/about',
+    path: '/{-$language}/about',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LanguageChar125AcademicRoute =
+  Char123LanguageChar125AcademicRouteImport.update({
+    id: '/{-$language}_/academic',
+    path: '/{-$language}/academic',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LanguageChar125ExperienceRoute =
+  Char123LanguageChar125ExperienceRouteImport.update({
+    id: '/{-$language}_/experience',
+    path: '/{-$language}/experience',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LanguageChar125LabRoute =
+  Char123LanguageChar125LabRouteImport.update({
+    id: '/{-$language}_/lab',
+    path: '/{-$language}/lab',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LanguageChar125WorkRoute =
+  Char123LanguageChar125WorkRouteImport.update({
+    id: '/{-$language}_/work',
+    path: '/{-$language}/work',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LanguageChar125WorkFlyttradarDemoRoute =
+  Char123LanguageChar125WorkFlyttradarDemoRouteImport.update({
+    id: '/{-$language}_/work_/flyttradar/demo',
+    path: '/{-$language}/work/flyttradar/demo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LanguageChar125WorkSnabbprovDemoRoute =
+  Char123LanguageChar125WorkSnabbprovDemoRouteImport.update({
+    id: '/{-$language}_/work_/snabbprov/demo',
+    path: '/{-$language}/work/snabbprov/demo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LanguageChar125WorkSnabbprovDemoQrRoute =
+  Char123LanguageChar125WorkSnabbprovDemoQrRouteImport.update({
+    id: '/{-$language}_/work_/snabbprov/demo_/qr',
+    path: '/{-$language}/work/snabbprov/demo/qr',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/academic': typeof AcademicRoute
-  '/experience': typeof ExperienceRoute
-  '/lab': typeof LabRoute
-  '/work': typeof WorkRoute
-  '/work/flyttradar/demo': typeof WorkFlyttradarDemoRoute
-  '/work/snabbprov/demo': typeof WorkSnabbprovDemoRoute
-  '/work/snabbprov/demo/qr': typeof WorkSnabbprovDemoQrRoute
+  '/{-$language}': typeof Char123LanguageChar125Route
+  '/{-$language}/about': typeof Char123LanguageChar125AboutRoute
+  '/{-$language}/academic': typeof Char123LanguageChar125AcademicRoute
+  '/{-$language}/experience': typeof Char123LanguageChar125ExperienceRoute
+  '/{-$language}/lab': typeof Char123LanguageChar125LabRoute
+  '/{-$language}/work': typeof Char123LanguageChar125WorkRoute
+  '/{-$language}/work/flyttradar/demo': typeof Char123LanguageChar125WorkFlyttradarDemoRoute
+  '/{-$language}/work/snabbprov/demo': typeof Char123LanguageChar125WorkSnabbprovDemoRoute
+  '/{-$language}/work/snabbprov/demo/qr': typeof Char123LanguageChar125WorkSnabbprovDemoQrRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/academic': typeof AcademicRoute
-  '/experience': typeof ExperienceRoute
-  '/lab': typeof LabRoute
-  '/work': typeof WorkRoute
-  '/work/flyttradar/demo': typeof WorkFlyttradarDemoRoute
-  '/work/snabbprov/demo': typeof WorkSnabbprovDemoRoute
-  '/work/snabbprov/demo/qr': typeof WorkSnabbprovDemoQrRoute
+  '/{-$language}': typeof Char123LanguageChar125Route
+  '/{-$language}/about': typeof Char123LanguageChar125AboutRoute
+  '/{-$language}/academic': typeof Char123LanguageChar125AcademicRoute
+  '/{-$language}/experience': typeof Char123LanguageChar125ExperienceRoute
+  '/{-$language}/lab': typeof Char123LanguageChar125LabRoute
+  '/{-$language}/work': typeof Char123LanguageChar125WorkRoute
+  '/{-$language}/work/flyttradar/demo': typeof Char123LanguageChar125WorkFlyttradarDemoRoute
+  '/{-$language}/work/snabbprov/demo': typeof Char123LanguageChar125WorkSnabbprovDemoRoute
+  '/{-$language}/work/snabbprov/demo/qr': typeof Char123LanguageChar125WorkSnabbprovDemoQrRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/academic': typeof AcademicRoute
-  '/experience': typeof ExperienceRoute
-  '/lab': typeof LabRoute
-  '/work': typeof WorkRoute
-  '/work_/flyttradar/demo': typeof WorkFlyttradarDemoRoute
-  '/work_/snabbprov/demo': typeof WorkSnabbprovDemoRoute
-  '/work_/snabbprov/demo_/qr': typeof WorkSnabbprovDemoQrRoute
+  '/{-$language}': typeof Char123LanguageChar125Route
+  '/{-$language}_/about': typeof Char123LanguageChar125AboutRoute
+  '/{-$language}_/academic': typeof Char123LanguageChar125AcademicRoute
+  '/{-$language}_/experience': typeof Char123LanguageChar125ExperienceRoute
+  '/{-$language}_/lab': typeof Char123LanguageChar125LabRoute
+  '/{-$language}_/work': typeof Char123LanguageChar125WorkRoute
+  '/{-$language}_/work_/flyttradar/demo': typeof Char123LanguageChar125WorkFlyttradarDemoRoute
+  '/{-$language}_/work_/snabbprov/demo': typeof Char123LanguageChar125WorkSnabbprovDemoRoute
+  '/{-$language}_/work_/snabbprov/demo_/qr': typeof Char123LanguageChar125WorkSnabbprovDemoQrRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/about'
-    | '/academic'
-    | '/experience'
-    | '/lab'
-    | '/work'
-    | '/work/flyttradar/demo'
-    | '/work/snabbprov/demo'
-    | '/work/snabbprov/demo/qr'
+    | '/{-$language}'
+    | '/{-$language}/about'
+    | '/{-$language}/academic'
+    | '/{-$language}/experience'
+    | '/{-$language}/lab'
+    | '/{-$language}/work'
+    | '/{-$language}/work/flyttradar/demo'
+    | '/{-$language}/work/snabbprov/demo'
+    | '/{-$language}/work/snabbprov/demo/qr'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/about'
-    | '/academic'
-    | '/experience'
-    | '/lab'
-    | '/work'
-    | '/work/flyttradar/demo'
-    | '/work/snabbprov/demo'
-    | '/work/snabbprov/demo/qr'
+    | '/{-$language}'
+    | '/{-$language}/about'
+    | '/{-$language}/academic'
+    | '/{-$language}/experience'
+    | '/{-$language}/lab'
+    | '/{-$language}/work'
+    | '/{-$language}/work/flyttradar/demo'
+    | '/{-$language}/work/snabbprov/demo'
+    | '/{-$language}/work/snabbprov/demo/qr'
   id:
     | '__root__'
-    | '/'
-    | '/about'
-    | '/academic'
-    | '/experience'
-    | '/lab'
-    | '/work'
-    | '/work_/flyttradar/demo'
-    | '/work_/snabbprov/demo'
-    | '/work_/snabbprov/demo_/qr'
+    | '/{-$language}'
+    | '/{-$language}_/about'
+    | '/{-$language}_/academic'
+    | '/{-$language}_/experience'
+    | '/{-$language}_/lab'
+    | '/{-$language}_/work'
+    | '/{-$language}_/work_/flyttradar/demo'
+    | '/{-$language}_/work_/snabbprov/demo'
+    | '/{-$language}_/work_/snabbprov/demo_/qr'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
-  AcademicRoute: typeof AcademicRoute
-  ExperienceRoute: typeof ExperienceRoute
-  LabRoute: typeof LabRoute
-  WorkRoute: typeof WorkRoute
-  WorkFlyttradarDemoRoute: typeof WorkFlyttradarDemoRoute
-  WorkSnabbprovDemoRoute: typeof WorkSnabbprovDemoRoute
-  WorkSnabbprovDemoQrRoute: typeof WorkSnabbprovDemoQrRoute
+  Char123LanguageChar125Route: typeof Char123LanguageChar125Route
+  Char123LanguageChar125AboutRoute: typeof Char123LanguageChar125AboutRoute
+  Char123LanguageChar125AcademicRoute: typeof Char123LanguageChar125AcademicRoute
+  Char123LanguageChar125ExperienceRoute: typeof Char123LanguageChar125ExperienceRoute
+  Char123LanguageChar125LabRoute: typeof Char123LanguageChar125LabRoute
+  Char123LanguageChar125WorkRoute: typeof Char123LanguageChar125WorkRoute
+  Char123LanguageChar125WorkFlyttradarDemoRoute: typeof Char123LanguageChar125WorkFlyttradarDemoRoute
+  Char123LanguageChar125WorkSnabbprovDemoRoute: typeof Char123LanguageChar125WorkSnabbprovDemoRoute
+  Char123LanguageChar125WorkSnabbprovDemoQrRoute: typeof Char123LanguageChar125WorkSnabbprovDemoQrRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/{-$language}': {
+      id: '/{-$language}'
+      path: '/{-$language}'
+      fullPath: '/{-$language}'
+      preLoaderRoute: typeof Char123LanguageChar125RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/{-$language}_/about': {
+      id: '/{-$language}_/about'
+      path: '/{-$language}/about'
+      fullPath: '/{-$language}/about'
+      preLoaderRoute: typeof Char123LanguageChar125AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/academic': {
-      id: '/academic'
-      path: '/academic'
-      fullPath: '/academic'
-      preLoaderRoute: typeof AcademicRouteImport
+    '/{-$language}_/academic': {
+      id: '/{-$language}_/academic'
+      path: '/{-$language}/academic'
+      fullPath: '/{-$language}/academic'
+      preLoaderRoute: typeof Char123LanguageChar125AcademicRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/experience': {
-      id: '/experience'
-      path: '/experience'
-      fullPath: '/experience'
-      preLoaderRoute: typeof ExperienceRouteImport
+    '/{-$language}_/experience': {
+      id: '/{-$language}_/experience'
+      path: '/{-$language}/experience'
+      fullPath: '/{-$language}/experience'
+      preLoaderRoute: typeof Char123LanguageChar125ExperienceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lab': {
-      id: '/lab'
-      path: '/lab'
-      fullPath: '/lab'
-      preLoaderRoute: typeof LabRouteImport
+    '/{-$language}_/lab': {
+      id: '/{-$language}_/lab'
+      path: '/{-$language}/lab'
+      fullPath: '/{-$language}/lab'
+      preLoaderRoute: typeof Char123LanguageChar125LabRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/work': {
-      id: '/work'
-      path: '/work'
-      fullPath: '/work'
-      preLoaderRoute: typeof WorkRouteImport
+    '/{-$language}_/work': {
+      id: '/{-$language}_/work'
+      path: '/{-$language}/work'
+      fullPath: '/{-$language}/work'
+      preLoaderRoute: typeof Char123LanguageChar125WorkRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/work_/flyttradar/demo': {
-      id: '/work_/flyttradar/demo'
-      path: '/work/flyttradar/demo'
-      fullPath: '/work/flyttradar/demo'
-      preLoaderRoute: typeof WorkFlyttradarDemoRouteImport
+    '/{-$language}_/work_/flyttradar/demo': {
+      id: '/{-$language}_/work_/flyttradar/demo'
+      path: '/{-$language}/work/flyttradar/demo'
+      fullPath: '/{-$language}/work/flyttradar/demo'
+      preLoaderRoute: typeof Char123LanguageChar125WorkFlyttradarDemoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/work_/snabbprov/demo': {
-      id: '/work_/snabbprov/demo'
-      path: '/work/snabbprov/demo'
-      fullPath: '/work/snabbprov/demo'
-      preLoaderRoute: typeof WorkSnabbprovDemoRouteImport
+    '/{-$language}_/work_/snabbprov/demo': {
+      id: '/{-$language}_/work_/snabbprov/demo'
+      path: '/{-$language}/work/snabbprov/demo'
+      fullPath: '/{-$language}/work/snabbprov/demo'
+      preLoaderRoute: typeof Char123LanguageChar125WorkSnabbprovDemoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/work_/snabbprov/demo_/qr': {
-      id: '/work_/snabbprov/demo_/qr'
-      path: '/work/snabbprov/demo/qr'
-      fullPath: '/work/snabbprov/demo/qr'
-      preLoaderRoute: typeof WorkSnabbprovDemoQrRouteImport
+    '/{-$language}_/work_/snabbprov/demo_/qr': {
+      id: '/{-$language}_/work_/snabbprov/demo_/qr'
+      path: '/{-$language}/work/snabbprov/demo/qr'
+      fullPath: '/{-$language}/work/snabbprov/demo/qr'
+      preLoaderRoute: typeof Char123LanguageChar125WorkSnabbprovDemoQrRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-  AcademicRoute: AcademicRoute,
-  ExperienceRoute: ExperienceRoute,
-  LabRoute: LabRoute,
-  WorkRoute: WorkRoute,
-  WorkFlyttradarDemoRoute: WorkFlyttradarDemoRoute,
-  WorkSnabbprovDemoRoute: WorkSnabbprovDemoRoute,
-  WorkSnabbprovDemoQrRoute: WorkSnabbprovDemoQrRoute,
+  Char123LanguageChar125Route: Char123LanguageChar125Route,
+  Char123LanguageChar125AboutRoute: Char123LanguageChar125AboutRoute,
+  Char123LanguageChar125AcademicRoute: Char123LanguageChar125AcademicRoute,
+  Char123LanguageChar125ExperienceRoute: Char123LanguageChar125ExperienceRoute,
+  Char123LanguageChar125LabRoute: Char123LanguageChar125LabRoute,
+  Char123LanguageChar125WorkRoute: Char123LanguageChar125WorkRoute,
+  Char123LanguageChar125WorkFlyttradarDemoRoute:
+    Char123LanguageChar125WorkFlyttradarDemoRoute,
+  Char123LanguageChar125WorkSnabbprovDemoRoute:
+    Char123LanguageChar125WorkSnabbprovDemoRoute,
+  Char123LanguageChar125WorkSnabbprovDemoQrRoute:
+    Char123LanguageChar125WorkSnabbprovDemoQrRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

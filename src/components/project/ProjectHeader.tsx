@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { LocalizedLink } from "@/i18n/LocalizedLink";
 import { ProjectNumber, Tag } from "@/components/typography";
 import type { ItemId } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
@@ -56,13 +56,13 @@ export function ProjectHeader({
       </div>
       {cta && (
         <div className="mt-10">
-          <Link
+          <LocalizedLink
             to={cta.to}
             className="label-mono group inline-flex items-center gap-3 border-b-2 border-primary pb-1 text-[12px]"
           >
             {cta.label}
             <span className="transition-transform group-hover:translate-x-1">→</span>
-          </Link>
+          </LocalizedLink>
         </div>
       )}
     </div>

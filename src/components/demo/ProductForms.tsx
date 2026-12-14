@@ -1,7 +1,7 @@
 import { useEffect, useState, type Dispatch } from "react";
+import { localizedPath } from "@/i18n/locale";
+import { useCopy, useLocale } from "@/i18n/use-copy";
 import type { ProductTourState, TourAction, WatcherConfig } from "./productTourState";
-
-const qrDemoPath = "/work/snabbprov/demo/qr";
 
 export function OnboardingView({
   state: s,
@@ -10,6 +10,8 @@ export function OnboardingView({
   state: ProductTourState;
   dispatch: Dispatch<TourAction>;
 }) {
+  const t = useCopy();
+  const qrDemoPath = localizedPath("/work/snabbprov/demo/qr", useLocale());
   const busy = s.status === "running" || s.status === "paused";
   const run = () => dispatch({ type: "run", stage: s.stage });
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -62,30 +64,30 @@ export function OnboardingView({
     return () => {
       cancelled = true;
     };
-  }, [s.stage]);
+  }, [s.stage, qrDemoPath]);
   return (
     <div className="pt-view">
-      <p className="pt-eyebrow">ONBOARDING · DEMO PROFILE</p>
+      <p className="pt-eyebrow">{t("ONBOARDING · DEMO PROFILE")}</p>
       {s.stage === "account" && (
         <>
-          <h2>Create account</h2>
-          <p>Use the prefilled fictional profile. Don’t enter real credentials.</p>
+          <h2>{t("Create account")}</h2>
+          <p>{t("Use the prefilled fictional profile. Don’t enter real credentials.")}</p>
           <form className="pt-account-form" onSubmit={submit}>
             <fieldset disabled={busy}>
               <label>
-                First name
+                {t("First name")}
                 <input name="first" defaultValue="Demo" required maxLength={40} />
               </label>
               <label>
-                Last name
+                {t("Last name")}
                 <input name="last" defaultValue="Visitor" required maxLength={40} />
               </label>
               <label>
-                Email
+                {t("Email")}
                 <input name="email" type="email" value="demo@snabbprov.example" readOnly />
               </label>
               <label>
-                Password
+                {t("Password")}
                 <input
                   name="password"
                   type="password"
@@ -96,7 +98,7 @@ export function OnboardingView({
                 />
               </label>
               <label>
-                Confirm password
+                {t("Confirm password")}
                 <input
                   name="confirmation"
                   type="password"
@@ -108,22 +110,22 @@ export function OnboardingView({
               </label>
               <label className="pt-check">
                 <input name="terms" type="checkbox" defaultChecked required />
-                Accept illustrative demo terms
+                {t("Accept illustrative demo terms")}
               </label>
-              <small>No account is created and no credentials leave this page.</small>
-              <button className="sd-primary">Create account</button>
+              <small>{t("No account is created and no credentials leave this page.")}</small>
+              <button className="sd-primary">{t("Create account")}</button>
             </fieldset>
           </form>
         </>
       )}
       {s.stage === "emailVerification" && (
         <>
-          <h2>Verify email</h2>
+          <h2>{t("Verify email")}</h2>
           <p>{s.account.email}</p>
           <form onSubmit={submit}>
             <fieldset disabled={busy}>
               <label>
-                Six-digit verification code
+                {t("Six-digit verification code")}
                 <input
                   className="pt-code"
                   name="code"
@@ -135,30 +137,32 @@ export function OnboardingView({
                   autoComplete="off"
                 />
               </label>
-              <small>Demo code: 123456 · no email is sent.</small>
-              <button className="sd-primary">Verify</button>
+              <small>{t("Demo code: 123456 · no email is sent.")}</small>
+              <button className="sd-primary">{t("Verify")}</button>
             </fieldset>
           </form>
           <details>
-            <summary>Verification delivery</summary>
+            <summary>{t("Verification delivery")}</summary>
             <p>
-              The source rate-limits confirmation and resend together. Resend invalidates older
-              codes; this demo uses a fixed code and sends no email.
+              {t(
+                "The source rate-limits confirmation and resend together. Resend invalidates older codes; this demo uses a fixed code and sends no email.",
+              )}
             </p>
           </details>
         </>
       )}
       {s.stage === "identity" && (
         <>
-          <h2>Save identity</h2>
+          <h2>{t("Save identity")}</h2>
           <p>
-            Add the identity that will later be checked against Trafikverket. Use the fictional demo
-            value only.
+            {t(
+              "Add the identity that will later be checked against Trafikverket. Use the fictional demo value only.",
+            )}
           </p>
           <form onSubmit={submit}>
             <fieldset disabled={busy}>
               <label>
-                Personal identity number
+                {t("Personal identity number")}
                 <input
                   name="ssn"
                   type="password"
@@ -170,20 +174,20 @@ export function OnboardingView({
                   readOnly
                 />
               </label>
-              <small>SIMULATED IDENTITY DATA · fixed fictional 12-digit value.</small>
-              <button className="sd-primary">Save securely</button>
+              <small>{t("SIMULATED IDENTITY DATA · fixed fictional 12-digit value.")}</small>
+              <button className="sd-primary">{t("Save securely")}</button>
             </fieldset>
           </form>
         </>
       )}
       {s.stage === "providerConnection" && (
         <>
-          <h2>Connect Trafikverket</h2>
-          <p>A healthy provider session is required for monitoring availability.</p>
-          <p>Identity saved securely ✓ · Verification pending Trafikverket connection</p>
+          <h2>{t("Connect Trafikverket")}</h2>
+          <p>{t("A healthy provider session is required for monitoring availability.")}</p>
+          <p>{t("Identity saved securely ✓ · Verification pending Trafikverket connection")}</p>
           {!busy ? (
             <button className="sd-primary" onClick={run}>
-              Connect with BankID
+              {t("Connect with BankID")}
             </button>
           ) : (
             <div className="pt-qr">
@@ -193,27 +197,29 @@ export function OnboardingView({
                   href={qrDemoPath}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Open the simulated BankID QR page in a new tab"
+                  aria-label={t("Open the simulated BankID QR page in a new tab")}
                   dangerouslySetInnerHTML={{ __html: qrMarkup }}
                 />
               ) : null}
               <strong>
-                {qr} · {qr === "QR 03" ? "Authentication complete ✓" : "Waiting for BankID"}
+                {t(qr)} · {t(qr === "QR 03" ? "Authentication complete ✓" : "Waiting for BankID")}
               </strong>
               <small>
-                SIMULATED BANKID QR ·{" "}
-                {qrMarkup === "" ? (
-                  <a
-                    href={qrDemoPath}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Open the demo QR page in a new tab"
-                    className="underline"
-                  >
-                    Open the demo QR page
-                  </a>
-                ) : (
-                  "scan or open in a new tab"
+                {t("SIMULATED BANKID QR ·")}{" "}
+                {t(
+                  qrMarkup === "" ? (
+                    <a
+                      href={qrDemoPath}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Open the demo QR page in a new tab"
+                      className="underline"
+                    >
+                      Open the demo QR page
+                    </a>
+                  ) : (
+                    "scan or open in a new tab"
+                  ),
                 )}
               </small>
             </div>
@@ -222,19 +228,21 @@ export function OnboardingView({
       )}
       {s.stage === "providerIdentity" && (
         <>
-          <h2>Verify provider identity</h2>
-          <p>Simulated BankID completed ✓</p>
-          <p>Now secure the provider session and compare its identity with the saved profile.</p>
-          <p>Cookie names only: LoginValid · FpsExternalIdentity</p>
+          <h2>{t("Verify provider identity")}</h2>
+          <p>{t("Simulated BankID completed ✓")}</p>
+          <p>
+            {t("Now secure the provider session and compare its identity with the saved profile.")}
+          </p>
+          <p>{t("Cookie names only: LoginValid · FpsExternalIdentity")}</p>
           <button disabled={busy} className="sd-primary" onClick={run}>
-            Verify provider identity
+            {t("Verify provider identity")}
           </button>
-          <p>A valid provider session does not automatically prove an identity match.</p>
+          <p>{t("A valid provider session does not automatically prove an identity match.")}</p>
         </>
       )}
       {s.error && (
         <p role="alert" className="pt-error">
-          {s.error}
+          {t(s.error)}
         </p>
       )}
     </div>
@@ -249,14 +257,15 @@ export function WatcherForm({
   busy: boolean;
   onSave: (c: WatcherConfig) => void;
 }) {
+  const t = useCopy();
   const [c, setC] = useState(initial);
   const [error, setError] = useState("");
   const field = (key: keyof WatcherConfig, value: string | number | boolean | string[]) =>
     setC((prev) => ({ ...prev, [key]: value }));
   return (
     <div className="pt-view">
-      <h2>Create watcher</h2>
-      <p>Demo search fixtures are anchored to 7 November 2026.</p>
+      <h2>{t("Create watcher")}</h2>
+      <p>{t("Demo search fixtures are anchored to 7 November 2026.")}</p>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -269,32 +278,32 @@ export function WatcherForm({
       >
         <fieldset disabled={busy}>
           <p className="pt-eyebrow pt-form-note">
-            DEMO DATA · Options mirror the local search-information fixture.
+            {t("DEMO DATA · Options mirror the local search-information fixture.")}
           </p>
           <div className="pt-form-grid">
             <label>
-              Licence
+              {t("Licence")}
               <select value={c.licence} onChange={(e) => field("licence", e.target.value)}>
                 <option>B</option>
               </select>
             </label>
             <label>
-              Examination type
+              {t("Examination type")}
               <select value={c.exam} onChange={(e) => field("exam", e.target.value)}>
-                <option>Driving</option>
+                <option value="Driving">{t("Driving")}</option>
               </select>
             </label>
             <label>
-              Primary location
+              {t("Primary location")}
               <select value={c.primary} onChange={(e) => field("primary", e.target.value)}>
                 <option>Gävle</option>
                 <option>Bollnäs</option>
               </select>
             </label>
             <label>
-              Additional location
+              {t("Additional location")}
               <select value={c.additional} onChange={(e) => field("additional", e.target.value)}>
-                <option value="">None</option>
+                <option value="">{t("None")}</option>
                 <option>Bollnäs</option>
                 <option>Gävle</option>
               </select>
@@ -302,7 +311,7 @@ export function WatcherForm({
           </div>
           <div className="pt-form-row pt-form-dates">
             <label>
-              Date from
+              {t("Date from")}
               <input
                 type="date"
                 value={c.dateFrom}
@@ -311,7 +320,7 @@ export function WatcherForm({
               />
             </label>
             <label>
-              Date to
+              {t("Date to")}
               <input
                 type="date"
                 value={c.dateTo}
@@ -322,7 +331,7 @@ export function WatcherForm({
           </div>
           <div className="pt-form-row pt-form-times">
             <label>
-              Time from
+              {t("Time from")}
               <input
                 type="time"
                 value={c.timeFrom}
@@ -331,7 +340,7 @@ export function WatcherForm({
               />
             </label>
             <label>
-              Time to
+              {t("Time to")}
               <input
                 type="time"
                 value={c.timeTo}
@@ -341,7 +350,7 @@ export function WatcherForm({
             </label>
           </div>
           <fieldset className="pt-days">
-            <legend>Weekdays</legend>
+            <legend>{t("Weekdays")}</legend>
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
               <label key={day}>
                 <input
@@ -354,13 +363,13 @@ export function WatcherForm({
                     )
                   }
                 />
-                {day}
+                {t(day)}
               </label>
             ))}
           </fieldset>
           <div className="pt-form-row pt-form-constraints">
             <label>
-              Excluded dates (comma-separated)
+              {t("Excluded dates (comma-separated)")}
               <input
                 placeholder="2026-11-20"
                 value={c.excluded}
@@ -368,7 +377,7 @@ export function WatcherForm({
               />
             </label>
             <label>
-              Minimum days ahead
+              {t("Minimum days ahead")}
               <input
                 type="number"
                 min="0"
@@ -385,7 +394,7 @@ export function WatcherForm({
                 checked={c.email}
                 onChange={(e) => field("email", e.target.checked)}
               />
-              Email notifications
+              {t("Email notifications")}
             </label>
             <label className="pt-check">
               <input
@@ -393,15 +402,16 @@ export function WatcherForm({
                 checked={c.inApp}
                 onChange={(e) => field("inApp", e.target.checked)}
               />
-              In-app notifications
+              {t("In-app notifications")}
             </label>
           </div>
           <small>
-            Fixtures contain Driving / B slots on Monday 16 November. Other valid searches may have
-            no matches.
+            {t(
+              "Fixtures contain Driving / B slots on Monday 16 November. Other valid searches may have no matches.",
+            )}
           </small>
-          {error && <p role="alert">{error}</p>}
-          <button className="sd-primary">Create watcher</button>
+          {error && <p role="alert">{t(error)}</p>}
+          <button className="sd-primary">{t("Create watcher")}</button>
         </fieldset>
       </form>
     </div>
